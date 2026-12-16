@@ -52,6 +52,10 @@ img,svg{display:block;max-width:100%}
 .btn:hover{transform:translateY(-2px)}
 .btn-wa{background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(31,170,85,.35)}
 .btn-call{background:#fff;color:var(--maroon);border:1.5px solid var(--gold);box-shadow:0 8px 20px rgba(201,151,63,.18)}
+.btn-primary{background:linear-gradient(135deg,var(--maroon),#7a1f3d);color:#fff;border:1.5px solid var(--gold);box-shadow:0 10px 24px rgba(122,31,61,.35);font-family:inherit}
+.btn-primary:disabled{opacity:.6;cursor:wait}
+.wa-optional{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--green);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;width:100%}
+.b-status{font-weight:600;margin-top:8px;min-height:20px}.b-status.ok{color:#1d7a43}.b-status.err{color:#b3261e}
 .btn-small{padding:9px 20px;font-size:15px}
 @media(max-width:1020px){.nav{display:none}}
 
@@ -395,7 +399,7 @@ footer a{color:var(--maroon);font-weight:600}
     <div class="sec-head reveal">
       <div class="kicker">Design your package</div>
       <h2>নিজের মতো প্যাকেজ সাজান</h2>
-      <p>অনুষ্ঠান, থিম আর সেবা বেছে নিন — সারাংশ নিজে নিজেই তৈরি হবে। তারপর এক চাপে WhatsApp বা ইমেইলে পাঠিয়ে দিন। দাম নিয়ে কথা হবে আপনার বাজেট অনুযায়ী।</p>
+      <p>অনুষ্ঠান, থিম আর সেবা বেছে নিন — সারাংশ নিজে নিজেই তৈরি হবে। তারপর এক চাপে আমাদের কাছে অনুরোধ পাঠিয়ে দিন। দাম নিয়ে কথা হবে আপনার বাজেট অনুযায়ী।</p>
     </div>
     <div class="builder reveal">
       <div class="b-form">
@@ -426,13 +430,21 @@ footer a{color:var(--maroon);font-weight:600}
           <label>জেলা / শহর<input type="text" id="b-district" placeholder="যেমন: সিলেট"></label>
           <label>আপনার নাম<input type="text" id="b-name" placeholder="নাম লিখুন"></label>
         </div>
+        <div class="b-row">
+          <label>মোবাইল / WhatsApp নম্বর *<input type="tel" id="b-phone" placeholder="যেমন: 017XXXXXXXX" autocomplete="tel"></label>
+          <label>ইমেইল (ঐচ্ছিক)<input type="email" id="b-email" placeholder="name@email.com" autocomplete="email"></label>
+        </div>
+        <label>আপনার বাজেট (ঐচ্ছিক)
+          <select id="b-budget"><option>বাজেট পরে জানাবো</option><option>৫০ হাজারের মধ্যে</option><option>৫০ হাজার – ১ লাখ</option><option>১ – ২ লাখ</option><option>২ – ৫ লাখ</option><option>৫ লাখের বেশি</option></select>
+        </label>
         <label>আর কিছু বলতে চান?<textarea id="b-note" rows="2" placeholder="বিশেষ কোনো চাহিদা থাকলে লিখুন"></textarea></label>
       </div>
       <aside class="b-summary">
         <h3>আপনার প্যাকেজ</h3>
         <pre id="b-out"></pre>
-        <a class="btn btn-wa" id="b-wa" target="_blank" rel="noopener">WhatsApp-এ পাঠান</a>
-        <a class="btn btn-call" id="b-mail">ইমেইলে পাঠান</a>
+        <button type="button" class="btn btn-primary" id="b-send">অনুরোধ পাঠান</button>
+        <div class="b-status" id="b-status" role="status"></div>
+        <a class="wa-optional" id="b-wa" target="_blank" rel="noopener">চাইলে WhatsApp-এও পাঠান (ঐচ্ছিক)</a>
         <p class="note">পাঠালে আমরা আপনার বাজেট অনুযায়ী পরিকল্পনা সাজিয়ে জানাবো।</p>
       </aside>
     </div>
@@ -513,7 +525,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 <section id="admin"><div class="wrap">
  <div class="sec-head"><div class="kicker">Admin</div><h2 id="adm-title">দামের অনুরোধসমূহ</h2>
- <p id="adm-note">এই ডিভাইসে সংরক্ষিত অনুরোধ। আসল অনুরোধ WhatsApp ও ইমেইলে পৌঁছায় — এখানে দাম বসিয়ে কাস্টমারকে WhatsApp-এ উত্তর পাঠান।</p></div>
+ <p id="adm-note">এই ডিভাইসে সংরক্ষিত অনুরোধ। আসল অনুরোধ support@utsab.online ইমেইলে পৌঁছায় — এখানে দাম বসিয়ে কাস্টমারকে উত্তর পাঠান।</p></div>
  <div id="adm-list"></div>
 </div></section>
 
@@ -535,6 +547,15 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 <script>
 (function(){
 const WA='393445113676', MAIL='support@utsab.online';
+const FORM_ENDPOINT='https://formsubmit.co/ajax/support@utsab.online';
+async function postToUtsab(fields){
+  const res=await fetch(FORM_ENDPOINT,{method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(Object.assign({_subject:fields._subject||'উৎসব — নতুন অনুরোধ',_template:'table',_captcha:'false'},fields))});
+  let data=null;try{data=await res.json();}catch(e){}
+  if(!res.ok||(data&&data.success===false))throw new Error('formsubmit failed');
+  return data;
+}
 
 let LANG=localStorage.getItem('utsab-lang')||'bn';
 const I18N={
@@ -563,13 +584,13 @@ const I18N={
 'অনুষ্ঠানের দিনে সবচেয়ে বড় কষ্টটা আয়োজনের না, দৌড়াদৌড়ির। উৎসব সেই দৌড়টা আপনার হয়ে করে দেয় — এক জায়গায় সব সেবা, একজনের কাছেই সব হিসাব। আপনি থাকুন অতিথিদের পাশে, আয়োজনের দায়িত্ব আমাদের।':'The hardest part of the day is not the event, it is the running around. Utsab does that running for you — every service in one place, one account for everything. You stay with your guests; the arrangements are ours.',
 'তারিখ বুক করতে মেসেজ করুন':'Message to Book Your Date',
 'নিজের মতো প্যাকেজ সাজান':'Build Your Own Package',
-'অনুষ্ঠান, থিম আর সেবা বেছে নিন — সারাংশ নিজে নিজেই তৈরি হবে। তারপর এক চাপে WhatsApp বা ইমেইলে পাঠিয়ে দিন। দাম নিয়ে কথা হবে আপনার বাজেট অনুযায়ী।':'Choose event, theme and services — the summary builds itself. Then send it on WhatsApp or email in one tap. Price is discussed around your budget.',
+'অনুষ্ঠান, থিম আর সেবা বেছে নিন — সারাংশ নিজে নিজেই তৈরি হবে। তারপর এক চাপে আমাদের কাছে অনুরোধ পাঠিয়ে দিন। দাম নিয়ে কথা হবে আপনার বাজেট অনুযায়ী।':'Choose event, theme and services — the summary builds itself. Then send your request to us in one tap. Price is discussed around your budget.',
 'অনুষ্ঠানের ধরন':'Event Type','থিম / রঙ':'Theme / Colour','যে সেবাগুলো চান':'Services You Want',
 'রিসেপশন / বউভাত':'Reception / Walima','আকিকা':'Akika','বিবাহবার্ষিকী':'Anniversary','অন্যান্য অনুষ্ঠান':'Other Event',
 'মেরুন-সোনালি রাজকীয়':'Maroon-Gold Royal','সাদা-গোলাপি এলিগ্যান্ট':'White-Pink Elegant','হলুদ-কমলা রঙিন':'Yellow-Orange Colourful','সবুজ-সোনালি':'Green-Gold','নিজের পছন্দমতো':'My Own Choice',
 'স্টেজ ও ডেকোরেশন':'Stage & Decoration','ছবি ও ভিডিও':'Photo & Video','মেকআপ':'Makeup','ভেন্যু / হল':'Venue / Hall','আলো ও সাউন্ড':'Light & Sound','দাওয়াতের কার্ড':'Invitation Cards','গাড়ি':'Car','কেক':'Cake',
 'অতিথি কতজন?':'How Many Guests?','তারিখ':'Date','জেলা / শহর':'District / City','আপনার নাম':'Your Name','আর কিছু বলতে চান?':'Anything Else?',
-'আপনার প্যাকেজ':'Your Package','WhatsApp-এ পাঠান':'Send on WhatsApp','ইমেইলে পাঠান':'Send by Email',
+'আপনার প্যাকেজ':'Your Package','অনুরোধ পাঠান':'Send request','চাইলে WhatsApp-এও পাঠান (ঐচ্ছিক)':'Or send on WhatsApp too (optional)','মোবাইল / WhatsApp নম্বর *':'Mobile / WhatsApp number *','ইমেইল (ঐচ্ছিক)':'Email (optional)','আপনার বাজেট (ঐচ্ছিক)':'Your budget (optional)','বাজেট পরে জানাবো':'I will share budget later','৫০ হাজারের মধ্যে':'Under 50,000','৫০ হাজার – ১ লাখ':'50,000 – 1 lakh','১ – ২ লাখ':'1 – 2 lakh','২ – ৫ লাখ':'2 – 5 lakh','৫ লাখের বেশি':'Over 5 lakh','WhatsApp-এ পাঠান':'Send on WhatsApp','ইমেইলে পাঠান':'Send by Email',
 'পাঠালে আমরা আপনার বাজেট অনুযায়ী পরিকল্পনা সাজিয়ে জানাবো।':'Send it and we will reply with a plan around your budget.',
 'কীভাবে বুক করবেন':'How to Book','মেসেজ করুন':'Message Us','WhatsApp-এ অনুষ্ঠানের ধরন, তারিখ, জায়গা আর অতিথির সংখ্যা জানান।':'Tell us the event type, date, place and guest count on WhatsApp.',
 'পরিকল্পনা পান':'Get the Plan','আপনার চাহিদা আর বাজেট অনুযায়ী পুরো আয়োজনের পরিকল্পনা সাজিয়ে দেওয়া হবে।':'We arrange the full plan around your needs and budget.',
@@ -581,7 +602,7 @@ const I18N={
 'WhatsApp-এ পাঠান':'Send on WhatsApp','কল করুন':'Call Us',
 'বিয়ে ও সব অনুষ্ঠানের সম্পূর্ণ আয়োজন — সারা বাংলাদেশে':'Complete wedding & event arrangements — all over Bangladesh',
 '💬 চ্যাট করুন':'💬 Chat','উৎসব সহায়তা':'Utsab Support','পাঠান':'Send',
-'যেমন: সিলেট':'e.g. Sylhet','নাম লিখুন':'Your name','বিশেষ কোনো চাহিদা থাকলে লিখুন':'Any special requirements',
+'যেমন: সিলেট':'e.g. Sylhet','যেমন: 017XXXXXXXX':'e.g. 017XXXXXXXX','নাম লিখুন':'Your name','বিশেষ কোনো চাহিদা থাকলে লিখুন':'Any special requirements',
 'বিষয় (যেমন: বিয়ের বুকিং)':'Subject (e.g. Wedding booking)','আপনার বার্তা লিখুন':'Write your message','আপনার প্রশ্ন লিখুন…':'Write your question…','ছবি ও ভিডিও (সব আসল ছবি, AI নয়):':'Photos & videos (all real photos, no AI):','অনুযায়ী ফ্রি ব্যবহার — Fliqa India, Sabir Khan Shourov, Amodita\'s Frame, Arif Rifat, Kewal Nagda, Arto Suraj, Amar Preciado, Masood Aslami, Agung Pandit Wiguna, Karina Benfica, PNW Production, Thirdman, Gustavo Fring, Aksh Shaurya, Aman Ragde, ALTECH Studio\'s প্রমুখের কাজ; গ্যালারির কিছু ছবি Openverse (Wikimedia Commons/Flickr, CC লাইসেন্স) (':'free to use — work by Fliqa India, Sabir Khan Shourov, Amodita\'s Frame, Arif Rifat, Kewal Nagda, Arto Suraj, Amar Preciado, Masood Aslami, Agung Pandit Wiguna, Karina Benfica, PNW Production, Thirdman, Gustavo Fring, Aksh Shaurya, Aman Ragde, ALTECH Studio\'s and others; some gallery photos via Openverse (Wikimedia Commons/Flickr, CC licenses) (','উৎসব':'Utsab'
 };
 function t(bn){return LANG==='en'?(I18N[bn]||bn):bn;}
@@ -673,16 +694,50 @@ function summary(){
     'পছন্দের ডিজাইন: '+(selected.size?[...selected].join(', '):'ক্যাটালগ থেকে পরে বেছে জানাবো'),
     'সেবা: '+(svc.join(', ')||'—'),'অতিথি: '+($('b-guests').value||'—')+' জন',
     'তারিখ: '+($('b-date').value||'পরে জানাবো'),'জেলা/শহর: '+($('b-district').value||'—')];
+  lines.push((en?'Budget: ':'বাজেট: ')+(en?(I18N[$('b-budget').value]||$('b-budget').value):$('b-budget').value));
   if($('b-name').value)lines.push((en?'Name: ':'নাম: ')+$('b-name').value);
+  if($('b-phone').value)lines.push((en?'Mobile/WhatsApp: ':'মোবাইল/WhatsApp: ')+$('b-phone').value);
+  if($('b-email').value)lines.push((en?'Email: ':'ইমেইল: ')+$('b-email').value);
   if($('b-note').value)lines.push((en?'Special requirements: ':'বিশেষ চাহিদা: ')+$('b-note').value);
   lines.push('',en?'Please send a plan around my budget. Thank you.':'আমার বাজেট অনুযায়ী পরিকল্পনা সাজিয়ে জানাবেন, ধন্যবাদ।');
   return lines.join('\n');
 }
 function refresh(){const s=summary();$('b-out').textContent=s;
-  $('b-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(s);
-  $('b-mail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('উৎসব প্যাকেজ: '+$('b-type').value)+'&body='+encodeURIComponent(s);}
+  $('b-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(s);}
 document.querySelectorAll('.builder input,.builder select,.builder textarea').forEach(el=>el.addEventListener('input',refresh));
 refresh();
+$('b-send').onclick=async()=>{
+  const en=LANG==='en',st=$('b-status'),btn=$('b-send');
+  const name=$('b-name').value.trim(),phone=$('b-phone').value.trim();
+  if(!name||phone.replace(/\D/g,'').length<7){
+    st.className='b-status err';
+    st.textContent=en?'Please give your name and mobile/WhatsApp number.':'অনুগ্রহ করে নাম ও মোবাইল/WhatsApp নম্বর দিন।';
+    return;
+  }
+  const svc=[...document.querySelectorAll('#b-services input:checked')].map(x=>x.value);
+  const design=selected.size?[...selected].join(', '):$('b-type').value;
+  const fields={_subject:'উৎসব প্যাকেজ অনুরোধ: '+$('b-type').value,
+    design:design,event_type:$('b-type').value,theme:$('b-theme').value,
+    services:svc.join(', '),guests:$('b-guests').value,date:$('b-date').value,
+    district:$('b-district').value.trim(),budget:$('b-budget').value,
+    name:name,phone:phone,email:$('b-email').value.trim(),note:$('b-note').value.trim(),
+    message:summary()};
+  const req={id:Date.now(),created:new Date().toISOString(),status:'new',amount:'',
+    design:design,cat:'wedding',img:'',services:svc,guests:fields.guests,date:fields.date,
+    district:fields.district,budget:fields.budget,name:name,phone:phone,email:fields.email,note:fields.note};
+  btn.disabled=true;st.className='b-status';
+  st.textContent=en?'Sending…':'পাঠানো হচ্ছে…';
+  try{
+    await postToUtsab(fields);
+    const all=qLoad();all.unshift(req);qSaveAll(all);renderAdmin();
+    st.className='b-status ok';
+    st.textContent=en?'Thank you! Your request has reached Utsab — we will contact you with a plan and price.':'ধন্যবাদ! আপনার অনুরোধ উৎসবের কাছে পৌঁছেছে — আমরা পরিকল্পনা ও দাম জানিয়ে যোগাযোগ করবো।';
+  }catch(e){
+    const all=qLoad();all.unshift(req);qSaveAll(all);renderAdmin();
+    st.className='b-status err';
+    st.textContent=en?'Sending failed. Please try again, or use the optional WhatsApp link below.':'পাঠানো যায়নি। আবার চেষ্টা করুন, অথবা নিচের ঐচ্ছিক WhatsApp লিংকটি ব্যবহার করুন।';
+  }finally{btn.disabled=false;}
+};
 // support form
 function supportText(){return 'নাম: '+$('s-name').value+'\n\n'+$('s-msg').value;}
 $('support-form').onsubmit=e=>{e.preventDefault();
@@ -694,22 +749,22 @@ const Q={
  bn:{title:'এই ডিজাইনে যা যা পাচ্ছেন',sub:'সুবিধাগুলো নিজের মতো বেছে নিন, তারপর যোগাযোগের তথ্য দিয়ে দাম জানতে পাঠান। আমরা আপনার চাহিদা বুঝে দাম জানিয়ে দেবো।',
  incl:'যা যা থাকছে / সুবিধা',custom:'আপনার অনুষ্ঠানের তথ্য',guests:'অতিথি কতজন?',date:'তারিখ',district:'জেলা / শহর',districtPh:'যেমন: সিলেট',budget:'আপনার বাজেট (ঐচ্ছিক)',
  contact:'যোগাযোগের তথ্য',name:'আপনার নাম *',namePh:'নাম লিখুন',phone:'মোবাইল / WhatsApp নম্বর *',phonePh:'যেমন: 017XXXXXXXX',email:'ইমেইল (ঐচ্ছিক)',note:'বিশেষ চাহিদা / নোট',notePh:'আর কিছু বলতে চাইলে লিখুন',
- summary:'আপনার অনুরোধের সারাংশ',send:'দাম জানতে পাঠান (WhatsApp)',sendMail:'ইমেইলে পাঠান',
- err:'অনুগ্রহ করে নাম ও মোবাইল/WhatsApp নম্বর দিন।',ok:'ধন্যবাদ! আপনার অনুরোধ পাঠানো হয়েছে — আমরা দাম জানিয়ে যোগাযোগ করবো।',
+ summary:'আপনার অনুরোধের সারাংশ',send:'অনুরোধ পাঠান',sendWa:'চাইলে WhatsApp-এও পাঠান (ঐচ্ছিক)',sending:'পাঠানো হচ্ছে…',fail:'পাঠানো যায়নি। আবার চেষ্টা করুন, অথবা নিচের ঐচ্ছিক WhatsApp লিংকটি ব্যবহার করুন।',
+ err:'অনুগ্রহ করে নাম ও মোবাইল/WhatsApp নম্বর দিন।',ok:'ধন্যবাদ! আপনার অনুরোধ উৎসবের কাছে পৌঁছেছে — আমরা দাম জানিয়ে যোগাযোগ করবো।',
  design:'ডিজাইন',services:'সেবা',cat:{wedding:'বিয়ে',holud:'গায়ে হলুদ',reception:'রিসেপশন / বউভাত',birthday:'জন্মদিন'},
  budgets:['বাজেট পরে জানাবো','৫০ হাজারের মধ্যে','৫০ হাজার – ১ লাখ','১ – ২ লাখ','২ – ৫ লাখ','৫ লাখের বেশি'],
- adminTitle:'দামের অনুরোধসমূহ',adminNote:'এই ডিভাইসে সংরক্ষিত অনুরোধ। আসল অনুরোধ WhatsApp ও ইমেইলে পৌঁছায় — এখানে দাম বসিয়ে কাস্টমারকে WhatsApp-এ উত্তর পাঠান।',
+ adminTitle:'দামের অনুরোধসমূহ',adminNote:'এই ডিভাইসে সংরক্ষিত অনুরোধ। আসল অনুরোধ support@utsab.online ইমেইলে পৌঁছায় — এখানে দাম বসিয়ে কাস্টমারকে উত্তর পাঠান।',
  adminEmpty:'এখনো কোনো অনুরোধ সংরক্ষিত নেই।',amount:'সাজেস্ট করা দাম (টাকা)',save:'সংরক্ষণ',reply:'WhatsApp-এ উত্তর',del:'মুছুন',
  status:{new:'নতুন',seen:'দেখা হয়েছে',quoted:'দাম জানানো হয়েছে',done:'সম্পন্ন'},
  replyText:(n,d,a)=>'আসসালামু আলাইকুম '+n+', উৎসব থেকে বলছি। আপনার পছন্দের ডিজাইন "'+d+'" অনুযায়ী পুরো আয়োজনের আনুমানিক দাম: '+a+' টাকা। বিস্তারিত জানতে চাইলে জানাবেন, ধন্যবাদ।'},
  en:{title:'What this design includes',sub:'Choose the facilities you want, add your contact details and request a quote. We will reply with a price based on your needs.',
  incl:'Included facilities',custom:'Your event details',guests:'How many guests?',date:'Date',district:'District / City',districtPh:'e.g. Sylhet',budget:'Your budget (optional)',
  contact:'Your contact details',name:'Your name *',namePh:'Your name',phone:'Mobile / WhatsApp number *',phonePh:'e.g. 017XXXXXXXX',email:'Email (optional)',note:'Special requirements / note',notePh:'Anything else you want to tell us',
- summary:'Your request summary',send:'Request Quote (WhatsApp)',sendMail:'Send by Email',
- err:'Please give your name and mobile/WhatsApp number.',ok:'Thank you! Your request has been sent — we will contact you with a price.',
+ summary:'Your request summary',send:'Send request',sendWa:'Or send on WhatsApp too (optional)',sending:'Sending…',fail:'Sending failed. Please try again, or use the optional WhatsApp link below.',
+ err:'Please give your name and mobile/WhatsApp number.',ok:'Thank you! Your request has reached Utsab — we will contact you with a price.',
  design:'Design',services:'Services',cat:{wedding:'Wedding',holud:'Gaye Holud',reception:'Reception / Walima',birthday:'Birthday'},
  budgets:['I will share budget later','Under 50,000','50,000 – 1 lakh','1 – 2 lakh','2 – 5 lakh','Over 5 lakh'],
- adminTitle:'Quote Requests',adminNote:'Requests saved on this device. The actual requests arrive on WhatsApp and email — set a price here and reply to the customer on WhatsApp.',
+ adminTitle:'Quote Requests',adminNote:'Requests saved on this device. The actual requests arrive by email at support@utsab.online — set a price here and reply to the customer.',
  adminEmpty:'No requests saved yet.',amount:'Suggested amount (BDT)',save:'Save',reply:'Reply on WhatsApp',del:'Delete',
  status:{new:'New',seen:'Seen',quoted:'Quoted',done:'Done'},
  replyText:(n,d,a)=>'Assalamu alaikum '+n+', this is Utsab. For your chosen design "'+d+'", the estimated price for the full arrangement is BDT '+a+'. Please let us know if you would like the details. Thank you.'}
@@ -793,24 +848,40 @@ function renderQuote(){
   +'<label>'+qEsc(L.note)+'<input type="text" id="q-note" placeholder="'+qEsc(L.notePh)+'" value="'+qEsc(prev?prev.note:'')+'"></label></div>'
   +'<div class="q-h">'+qEsc(L.summary)+'</div><pre class="q-sum" id="q-sum"></pre>'
   +'<div class="q-err" id="q-err"></div><div class="q-ok" id="q-ok"></div>'
-  +'<div class="q-actions"><button type="button" class="btn btn-wa" id="q-send">'+qEsc(L.send)+'</button>'
-  +'<button type="button" class="btn btn-call" id="q-mail">'+qEsc(L.sendMail)+'</button></div>';
+  +'<div class="q-actions"><button type="button" class="btn btn-primary" id="q-send">'+qEsc(L.send)+'</button></div>'
+  +'<button type="button" class="wa-optional" id="q-wa">'+qEsc(L.sendWa)+'</button>';
  document.querySelectorAll('#q-body input,#q-body select').forEach(el=>el.addEventListener('input',qRefresh));
- document.getElementById('q-send').onclick=()=>qSubmit('wa');
- document.getElementById('q-mail').onclick=()=>qSubmit('mail');
+ document.getElementById('q-send').onclick=()=>qSubmit('form');
+ document.getElementById('q-wa').onclick=()=>qSubmit('wa');
  qRefresh();
 }
-function qSubmit(via){
+async function qSubmit(via){
  const L=Q[LANG==='en'?'en':'bn'],d=qData();
  if(!d.name||d.phone.replace(/\D/g,'').length<7){document.getElementById('q-err').textContent=L.err;return;}
  document.getElementById('q-err').textContent='';
  const req=Object.assign({id:Date.now(),created:new Date().toISOString(),status:'new',amount:''},d);
- const all=qLoad();all.unshift(req);qSaveAll(all);
- document.getElementById('q-ok').textContent=L.ok;
- const text=qText(d);
- if(via==='wa')open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank');
- else location.href='mailto:'+MAIL+'?subject='+encodeURIComponent((LANG==='en'?'Quote request: ':'দামের অনুরোধ: ')+d.design)+'&body='+encodeURIComponent(text);
- renderAdmin();
+ const saveLocal=()=>{const all=qLoad();all.unshift(req);qSaveAll(all);renderAdmin();};
+ if(via==='wa'){
+   saveLocal();
+   document.getElementById('q-ok').textContent=L.ok;
+   open('https://wa.me/'+WA+'?text='+encodeURIComponent(qText(d)),'_blank');
+   return;
+ }
+ const btn=document.getElementById('q-send');
+ btn.disabled=true;
+ document.getElementById('q-ok').textContent=L.sending;
+ try{
+   await postToUtsab({_subject:(LANG==='en'?'Quote request: ':'দামের অনুরোধ: ')+d.design,
+     design:d.design,event_type:L.cat[d.cat]||d.cat,services:d.services.join(', '),
+     guests:d.guests,date:d.date,district:d.district,budget:d.budget,
+     name:d.name,phone:d.phone,email:d.email,note:d.note,message:qText(d)});
+   saveLocal();
+   document.getElementById('q-ok').textContent=L.ok;
+ }catch(e){
+   saveLocal();
+   document.getElementById('q-ok').textContent='';
+   document.getElementById('q-err').textContent=L.fail;
+ }finally{btn.disabled=false;}
 }
 // admin view (#admin)
 function qPhoneIntl(ph){let n=String(ph||'').replace(/\D/g,'');
