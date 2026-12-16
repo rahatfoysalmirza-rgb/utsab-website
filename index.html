@@ -166,6 +166,40 @@ footer a{color:var(--maroon);font-weight:600}
 .info-modal{position:fixed;inset:0;z-index:125;background:rgba(10,3,6,.8);backdrop-filter:blur(6px);display:none;overflow-y:auto;padding:18px 12px}
 .info-modal.open{display:block}.info-card{position:relative;max-width:680px;margin:0 auto;background:#170a10;color:#f5ead6;border:1px solid rgba(201,162,75,.5);border-radius:24px;padding:30px 28px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .info-card h3{font-size:clamp(24px,4vw,32px);color:var(--gold-soft);margin:0 48px 14px 0}.info-card p{color:#e8dcc3;margin:0 0 13px;line-height:1.85}.info-card ul{margin:0 0 13px 20px;color:#e8dcc3;line-height:1.85}.info-card a{color:var(--gold-soft);font-weight:700}
+
+/* planner features */
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.plan-card{background:#fff;border:1px solid #f1e4d2;border-radius:22px;padding:28px 24px;box-shadow:0 10px 28px rgba(60,25,35,.07)}
+.plan-card.wide{grid-column:1/-1}
+.plan-card .icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:27px;margin-bottom:14px;background:#fdf0e6}
+.plan-card h3{font-size:22px;color:var(--maroon);margin-bottom:8px}
+.plan-card>p{color:var(--muted);font-size:15.5px;margin-bottom:14px}
+.plan-card label{display:block;font-weight:600;color:var(--maroon);margin-bottom:13px;font-size:15px}
+.plan-card input,.plan-card select,.plan-card textarea{width:100%;margin-top:6px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:var(--cream);color:var(--ink)}
+.plan-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.plan-row{grid-template-columns:1fr}}
+.plan-checks{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.plan-checks label{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;font-weight:600;color:var(--ink);cursor:pointer;background:var(--cream)}
+.plan-checks input{width:auto;margin:0;accent-color:var(--maroon)}
+.plan-out{background:var(--cream);border:1px dashed var(--gold);border-radius:14px;padding:16px;line-height:1.85;margin:14px 0;white-space:pre-wrap}
+.plan-out:empty{display:none}
+.invite-preview{background:linear-gradient(160deg,#2a0d16,#130709 72%);color:#f5ead2;border:1px solid rgba(201,162,75,.6);border-radius:20px;padding:34px 22px;text-align:center;margin-bottom:16px}
+.invite-preview .iv-k{letter-spacing:3px;text-transform:uppercase;color:var(--gold-soft);font-size:12px;font-weight:700}
+.invite-preview .iv-names{font-family:'Great Vibes',cursive;font-size:clamp(34px,6vw,48px);color:#fff;line-height:1.3;margin:10px 0}
+.invite-preview .iv-line{color:#e8dcc3}
+.check-list{list-style:none;margin-top:14px}
+.check-list li{display:flex;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;background:var(--cream);align-items:flex-start}
+.check-list .cd{flex:none;font-weight:800;color:var(--maroon);min-width:118px}
+.story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.story-card{background:#fff;border:1px solid #f1e4d2;border-radius:20px;overflow:hidden;box-shadow:0 10px 28px rgba(60,25,35,.07)}
+.story-card img{width:100%;height:220px;object-fit:cover}
+.story-card .st-body{padding:20px 22px}
+.story-card h3{color:var(--maroon);font-size:20px;margin-bottom:6px}
+.story-card p{color:var(--muted);font-size:15.5px}
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px;text-align:left}
+.pay-card{background:rgba(255,255,255,.08);border:1px solid rgba(230,200,122,.55);border-radius:18px;padding:22px}
+.pay-card h3{color:var(--gold-soft);margin-bottom:8px}
+.pay-card p{color:#f6e3ec;margin:0;font-size:15.5px}
 </style>
 
 <style>
@@ -311,6 +345,7 @@ footer a{color:var(--maroon);font-weight:600}
       <a href="#catalog">ক্যাটালগ</a>
       <a href="#gallery">ছবির গ্যালারি</a>
       <a href="#builder">প্যাকেজ সাজান</a>
+      <a href="#planner"><span data-v-bn="পরিকল্পনা" data-v-en="Plan">পরিকল্পনা</span></a>
       <a href="#why">কেন উৎসব</a>
       <a href="#how">কীভাবে বুক করবেন</a>
       <a href="#contact">যোগাযোগ</a>
@@ -322,6 +357,13 @@ footer a{color:var(--maroon);font-weight:600}
 <button type="button" data-info="about"><span class="mi">✦</span><span data-v-bn="আমাদের সম্পর্কে" data-v-en="About us">আমাদের সম্পর্কে</span></button>
 <a href="#services"><span class="mi">✿</span><span data-v-bn="সেবাসমূহ" data-v-en="Services">সেবাসমূহ</span></a>
 <a href="#builder"><span class="mi">❖</span><span data-v-bn="প্যাকেজ" data-v-en="Packages">প্যাকেজ</span></a>
+<a href="#planner"><span class="mi">✦</span><span data-v-bn="তারিখ ও পরিকল্পনা" data-v-en="Date & Planning">তারিখ ও পরিকল্পনা</span></a>
+<a href="#invitation"><span class="mi">💌</span><span data-v-bn="দাওয়াত ও RSVP" data-v-en="Invitation & RSVP">দাওয়াত ও RSVP</span></a>
+<a href="#checklist"><span class="mi">✓</span><span data-v-bn="বিয়ের চেকলিস্ট" data-v-en="Wedding Checklist">বিয়ের চেকলিস্ট</span></a>
+<a href="#stories"><span class="mi">▦</span><span data-v-bn="ডিজাইন আইডিয়া" data-v-en="Design Ideas">ডিজাইন আইডিয়া</span></a>
+<a href="#celebrity"><span class="mi">★</span><span data-v-bn="সেলিব্রিটি আমন্ত্রণ" data-v-en="Celebrity Invitation">সেলিব্রিটি আমন্ত্রণ</span></a>
+<a href="#more-services"><span class="mi">✿</span><span data-v-bn="আরও সেবা" data-v-en="More services">আরও সেবা</span></a>
+<a href="#reviews"><span class="mi">★</span><span data-v-bn="রিভিউ" data-v-en="Reviews">রিভিউ</span></a>
 <a href="#gallery"><span class="mi">▦</span><span data-v-bn="গ্যালারি" data-v-en="Gallery">গ্যালারি</span></a>
 <button type="button" id="menu-vendor"><span class="mi">🤝</span><span data-v-bn="আমাদের সাথে কাজ করুন" data-v-en="Work with us">আমাদের সাথে কাজ করুন</span></button>
 <span class="dots-sep"></span>
@@ -366,6 +408,12 @@ footer a{color:var(--maroon);font-weight:600}
   </div>
 </div>
 
+
+<div class="wrap" style="padding-top:26px"><div class="band reveal" style="padding:30px 26px">
+<h2 style="font-size:clamp(22px,3.6vw,30px)">✦ <span data-v-bn="সিজনাল অফার" data-v-en="Seasonal offers">সিজনাল অফার</span> ✦</h2>
+<p><span data-v-bn="ঈদ, শীতের বিয়ের মৌসুমসহ বিশেষ সময়ে অফার থাকলে এখানে জানানো হবে। এখনকার অফার জানতে মেসেজ করুন।" data-v-en="Special seasonal offers will be announced here. Message us to ask about current offers.">ঈদ, শীতের বিয়ের মৌসুমসহ বিশেষ সময়ে অফার থাকলে এখানে জানানো হবে। এখনকার অফার জানতে মেসেজ করুন।</span></p>
+<a class="btn btn-wa" href="https://wa.me/393445113676" target="_blank" rel="noopener"><span data-v-bn="অফার জানতে মেসেজ করুন" data-v-en="Ask about offers">অফার জানতে মেসেজ করুন</span></a>
+</div></div>
 <section id="services">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -380,6 +428,7 @@ footer a{color:var(--maroon);font-weight:600}
       <div class="card reveal" data-service="venue" tabindex="0" role="button" aria-label="ভেন্যু ও ডেকোরেশন"><div class="icon i4">🏛️</div><h3>ভেন্যু ও ডেকোরেশন</h3><p>কমিউনিটি সেন্টার, হল বা খোলা জায়গা — আপনার পছন্দ আর অতিথির সংখ্যা অনুযায়ী জায়গা ও সাজসজ্জার ব্যবস্থা।</p><span class="card-cta">কাস্টমাইজ করতে চাপ দিন</span></div>
       <div class="card reveal" data-service="food" tabindex="0" role="button" aria-label="খাবার ও ক্যাটারিং"><div class="icon i5">🍽️</div><h3>খাবার ও ক্যাটারিং</h3><p>অতিথিদের জন্য মানসম্মত খাবারের আয়োজন, মেনু আপনার পছন্দ অনুযায়ী সাজানো।</p><span class="card-cta">কাস্টমাইজ করতে চাপ দিন</span></div>
       <div class="card reveal" data-service="photo" tabindex="0" role="button" aria-label="ছবি, ভিডিও ও মেকআপ"><div class="icon i6">📸</div><h3>ছবি, ভিডিও ও মেকআপ</h3><p>স্মৃতি ধরে রাখতে ফটোগ্রাফি-ভিডিওগ্রাফি, আর বিশেষ দিনের সাজে মেকআপের ব্যবস্থা।</p><span class="card-cta">কাস্টমাইজ করতে চাপ দিন</span></div>
+      <a class="card reveal" href="#celebrity" style="display:block"><div class="icon i2">★</div><h3><span data-v-bn="সেলিব্রিটি / শিল্পী আমন্ত্রণ" data-v-en="Celebrity / Artist Invitation">সেলিব্রিটি / শিল্পী আমন্ত্রণ</span></h3><p><span data-v-bn="আপনার অনুষ্ঠানে প্রিয় শিল্পীকে গান, নাচ বা পারফরম্যান্সের জন্য আমন্ত্রণ জানাতে চান? অনুরোধ পাঠান — আমরা যোগাযোগ করে জানাবো।" data-v-en="Want to invite a favourite artist to sing, dance or perform at your programme? Send a request — we will contact them and let you know.">আপনার অনুষ্ঠানে প্রিয় শিল্পীকে গান, নাচ বা পারফরম্যান্সের জন্য আমন্ত্রণ জানাতে চান? অনুরোধ পাঠান — আমরা যোগাযোগ করে জানাবো।</span></p><span class="card-cta"><span data-v-bn="অনুরোধ পাঠাতে চাপ দিন" data-v-en="Tap to send a request">অনুরোধ পাঠাতে চাপ দিন</span></span></a>
     </div>
   </div>
 </section>
@@ -510,6 +559,322 @@ footer a{color:var(--maroon);font-weight:600}
         <a class="wa-optional" id="b-wa" target="_blank" rel="noopener">চাইলে WhatsApp-এও পাঠান (ঐচ্ছিক)</a>
         <p class="note">পাঠালে আমরা আপনার বাজেট অনুযায়ী পরিকল্পনা সাজিয়ে জানাবো।</p>
       </aside>
+    </div>
+  </div>
+</section>
+
+
+<section id="planner" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker"><span data-v-bn="পরিকল্পনা সহজ করুন" data-v-en="Plan with ease">পরিকল্পনা সহজ করুন</span></div>
+      <h2><span data-v-bn="তারিখ, বাজেট আর পুরো অনুষ্ঠান একসাথে" data-v-en="Date, budget and the full celebration together">তারিখ, বাজেট আর পুরো অনুষ্ঠান একসাথে</span></h2>
+      <p><span data-v-bn="তারিখ ফাঁকা আছে কি না জানুন, বাজেট অনুযায়ী সেবা সাজান, হলুদ-বিয়ে-রিসেপশন এক অনুরোধে পাঠান।" data-v-en="Check your date, shape services around your budget, and send holud, wedding and reception in one request.">তারিখ ফাঁকা আছে কি না জানুন, বাজেট অনুযায়ী সেবা সাজান, হলুদ-বিয়ে-রিসেপশন এক অনুরোধে পাঠান।</span></p>
+    </div>
+    <div class="plan-grid">
+
+      <form class="plan-card reveal" id="availability-form">
+        <div class="icon">📅</div>
+        <h3><span data-v-bn="তারিখ ফাঁকা আছে কি না জানুন" data-v-en="Check if your date is available">তারিখ ফাঁকা আছে কি না জানুন</span></h3>
+        <p><span data-v-bn="তারিখ আর জেলা জানান — আমরা দেখে নিশ্চিত করে জানাবো।" data-v-en="Tell us the date and district — we will check and confirm.">তারিখ আর জেলা জানান — আমরা দেখে নিশ্চিত করে জানাবো।</span></p>
+        <div class="plan-row">
+          <label><span data-v-bn="অনুষ্ঠানের তারিখ" data-v-en="Event date">অনুষ্ঠানের তারিখ</span> *<input type="date" id="av-date" required></label>
+          <label><span data-v-bn="জেলা / শহর" data-v-en="District / City">জেলা / শহর</span> *<input type="text" id="av-district" data-v-bn-ph="যেমন: সিলেট" data-v-en-ph="e.g. Sylhet" placeholder="যেমন: সিলেট" required></label>
+        </div>
+        <label><span data-v-bn="অনুষ্ঠানের ধরন" data-v-en="Event type">অনুষ্ঠানের ধরন</span>
+          <select id="av-type"><option value="বিয়ে" data-v-bn="বিয়ে" data-v-en="Wedding">বিয়ে</option><option value="গায়ে হলুদ" data-v-bn="গায়ে হলুদ" data-v-en="Gaye Holud">গায়ে হলুদ</option><option value="রিসেপশন" data-v-bn="রিসেপশন" data-v-en="Reception">রিসেপশন</option><option value="জন্মদিন" data-v-bn="জন্মদিন" data-v-en="Birthday">জন্মদিন</option><option value="অন্যান্য" data-v-bn="অন্যান্য অনুষ্ঠান" data-v-en="Other event">অন্যান্য অনুষ্ঠান</option></select>
+        </label>
+        <div class="plan-row">
+          <label><span data-v-bn="আপনার নাম" data-v-en="Your name">আপনার নাম</span> *<input type="text" id="av-name" data-v-bn-ph="নাম লিখুন" data-v-en-ph="Your name" placeholder="নাম লিখুন" required></label>
+          <label><span data-v-bn="মোবাইল / WhatsApp" data-v-en="Mobile / WhatsApp">মোবাইল / WhatsApp</span> *<input type="tel" id="av-phone" data-v-bn-ph="যেমন: 017XXXXXXXX" data-v-en-ph="e.g. 017XXXXXXXX" placeholder="যেমন: 017XXXXXXXX" required></label>
+        </div>
+        <button type="submit" class="btn btn-primary"><span data-v-bn="তারিখ যাচাইয়ের অনুরোধ পাঠান" data-v-en="Send date check request">তারিখ যাচাইয়ের অনুরোধ পাঠান</span></button>
+        <div class="b-status" id="av-status" role="status"></div>
+      </form>
+
+      <form class="plan-card reveal" id="budget-form">
+        <div class="icon">✦</div>
+        <h3><span data-v-bn="বাজেট অনুযায়ী প্যাকেজ সাজান" data-v-en="Package ideas for your budget">বাজেট অনুযায়ী প্যাকেজ সাজান</span></h3>
+        <p><span data-v-bn="অতিথি সংখ্যা, বাজেট আর অনুষ্ঠান বেছে নিন — কোন সেবাগুলো মানাবে আমরা সাজিয়ে দেখাবো।" data-v-en="Choose guests, budget and events — we will suggest services that fit.">অতিথি সংখ্যা, বাজেট আর অনুষ্ঠান বেছে নিন — কোন সেবাগুলো মানাবে আমরা সাজিয়ে দেখাবো।</span></p>
+        <div class="plan-row">
+          <label><span data-v-bn="অতিথি কতজন?" data-v-en="How many guests?">অতিথি কতজন?</span><input type="number" id="bg-guests" min="10" step="10" value="200"></label>
+          <label><span data-v-bn="আপনার বাজেট" data-v-en="Your budget">আপনার বাজেট</span>
+            <select id="bg-budget"><option value="৫০ হাজারের মধ্যে" data-v-bn="৫০ হাজারের মধ্যে" data-v-en="Under BDT 50,000">৫০ হাজারের মধ্যে</option><option value="৫০ হাজার – ১ লাখ" data-v-bn="৫০ হাজার – ১ লাখ" data-v-en="BDT 50,000 – 100,000">৫০ হাজার – ১ লাখ</option><option value="১ – ২ লাখ" selected data-v-bn="১ – ২ লাখ" data-v-en="BDT 100,000 – 200,000">১ – ২ লাখ</option><option value="২ – ৫ লাখ" data-v-bn="২ – ৫ লাখ" data-v-en="BDT 200,000 – 500,000">২ – ৫ লাখ</option><option value="৫ লাখের বেশি" data-v-bn="৫ লাখের বেশি" data-v-en="Over BDT 500,000">৫ লাখের বেশি</option></select>
+          </label>
+        </div>
+        <div class="plan-checks" id="bg-events">
+          <label><input type="checkbox" value="গায়ে হলুদ"> <span data-v-bn="গায়ে হলুদ" data-v-en="Gaye Holud">গায়ে হলুদ</span></label>
+          <label><input type="checkbox" value="বিয়ে" checked> <span data-v-bn="বিয়ে" data-v-en="Wedding">বিয়ে</span></label>
+          <label><input type="checkbox" value="রিসেপশন"> <span data-v-bn="রিসেপশন" data-v-en="Reception">রিসেপশন</span></label>
+          <label><input type="checkbox" value="জন্মদিন"> <span data-v-bn="জন্মদিন" data-v-en="Birthday">জন্মদিন</span></label>
+        </div>
+        <button type="button" class="btn btn-call" id="bg-suggest"><span data-v-bn="সাজানো প্যাকেজ দেখুন" data-v-en="Show suggested package">সাজানো প্যাকেজ দেখুন</span></button>
+        <div class="plan-out" id="bg-out"></div>
+        <div class="plan-row">
+          <label><span data-v-bn="আপনার নাম" data-v-en="Your name">আপনার নাম</span> *<input type="text" id="bg-name" data-v-bn-ph="নাম লিখুন" data-v-en-ph="Your name" placeholder="নাম লিখুন"></label>
+          <label><span data-v-bn="মোবাইল / WhatsApp" data-v-en="Mobile / WhatsApp">মোবাইল / WhatsApp</span> *<input type="tel" id="bg-phone" data-v-bn-ph="যেমন: 017XXXXXXXX" data-v-en-ph="e.g. 017XXXXXXXX" placeholder="যেমন: 017XXXXXXXX"></label>
+        </div>
+        <button type="submit" class="btn btn-primary"><span data-v-bn="এই প্যাকেজের অনুরোধ পাঠান" data-v-en="Send this package request">এই প্যাকেজের অনুরোধ পাঠান</span></button>
+        <div class="b-status" id="bg-status" role="status"></div>
+      </form>
+
+      <form class="plan-card wide reveal" id="multi-form">
+        <div class="icon">💍</div>
+        <h3><span data-v-bn="হলুদ + বিয়ে + রিসেপশন — একসাথে এক অনুরোধে" data-v-en="Holud + Wedding + Reception — one request">হলুদ + বিয়ে + রিসেপশন — একসাথে এক অনুরোধে</span></h3>
+        <p><span data-v-bn="তিন দিনের পুরো আয়োজন এক দায়িত্বে। যে অনুষ্ঠানগুলো চান বেছে তারিখ দিন।" data-v-en="The full celebration under one responsibility. Choose the events and give the dates.">তিন দিনের পুরো আয়োজন এক দায়িত্বে। যে অনুষ্ঠানগুলো চান বেছে তারিখ দিন।</span></p>
+        <div class="plan-row">
+          <label><span data-v-bn="গায়ে হলুদের তারিখ" data-v-en="Gaye Holud date">গায়ে হলুদের তারিখ</span><input type="date" id="me-holud"></label>
+          <label><span data-v-bn="বিয়ের তারিখ" data-v-en="Wedding date">বিয়ের তারিখ</span><input type="date" id="me-wedding"></label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="রিসেপশনের তারিখ" data-v-en="Reception date">রিসেপশনের তারিখ</span><input type="date" id="me-reception"></label>
+          <label><span data-v-bn="জেলা / শহর" data-v-en="District / City">জেলা / শহর</span> *<input type="text" id="me-district" data-v-bn-ph="যেমন: ঢাকা" data-v-en-ph="e.g. Dhaka" placeholder="যেমন: ঢাকা" required></label>
+        </div>
+        <div class="plan-checks" id="me-services">
+          <label><input type="checkbox" value="স্টেজ ও ডেকোরেশন" checked> <span data-v-bn="স্টেজ ও ডেকোরেশন" data-v-en="Stage & Decoration">স্টেজ ও ডেকোরেশন</span></label>
+          <label><input type="checkbox" value="খাবার ও ক্যাটারিং" checked> <span data-v-bn="খাবার ও ক্যাটারিং" data-v-en="Food & Catering">খাবার ও ক্যাটারিং</span></label>
+          <label><input type="checkbox" value="ছবি ও ভিডিও"> <span data-v-bn="ছবি ও ভিডিও" data-v-en="Photo & Video">ছবি ও ভিডিও</span></label>
+          <label><input type="checkbox" value="মেকআপ"> <span data-v-bn="মেকআপ" data-v-en="Makeup">মেকআপ</span></label>
+          <label><input type="checkbox" value="ভেন্যু / হল"> <span data-v-bn="ভেন্যু / হল" data-v-en="Venue / Hall">ভেন্যু / হল</span></label>
+          <label><input type="checkbox" value="আলো ও সাউন্ড"> <span data-v-bn="আলো ও সাউন্ড" data-v-en="Light & Sound">আলো ও সাউন্ড</span></label>
+          <label><input type="checkbox" value="দাওয়াতের কার্ড"> <span data-v-bn="দাওয়াতের কার্ড" data-v-en="Invitation Cards">দাওয়াতের কার্ড</span></label>
+          <label><input type="checkbox" value="গাড়ি"> <span data-v-bn="গাড়ি" data-v-en="Car">গাড়ি</span></label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="অতিথি কতজন?" data-v-en="How many guests?">অতিথি কতজন?</span><input type="number" id="me-guests" min="10" step="10" value="300"></label>
+          <label><span data-v-bn="আপনার বাজেট (ঐচ্ছিক)" data-v-en="Your budget (optional)">আপনার বাজেট (ঐচ্ছিক)</span>
+            <select id="me-budget"><option value="বাজেট পরে জানাবো" data-v-bn="বাজেট পরে জানাবো" data-v-en="I will share budget later">বাজেট পরে জানাবো</option><option value="১ – ২ লাখ" data-v-bn="১ – ২ লাখ" data-v-en="BDT 100,000 – 200,000">১ – ২ লাখ</option><option value="২ – ৫ লাখ" data-v-bn="২ – ৫ লাখ" data-v-en="BDT 200,000 – 500,000">২ – ৫ লাখ</option><option value="৫ লাখের বেশি" data-v-bn="৫ লাখের বেশি" data-v-en="Over BDT 500,000">৫ লাখের বেশি</option></select>
+          </label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="আপনার নাম" data-v-en="Your name">আপনার নাম</span> *<input type="text" id="me-name" data-v-bn-ph="নাম লিখুন" data-v-en-ph="Your name" placeholder="নাম লিখুন" required></label>
+          <label><span data-v-bn="মোবাইল / WhatsApp" data-v-en="Mobile / WhatsApp">মোবাইল / WhatsApp</span> *<input type="tel" id="me-phone" data-v-bn-ph="যেমন: 017XXXXXXXX" data-v-en-ph="e.g. 017XXXXXXXX" placeholder="যেমন: 017XXXXXXXX" required></label>
+        </div>
+        <button type="submit" class="btn btn-primary"><span data-v-bn="পুরো অনুষ্ঠানের অনুরোধ পাঠান" data-v-en="Send full celebration request">পুরো অনুষ্ঠানের অনুরোধ পাঠান</span></button>
+        <div class="b-status" id="me-status" role="status"></div>
+      </form>
+
+      <form class="plan-card wide reveal" id="celebrity">
+        <div class="icon">★</div>
+        <h3><span data-v-bn="সেলিব্রিটি / শিল্পী আমন্ত্রণ" data-v-en="Celebrity / Artist Invitation">সেলিব্রিটি / শিল্পী আমন্ত্রণ</span></h3>
+        <p><span data-v-bn="আপনার অনুষ্ঠানে প্রিয় শিল্পীকে গান, নাচ, উপস্থাপনা বা পারফরম্যান্সের জন্য আমন্ত্রণ জানাতে চান? কার কথা ভাবছেন আর অনুষ্ঠানের বিবরণ জানান — আমরা যোগাযোগ করে সম্ভব কি না জানাবো।" data-v-en="Want a favourite artist to sing, dance, host or perform at your programme? Tell us who you have in mind and your event details — we will contact them and let you know if it is possible.">আপনার অনুষ্ঠানে প্রিয় শিল্পীকে গান, নাচ, উপস্থাপনা বা পারফরম্যান্সের জন্য আমন্ত্রণ জানাতে চান? কার কথা ভাবছেন আর অনুষ্ঠানের বিবরণ জানান — আমরা যোগাযোগ করে সম্ভব কি না জানাবো।</span></p>
+        <div class="plan-row">
+          <label><span data-v-bn="শিল্পীর নাম (যদি নির্দিষ্ট কেউ থাকেন)" data-v-en="Artist name (if you have someone in mind)">শিল্পীর নাম (যদি নির্দিষ্ট কেউ থাকেন)</span><input type="text" id="ce-artist" data-v-bn-ph="শিল্পীর নাম লিখুন" data-v-en-ph="Write the artist name" placeholder="শিল্পীর নাম লিখুন"></label>
+          <label><span data-v-bn="কী ধরনের পারফরম্যান্স চান?" data-v-en="What kind of performance?">কী ধরনের পারফরম্যান্স চান?</span>
+            <select id="ce-kind"><option value="গান" data-v-bn="গান" data-v-en="Singing">গান</option><option value="নাচ" data-v-bn="নাচ" data-v-en="Dance">নাচ</option><option value="উপস্থাপনা" data-v-bn="উপস্থাপনা" data-v-en="Hosting">উপস্থাপনা</option><option value="অন্যান্য পারফরম্যান্স" data-v-bn="অন্যান্য পারফরম্যান্স" data-v-en="Other performance">অন্যান্য পারফরম্যান্স</option></select>
+          </label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="অনুষ্ঠানের ধরন" data-v-en="Event type">অনুষ্ঠানের ধরন</span>
+            <select id="ce-type"><option value="বিয়ে" data-v-bn="বিয়ে" data-v-en="Wedding">বিয়ে</option><option value="গায়ে হলুদ" data-v-bn="গায়ে হলুদ" data-v-en="Gaye Holud">গায়ে হলুদ</option><option value="রিসেপশন" data-v-bn="রিসেপশন" data-v-en="Reception">রিসেপশন</option><option value="জন্মদিন" data-v-bn="জন্মদিন" data-v-en="Birthday">জন্মদিন</option><option value="অন্যান্য" data-v-bn="অন্যান্য অনুষ্ঠান" data-v-en="Other event">অন্যান্য অনুষ্ঠান</option></select>
+          </label>
+          <label><span data-v-bn="অনুষ্ঠানের তারিখ" data-v-en="Event date">অনুষ্ঠানের তারিখ</span><input type="date" id="ce-date"></label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="জেলা / শহর" data-v-en="District / City">জেলা / শহর</span> *<input type="text" id="ce-district" data-v-bn-ph="যেমন: সিলেট" data-v-en-ph="e.g. Sylhet" placeholder="যেমন: সিলেট" required></label>
+          <label><span data-v-bn="অতিথি কতজন?" data-v-en="How many guests?">অতিথি কতজন?</span><input type="number" id="ce-guests" min="10" step="10" value="300"></label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="আপনার নাম" data-v-en="Your name">আপনার নাম</span> *<input type="text" id="ce-name" data-v-bn-ph="নাম লিখুন" data-v-en-ph="Your name" placeholder="নাম লিখুন" required></label>
+          <label><span data-v-bn="মোবাইল / WhatsApp" data-v-en="Mobile / WhatsApp">মোবাইল / WhatsApp</span> *<input type="tel" id="ce-phone" data-v-bn-ph="যেমন: 017XXXXXXXX" data-v-en-ph="e.g. 017XXXXXXXX" placeholder="যেমন: 017XXXXXXXX" required></label>
+        </div>
+        <label><span data-v-bn="আর কিছু বলতে চান?" data-v-en="Anything else?">আর কিছু বলতে চান?</span><textarea id="ce-note" rows="2" data-v-bn-ph="বিশেষ কোনো চাহিদা থাকলে লিখুন" data-v-en-ph="Any special requirements" placeholder="বিশেষ কোনো চাহিদা থাকলে লিখুন"></textarea></label>
+        <button type="submit" class="btn btn-primary"><span data-v-bn="শিল্পী আমন্ত্রণের অনুরোধ পাঠান" data-v-en="Send artist invitation request">শিল্পী আমন্ত্রণের অনুরোধ পাঠান</span></button>
+        <div class="b-status" id="ce-status" role="status"></div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<section id="invitation" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker"><span data-v-bn="ডিজিটাল দাওয়াত" data-v-en="Digital invitation">ডিজিটাল দাওয়াত</span></div>
+      <h2><span data-v-bn="দাওয়াত কার্ড ও অতিথির RSVP" data-v-en="Invitation card & guest RSVP">দাওয়াত কার্ড ও অতিথির RSVP</span></h2>
+      <p><span data-v-bn="নাম, তারিখ আর জায়গা লিখলেই কার্ডের নমুনা তৈরি। অতিথিরা নিচে আসবেন কি না জানাতে পারবেন।" data-v-en="Write the names, date and venue to preview the card. Guests can reply below.">নাম, তারিখ আর জায়গা লিখলেই কার্ডের নমুনা তৈরি। অতিথিরা নিচে আসবেন কি না জানাতে পারবেন।</span></p>
+    </div>
+    <div class="plan-grid">
+      <div class="plan-card reveal">
+        <div class="invite-preview">
+          <div class="iv-k"><span data-v-bn="আপনি আমন্ত্রিত" data-v-en="You are invited">আপনি আমন্ত্রিত</span></div>
+          <div class="iv-names" id="iv-names">A &amp; B</div>
+          <div class="iv-line" id="iv-when"></div>
+          <div class="iv-line" id="iv-where"></div>
+          <div class="iv-line">✦ <span data-v-bn="উৎসব" data-v-en="Utsab">উৎসব</span> ✦</div>
+        </div>
+        <label><span data-v-bn="বর-কনের নাম" data-v-en="Couple names">বর-কনের নাম</span><input type="text" id="iv-name-in" data-v-bn-ph="যেমন: আরিফ ও নুসরাত" data-v-en-ph="e.g. Arif & Nusrat" placeholder="যেমন: আরিফ ও নুসরাত"></label>
+        <div class="plan-row">
+          <label><span data-v-bn="তারিখ" data-v-en="Date">তারিখ</span><input type="date" id="iv-date-in"></label>
+          <label><span data-v-bn="ভেন্যু / জায়গা" data-v-en="Venue / Place">ভেন্যু / জায়গা</span><input type="text" id="iv-venue-in" data-v-bn-ph="যেমন: সিলেট" data-v-en-ph="e.g. Sylhet" placeholder="যেমন: সিলেট"></label>
+        </div>
+        <button type="button" class="btn btn-call" id="iv-share"><span data-v-bn="WhatsApp-এ দাওয়াত পাঠান" data-v-en="Share invitation on WhatsApp">WhatsApp-এ দাওয়াত পাঠান</span></button>
+      </div>
+      <form class="plan-card reveal" id="rsvp-form">
+        <div class="icon">💌</div>
+        <h3>RSVP</h3>
+        <p><span data-v-bn="অতিথিরা এখানে জানান — আসছেন কি না, কতজন আসছেন।" data-v-en="Guests, please tell us if you are coming and how many of you.">অতিথিরা এখানে জানান — আসছেন কি না, কতজন আসছেন।</span></p>
+        <label><span data-v-bn="আপনার নাম" data-v-en="Your name">আপনার নাম</span> *<input type="text" id="rs-name" data-v-bn-ph="নাম লিখুন" data-v-en-ph="Your name" placeholder="নাম লিখুন" required></label>
+        <div class="plan-row">
+          <label><span data-v-bn="আসছেন তো?" data-v-en="Are you coming?">আসছেন তো?</span>
+            <select id="rs-attend"><option value="আসছি ইনশাআল্লাহ" data-v-bn="আসছি ইনশাআল্লাহ" data-v-en="Coming, InshaAllah">আসছি ইনশাআল্লাহ</option><option value="আসতে পারছি না" data-v-bn="আসতে পারছি না" data-v-en="Cannot come">আসতে পারছি না</option><option value="এখনো নিশ্চিত নই" data-v-bn="এখনো নিশ্চিত নই" data-v-en="Not sure yet">এখনো নিশ্চিত নই</option></select>
+          </label>
+          <label><span data-v-bn="কতজন আসছেন?" data-v-en="How many guests?">কতজন আসছেন?</span><input type="number" id="rs-guests" min="1" max="50" value="2"></label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="অনুষ্ঠানের কোড" data-v-en="Event code">অনুষ্ঠানের কোড</span> *<input type="text" id="rs-code" data-v-bn-ph="কার্ডে দেওয়া কোড" data-v-en-ph="Code on the card" placeholder="কার্ডে দেওয়া কোড" required></label>
+          <label><span data-v-bn="মোবাইল (ঐচ্ছিক)" data-v-en="Mobile (optional)">মোবাইল (ঐচ্ছিক)</span><input type="tel" id="rs-phone" data-v-bn-ph="যেমন: 017XXXXXXXX" data-v-en-ph="e.g. 017XXXXXXXX" placeholder="যেমন: 017XXXXXXXX"></label>
+        </div>
+        <button type="submit" class="btn btn-primary"><span data-v-bn="RSVP পাঠান" data-v-en="Send RSVP">RSVP পাঠান</span></button>
+        <div class="b-status" id="rs-status" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="checklist" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker"><span data-v-bn="ধাপে ধাপে প্রস্তুতি" data-v-en="Step by step">ধাপে ধাপে প্রস্তুতি</span></div>
+      <h2><span data-v-bn="বিয়ের চেকলিস্ট তৈরি করুন" data-v-en="Create your wedding checklist">বিয়ের চেকলিস্ট তৈরি করুন</span></h2>
+      <p><span data-v-bn="বিয়ের তারিখ দিন — তারিখ থেকে পিছিয়ে কোন কাজ কবে করতে হবে সাজিয়ে দিচ্ছি।" data-v-en="Give the wedding date — we count back and list what to do and when.">বিয়ের তারিখ দিন — তারিখ থেকে পিছিয়ে কোন কাজ কবে করতে হবে সাজিয়ে দিচ্ছি।</span></p>
+    </div>
+    <div class="plan-card reveal" style="max-width:760px;margin:0 auto">
+      <div class="plan-row">
+        <label><span data-v-bn="বিয়ের তারিখ" data-v-en="Wedding date">বিয়ের তারিখ</span><input type="date" id="ck-date"></label>
+        <div style="align-self:end;padding-bottom:13px"><button type="button" class="btn btn-primary" id="ck-make"><span data-v-bn="চেকলিস্ট তৈরি করুন" data-v-en="Create checklist">চেকলিস্ট তৈরি করুন</span></button></div>
+      </div>
+      <ul class="check-list" id="ck-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="stories" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker"><span data-v-bn="সাম্প্রতিক ডিজাইন আইডিয়া" data-v-en="Recent design ideas">সাম্প্রতিক ডিজাইন আইডিয়া</span></div>
+      <h2><span data-v-bn="ডিজাইন আইডিয়া ও পোর্টফোলিও" data-v-en="Design ideas & portfolio">ডিজাইন আইডিয়া ও পোর্টফোলিও</span></h2>
+      <p><span data-v-bn="পছন্দের স্টাইল বেছে নিন — আপনার অনুষ্ঠান আপনার মতো করে সাজানো হবে।" data-v-en="Choose a style you love — your event will be arranged your way.">পছন্দের স্টাইল বেছে নিন — আপনার অনুষ্ঠান আপনার মতো করে সাজানো হবে।</span></p>
+    </div>
+    <div class="story-grid">
+      <article class="story-card reveal"><img src="images/wedding-01.webp" alt="Wedding design idea" loading="lazy"><div class="st-body"><h3><span data-v-bn="ফুলের আর্চে রাজকীয় বিয়ে" data-v-en="Royal wedding under a floral arch">ফুলের আর্চে রাজকীয় বিয়ে</span></h3><p><span data-v-bn="মেরুন-সোনালি স্টেজ, ফুলের সাজ আর উষ্ণ আলো — বড় বিয়ের জন্য প্রিমিয়াম লুক।" data-v-en="Maroon-gold stage, floral decor and warm light — a premium look for a grand wedding.">মেরুন-সোনালি স্টেজ, ফুলের সাজ আর উষ্ণ আলো — বড় বিয়ের জন্য প্রিমিয়াম লুক।</span></p></div></article>
+      <article class="story-card reveal"><img src="images/holud-01.webp" alt="Holud design idea" loading="lazy"><div class="st-body"><h3><span data-v-bn="রঙিন গায়ে হলুদ" data-v-en="Colourful gaye holud">রঙিন গায়ে হলুদ</span></h3><p><span data-v-bn="হলুদ-কমলা রঙ, গাঁদা ফুল আর গানের আসর — আনন্দে ভরা হলুদের আয়োজন।" data-v-en="Yellow-orange colours, marigolds and music — a holud full of joy.">হলুদ-কমলা রঙ, গাঁদা ফুল আর গানের আসর — আনন্দে ভরা হলুদের আয়োজন।</span></p></div></article>
+      <article class="story-card reveal"><img src="images/reception-01.webp" alt="Reception design idea" loading="lazy"><div class="st-body"><h3><span data-v-bn="এলিগ্যান্ট রিসেপশন" data-v-en="Elegant reception">এলিগ্যান্ট রিসেপশন</span></h3><p><span data-v-bn="সাদা ফুলের টেবিল সাজ আর নরম আলো — অতিথিদের জন্য পরিপাটি আপ্যায়ন।" data-v-en="White floral table decor and soft light — graceful hospitality for your guests.">সাদা ফুলের টেবিল সাজ আর নরম আলো — অতিথিদের জন্য পরিপাটি আপ্যায়ন।</span></p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="booking-payment" style="padding-top:0">
+  <div class="wrap">
+    <div class="band reveal">
+      <h2><span data-v-bn="বুকিং নিশ্চিত করুন সহজে" data-v-en="Confirm your booking easily">বুকিং নিশ্চিত করুন সহজে</span></h2>
+      <p><span data-v-bn="তারিখ নিশ্চিত হওয়ার পর অগ্রিম বুকিংয়ের জন্য bKash বা Nagad-এ পাঠাতে পারবেন। পেমেন্টের বিবরণ আমরা তারিখ নিশ্চিত করার পর জানিয়ে দেবো।" data-v-en="After your date is confirmed, you can send the advance booking payment by bKash or Nagad. We will share the payment details once the date is confirmed.">তারিখ নিশ্চিত হওয়ার পর অগ্রিম বুকিংয়ের জন্য bKash বা Nagad-এ পাঠাতে পারবেন। পেমেন্টের বিবরণ আমরা তারিখ নিশ্চিত করার পর জানিয়ে দেবো।</span></p>
+      <div class="pay-grid">
+        <div class="pay-card"><h3>bKash</h3><p><span data-v-bn="তারিখ নিশ্চিত হলে bKash নম্বর ও পরিমাণ জানিয়ে দেওয়া হবে।" data-v-en="Once the date is confirmed, we will share the bKash number and amount.">তারিখ নিশ্চিত হলে bKash নম্বর ও পরিমাণ জানিয়ে দেওয়া হবে।</span></p></div>
+        <div class="pay-card"><h3>Nagad</h3><p><span data-v-bn="তারিখ নিশ্চিত হলে Nagad নম্বর ও পরিমাণ জানিয়ে দেওয়া হবে।" data-v-en="Once the date is confirmed, we will share the Nagad number and amount.">তারিখ নিশ্চিত হলে Nagad নম্বর ও পরিমাণ জানিয়ে দেওয়া হবে।</span></p></div>
+        <div class="pay-card"><h3><span data-v-bn="নিরাপদ বুকিং" data-v-en="Safe booking">নিরাপদ বুকিং</span></h3><p><span data-v-bn="পেমেন্টের আগে তারিখ, সেবা আর শর্ত সব আলোচনা করে নিশ্চিত করা হয়।" data-v-en="Date, services and terms are all discussed and confirmed before any payment.">পেমেন্টের আগে তারিখ, সেবা আর শর্ত সব আলোচনা করে নিশ্চিত করা হয়।</span></p></div>
+      </div>
+      <a class="btn btn-wa" href="#planner"><span data-v-bn="আগে তারিখ যাচাই করুন" data-v-en="Check your date first">আগে তারিখ যাচাই করুন</span></a>
+    </div>
+  </div>
+</section>
+
+
+<section id="more-services" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker"><span data-v-bn="আরও সেবা" data-v-en="More services">আরও সেবা</span></div>
+      <h2><span data-v-bn="অনুষ্ঠানকে ঘিরে আরও যা যা পাবেন" data-v-en="Everything else around your celebration">অনুষ্ঠানকে ঘিরে আরও যা যা পাবেন</span></h2>
+      <p><span data-v-bn="প্রবাস থেকে বুকিং, লাইভ স্ট্রিমিং, ড্রোন ভিডিও থেকে কর্পোরেট ও ধর্মীয় অনুষ্ঠান — সব এক জায়গায়।" data-v-en="Booking from abroad, live streaming and drone video to corporate and religious events — all in one place.">প্রবাস থেকে বুকিং, লাইভ স্ট্রিমিং, ড্রোন ভিডিও থেকে কর্পোরেট ও ধর্মীয় অনুষ্ঠান — সব এক জায়গায়।</span></p>
+    </div>
+    <div class="grid">
+<a class="card reveal" href="#more-services" data-more-service="প্রবাসী পরিবার বুকিং" style="display:block"><div class="icon i3">🌍</div><h3><span data-v-bn="প্রবাসী পরিবারের বুকিং" data-v-en="Expatriate family booking">প্রবাসী পরিবারের বুকিং</span></h3><p><span data-v-bn="বিদেশে বসেই দেশের অনুষ্ঠান বুক করুন — ভিডিও কলে পরিকল্পনা, ছবি-ভিডিওতে আপডেট।" data-v-en="Book from abroad — plan over video call and follow every update with photos and video.">বিদেশে বসেই দেশের অনুষ্ঠান বুক করুন — ভিডিও কলে পরিকল্পনা, ছবি-ভিডিওতে আপডেট।</span></p><span class="card-cta"><span data-v-bn="অনুরোধ পাঠাতে চাপ দিন" data-v-en="Tap to send a request">অনুরোধ পাঠাতে চাপ দিন</span></span></a>
+<a class="card reveal" href="#more-services" data-more-service="লাইভ স্ট্রিমিং" style="display:block"><div class="icon i3">📡</div><h3><span data-v-bn="লাইভ স্ট্রিমিং" data-v-en="Live streaming">লাইভ স্ট্রিমিং</span></h3><p><span data-v-bn="দূরের আপনজনরা সরাসরি অনুষ্ঠান দেখতে পারবেন, যেখানেই থাকুন।" data-v-en="Loved ones far away can watch the programme live, wherever they are.">দূরের আপনজনরা সরাসরি অনুষ্ঠান দেখতে পারবেন, যেখানেই থাকুন।</span></p><span class="card-cta"><span data-v-bn="অনুরোধ পাঠাতে চাপ দিন" data-v-en="Tap to send a request">অনুরোধ পাঠাতে চাপ দিন</span></span></a>
+<a class="card reveal" href="#more-services" data-more-service="ড্রোন ভিডিও" style="display:block"><div class="icon i3">🚁</div><h3><span data-v-bn="ড্রোন ভিডিও" data-v-en="Drone video">ড্রোন ভিডিও</span></h3><p><span data-v-bn="আকাশ থেকে অনুষ্ঠানের সিনেমাটিক ভিডিও — ভেন্যু আর সাজের পুরো দৃশ্য।" data-v-en="Cinematic aerial video of your venue and celebration.">আকাশ থেকে অনুষ্ঠানের সিনেমাটিক ভিডিও — ভেন্যু আর সাজের পুরো দৃশ্য।</span></p><span class="card-cta"><span data-v-bn="অনুরোধ পাঠাতে চাপ দিন" data-v-en="Tap to send a request">অনুরোধ পাঠাতে চাপ দিন</span></span></a>
+<a class="card reveal" href="#more-services" data-more-service="মেহেদি" style="display:block"><div class="icon i3">🌿</div><h3><span data-v-bn="মেহেদি" data-v-en="Mehndi">মেহেদি</span></h3><p><span data-v-bn="কনে ও অতিথিদের জন্য সুন্দর মেহেদি ডিজাইনের ব্যবস্থা।" data-v-en="Beautiful mehndi designs for the bride and guests.">কনে ও অতিথিদের জন্য সুন্দর মেহেদি ডিজাইনের ব্যবস্থা।</span></p><span class="card-cta"><span data-v-bn="অনুরোধ পাঠাতে চাপ দিন" data-v-en="Tap to send a request">অনুরোধ পাঠাতে চাপ দিন</span></span></a>
+<a class="card reveal" href="#more-services" data-more-service="মেকআপ" style="display:block"><div class="icon i3">💄</div><h3><span data-v-bn="মেকআপ" data-v-en="Makeup">মেকআপ</span></h3><p><span data-v-bn="বিশেষ দিনের সাজে অভিজ্ঞ মেকআপের ব্যবস্থা।" data-v-en="Experienced makeup for your special day.">বিশেষ দিনের সাজে অভিজ্ঞ মেকআপের ব্যবস্থা।</span></p><span class="card-cta"><span data-v-bn="অনুরোধ পাঠাতে চাপ দিন" data-v-en="Tap to send a request">অনুরোধ পাঠাতে চাপ দিন</span></span></a>
+<a class="card reveal" href="#more-services" data-more-service="গাড়ি সাজানো" style="display:block"><div class="icon i3">🚗</div><h3><span data-v-bn="গাড়ি সাজানো" data-v-en="Car decoration">গাড়ি সাজানো</span></h3><p><span data-v-bn="বর-কনের গাড়ি ফুলে সাজিয়ে দেওয়া হয়।" data-v-en="The couple's car decorated with flowers.">বর-কনের গাড়ি ফুলে সাজিয়ে দেওয়া হয়।</span></p><span class="card-cta"><span data-v-bn="অনুরোধ পাঠাতে চাপ দিন" data-v-en="Tap to send a request">অনুরোধ পাঠাতে চাপ দিন</span></span></a>
+<a class="card reveal" href="#more-services" data-more-service="কর্পোরেট অনুষ্ঠান" style="display:block"><div class="icon i3">🏢</div><h3><span data-v-bn="কর্পোরেট অনুষ্ঠান" data-v-en="Corporate events">কর্পোরেট অনুষ্ঠান</span></h3><p><span data-v-bn="অফিসের অনুষ্ঠান, সেমিনার, উদ্বোধন — পুরো আয়োজন এক দায়িত্বে।" data-v-en="Office events, seminars and launches — fully arranged.">অফিসের অনুষ্ঠান, সেমিনার, উদ্বোধন — পুরো আয়োজন এক দায়িত্বে।</span></p><span class="card-cta"><span data-v-bn="অনুরোধ পাঠাতে চাপ দিন" data-v-en="Tap to send a request">অনুরোধ পাঠাতে চাপ দিন</span></span></a>
+<a class="card reveal" href="#more-services" data-more-service="ধর্মীয় অনুষ্ঠান" style="display:block"><div class="icon i3">🕌</div><h3><span data-v-bn="ধর্মীয় অনুষ্ঠান" data-v-en="Religious events">ধর্মীয় অনুষ্ঠান</span></h3><p><span data-v-bn="মিলাদ, ওয়াজ মাহফিল, ইফতার — সম্মানজনক ও পরিপাটি আয়োজন।" data-v-en="Milad, waz mahfil and iftar — respectful, well-organised arrangements.">মিলাদ, ওয়াজ মাহফিল, ইফতার — সম্মানজনক ও পরিপাটি আয়োজন।</span></p><span class="card-cta"><span data-v-bn="অনুরোধ পাঠাতে চাপ দিন" data-v-en="Tap to send a request">অনুরোধ পাঠাতে চাপ দিন</span></span></a>
+    </div>
+    <div class="plan-grid" style="margin-top:26px">
+      <form class="plan-card reveal" id="more-form">
+        <div class="icon">✿</div>
+        <h3><span data-v-bn="সেবার অনুরোধ পাঠান" data-v-en="Request a service">সেবার অনুরোধ পাঠান</span></h3>
+        <label><span data-v-bn="কোন সেবা চান?" data-v-en="Which service?">কোন সেবা চান?</span><select id="ms-service"><option value="প্রবাসী পরিবার বুকিং" data-v-bn="প্রবাসী পরিবারের বুকিং" data-v-en="Expatriate family booking">প্রবাসী পরিবারের বুকিং</option>
+<option value="লাইভ স্ট্রিমিং" data-v-bn="লাইভ স্ট্রিমিং" data-v-en="Live streaming">লাইভ স্ট্রিমিং</option>
+<option value="ড্রোন ভিডিও" data-v-bn="ড্রোন ভিডিও" data-v-en="Drone video">ড্রোন ভিডিও</option>
+<option value="মেহেদি" data-v-bn="মেহেদি" data-v-en="Mehndi">মেহেদি</option>
+<option value="মেকআপ" data-v-bn="মেকআপ" data-v-en="Makeup">মেকআপ</option>
+<option value="গাড়ি সাজানো" data-v-bn="গাড়ি সাজানো" data-v-en="Car decoration">গাড়ি সাজানো</option>
+<option value="কর্পোরেট অনুষ্ঠান" data-v-bn="কর্পোরেট অনুষ্ঠান" data-v-en="Corporate events">কর্পোরেট অনুষ্ঠান</option>
+<option value="ধর্মীয় অনুষ্ঠান" data-v-bn="ধর্মীয় অনুষ্ঠান" data-v-en="Religious events">ধর্মীয় অনুষ্ঠান</option>
+<option value="অন্যান্য সেবা" data-v-bn="অন্যান্য সেবা" data-v-en="Other service">অন্যান্য সেবা</option></select></label>
+        <div class="plan-row">
+          <label><span data-v-bn="অনুষ্ঠানের তারিখ" data-v-en="Event date">অনুষ্ঠানের তারিখ</span><input type="date" id="ms-date"></label>
+          <label><span data-v-bn="জেলা / শহর" data-v-en="District / City">জেলা / শহর</span> *<input type="text" id="ms-district" data-v-bn-ph="যেমন: সিলেট" data-v-en-ph="e.g. Sylhet" placeholder="যেমন: সিলেট" required></label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="আপনার নাম" data-v-en="Your name">আপনার নাম</span> *<input type="text" id="ms-name" data-v-bn-ph="নাম লিখুন" data-v-en-ph="Your name" placeholder="নাম লিখুন" required></label>
+          <label><span data-v-bn="মোবাইল / WhatsApp" data-v-en="Mobile / WhatsApp">মোবাইল / WhatsApp</span> *<input type="tel" id="ms-phone" data-v-bn-ph="যেমন: 017XXXXXXXX" data-v-en-ph="e.g. 017XXXXXXXX" placeholder="যেমন: 017XXXXXXXX" required></label>
+        </div>
+        <label><span data-v-bn="আর কিছু বলতে চান?" data-v-en="Anything else?">আর কিছু বলতে চান?</span><textarea id="ms-note" rows="2" data-v-bn-ph="বিশেষ কোনো চাহিদা থাকলে লিখুন" data-v-en-ph="Any special requirements" placeholder="বিশেষ কোনো চাহিদা থাকলে লিখুন"></textarea></label>
+        <button type="submit" class="btn btn-primary"><span data-v-bn="অনুরোধ পাঠান" data-v-en="Send request">অনুরোধ পাঠান</span></button>
+        <div class="b-status" id="ms-status" role="status"></div>
+      </form>
+      <form class="plan-card reveal" id="expat-form">
+        <div class="icon">🌍</div>
+        <h3><span data-v-bn="প্রবাস থেকে বুকিং — ভিডিও কলে পরিকল্পনা" data-v-en="Book from abroad — plan on video call">প্রবাস থেকে বুকিং — ভিডিও কলে পরিকল্পনা</span></h3>
+        <p><span data-v-bn="আপনি বিদেশে, অনুষ্ঠান বাংলাদেশে — ভিডিও কলে বসে পুরো পরিকল্পনা সাজিয়ে নিন, আয়োজনের দায়িত্ব আমাদের।" data-v-en="You are abroad, the event is in Bangladesh — plan everything together on a video call, we handle the arrangements.">আপনি বিদেশে, অনুষ্ঠান বাংলাদেশে — ভিডিও কলে বসে পুরো পরিকল্পনা সাজিয়ে নিন, আয়োজনের দায়িত্ব আমাদের।</span></p>
+        <div class="plan-row">
+          <label><span data-v-bn="কোন দেশ থেকে বুক করছেন?" data-v-en="Which country are you in?">কোন দেশ থেকে বুক করছেন?</span> *<input type="text" id="ex-country" data-v-bn-ph="যেমন: ইতালি" data-v-en-ph="e.g. Italy" placeholder="যেমন: ইতালি" required></label>
+          <label><span data-v-bn="ভিডিও কলের সুবিধাজনক সময়" data-v-en="Good time for a video call">ভিডিও কলের সুবিধাজনক সময়</span><input type="text" id="ex-time" data-v-bn-ph="যেমন: রাত ৯টা (আপনার সময়)" data-v-en-ph="e.g. 9 pm your time" placeholder="যেমন: রাত ৯টা (আপনার সময়)"></label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="অনুষ্ঠানের ধরন" data-v-en="Event type">অনুষ্ঠানের ধরন</span>
+            <select id="ex-type"><option value="বিয়ে" data-v-bn="বিয়ে" data-v-en="Wedding">বিয়ে</option><option value="গায়ে হলুদ" data-v-bn="গায়ে হলুদ" data-v-en="Gaye Holud">গায়ে হলুদ</option><option value="রিসেপশন" data-v-bn="রিসেপশন" data-v-en="Reception">রিসেপশন</option><option value="জন্মদিন" data-v-bn="জন্মদিন" data-v-en="Birthday">জন্মদিন</option><option value="অন্যান্য" data-v-bn="অন্যান্য অনুষ্ঠান" data-v-en="Other event">অন্যান্য অনুষ্ঠান</option></select>
+          </label>
+          <label><span data-v-bn="অনুষ্ঠানের তারিখ" data-v-en="Event date">অনুষ্ঠানের তারিখ</span><input type="date" id="ex-date"></label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="বাংলাদেশে কোন জেলায়?" data-v-en="Which district in Bangladesh?">বাংলাদেশে কোন জেলায়?</span> *<input type="text" id="ex-district" data-v-bn-ph="যেমন: সুনামগঞ্জ" data-v-en-ph="e.g. Sunamganj" placeholder="যেমন: সুনামগঞ্জ" required></label>
+          <label><span data-v-bn="লাইভ স্ট্রিমিং চান?" data-v-en="Want live streaming?">লাইভ স্ট্রিমিং চান?</span>
+            <select id="ex-live"><option value="হ্যাঁ" data-v-bn="হ্যাঁ, চাই" data-v-en="Yes, please">হ্যাঁ, চাই</option><option value="না" data-v-bn="না, লাগবে না" data-v-en="No, thanks">না, লাগবে না</option></select>
+          </label>
+        </div>
+        <div class="plan-row">
+          <label><span data-v-bn="আপনার নাম" data-v-en="Your name">আপনার নাম</span> *<input type="text" id="ex-name" data-v-bn-ph="নাম লিখুন" data-v-en-ph="Your name" placeholder="নাম লিখুন" required></label>
+          <label><span data-v-bn="WhatsApp নম্বর (দেশের কোডসহ)" data-v-en="WhatsApp number (with country code)">WhatsApp নম্বর (দেশের কোডসহ)</span> *<input type="tel" id="ex-phone" data-v-bn-ph="যেমন: +39 ..." data-v-en-ph="e.g. +39 ..." placeholder="যেমন: +39 ..." required></label>
+        </div>
+        <button type="submit" class="btn btn-primary"><span data-v-bn="ভিডিও কল বুক করুন" data-v-en="Book a video call">ভিডিও কল বুক করুন</span></button>
+        <div class="b-status" id="ex-status" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker"><span data-v-bn="আপনাদের মতামত" data-v-en="Your words">আপনাদের মতামত</span></div>
+      <h2><span data-v-bn="ক্লায়েন্ট রিভিউ" data-v-en="Client reviews">ক্লায়েন্ট রিভিউ</span></h2>
+      <p><span data-v-bn="উৎসবের আয়োজনে অনুষ্ঠান করে থাকলে আপনার অভিজ্ঞতা জানান — আপনার মতামতই আমাদের এগিয়ে যাওয়ার শক্তি।" data-v-en="If Utsab arranged your event, please share your experience — your words help us grow.">উৎসবের আয়োজনে অনুষ্ঠান করে থাকলে আপনার অভিজ্ঞতা জানান — আপনার মতামতই আমাদের এগিয়ে যাওয়ার শক্তি।</span></p>
+    </div>
+    <div class="plan-card reveal" style="max-width:760px;margin:0 auto">
+      <form id="review-form">
+        <div class="plan-row">
+          <label><span data-v-bn="আপনার নাম" data-v-en="Your name">আপনার নাম</span> *<input type="text" id="rv-name" data-v-bn-ph="নাম লিখুন" data-v-en-ph="Your name" placeholder="নাম লিখুন" required></label>
+          <label><span data-v-bn="কোন অনুষ্ঠান ছিল?" data-v-en="Which event was it?">কোন অনুষ্ঠান ছিল?</span>
+            <select id="rv-event"><option value="বিয়ে" data-v-bn="বিয়ে" data-v-en="Wedding">বিয়ে</option><option value="গায়ে হলুদ" data-v-bn="গায়ে হলুদ" data-v-en="Gaye Holud">গায়ে হলুদ</option><option value="রিসেপশন" data-v-bn="রিসেপশন" data-v-en="Reception">রিসেপশন</option><option value="জন্মদিন" data-v-bn="জন্মদিন" data-v-en="Birthday">জন্মদিন</option><option value="অন্যান্য" data-v-bn="অন্যান্য অনুষ্ঠান" data-v-en="Other event">অন্যান্য অনুষ্ঠান</option></select>
+          </label>
+        </div>
+        <label><span data-v-bn="আপনার রেটিং" data-v-en="Your rating">আপনার রেটিং</span>
+          <select id="rv-rating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+        </label>
+        <label><span data-v-bn="আপনার অভিজ্ঞতা লিখুন" data-v-en="Write your experience">আপনার অভিজ্ঞতা লিখুন</span> *<textarea id="rv-text" rows="3" data-v-bn-ph="আয়োজন কেমন ছিল লিখুন" data-v-en-ph="How was the arrangement?" placeholder="আয়োজন কেমন ছিল লিখুন" required></textarea></label>
+        <button type="submit" class="btn btn-primary"><span data-v-bn="রিভিউ পাঠান" data-v-en="Send review">রিভিউ পাঠান</span></button>
+        <div class="b-status" id="rv-status" role="status"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -1353,6 +1718,128 @@ vendorLangHook();
 if(location.hash==='#vendor'||location.hash==='#work-with-us')openVendor();
 window.addEventListener('hashchange',function(){if(location.hash==='#vendor'||location.hash==='#work-with-us')openVendor();});
 
+
+
+// ---- planner features ----
+async function sendFeature(subject,fields,statusId,btn){
+ const st=document.getElementById(statusId),en=LANG==='en';
+ if(btn)btn.disabled=true;
+ st.className='b-status';st.textContent=en?'Sending…':'পাঠানো হচ্ছে…';
+ const payload=Object.assign({type:'customer',time:new Date().toISOString(),design:subject,event_type:fields.event_type||subject,services:fields.services||'',guests:fields.guests||'',date:fields.date||'',district:fields.district||'',budget:fields.budget||'',name:fields.name||'',phone:fields.phone||'',email:'',note:fields.note||''},fields);
+ const jobs=[postToUtsab(Object.assign({_subject:subject},fields))];
+ try{jobs.push(fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}));}catch(e){}
+ const res=await Promise.allSettled(jobs);
+ if(btn)btn.disabled=false;
+ if(res.some(r=>r.status==='fulfilled')){
+  st.className='b-status ok';
+  st.textContent=en?'Thank you! Your request has reached Utsab — we will contact you to confirm.':'ধন্যবাদ! আপনার অনুরোধ উৎসবের কাছে পৌঁছেছে — আমরা নিশ্চিত করতে যোগাযোগ করবো।';
+  return true;
+ }
+ st.className='b-status err';
+ st.textContent=en?'Sending failed. Please try again, or message us on WhatsApp.':'পাঠানো যায়নি। আবার চেষ্টা করুন, অথবা WhatsApp-এ মেসেজ করুন।';
+ return false;
+}
+function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function checkedVals(id){return [...document.querySelectorAll('#'+id+' input:checked')].map(x=>x.value);}
+document.getElementById('availability-form').addEventListener('submit',async function(e){
+ e.preventDefault();
+ await sendFeature('উৎসব — তারিখ যাচাই অনুরোধ',{event_type:val('av-type'),date:val('av-date'),district:val('av-district'),name:val('av-name'),phone:val('av-phone'),note:'Date availability check'},'av-status',this.querySelector('button'));
+});
+function budgetSuggestion(){
+ const en=LANG==='en',guests=+val('bg-guests')||0,budget=val('bg-budget'),events=checkedVals('bg-events');
+ const tier=budget.includes('৫ লাখের বেশি')||budget.includes('২ – ৫')?3:(budget.includes('১ – ২')?2:1);
+ const base=en?['Stage & decoration','Food & catering']:['স্টেজ ও ডেকোরেশন','খাবার ও ক্যাটারিং'];
+ const mid=en?['Photo & video','Light & sound','Invitation cards']:['ছবি ও ভিডিও','আলো ও সাউন্ড','দাওয়াতের কার্ড'];
+ const top=en?['Venue / hall','Makeup','Car','Celebrity / artist invitation']:['ভেন্যু / হল','মেকআপ','গাড়ি','সেলিব্রিটি / শিল্পী আমন্ত্রণ'];
+ const svc=base.concat(tier>=2?mid:[],tier>=3?top:[]);
+ const ev=en?events.map(x=>({ 'গায়ে হলুদ':'Gaye Holud','বিয়ে':'Wedding','রিসেপশন':'Reception','জন্মদিন':'Birthday'}[x]||x)):events;
+ const lines=en?['Suggested package for '+(guests||'—')+' guests ('+(ev.join(', ')||'Wedding')+'):','• '+svc.join('\n• '),'','Send the request and we will reply with a full plan around your budget.']
+  :[(guests?locNum(guests):'—')+' জন অতিথির জন্য সাজানো প্যাকেজ ('+(ev.join(', ')||'বিয়ে')+'):','• '+svc.join('\n• '),'','অনুরোধ পাঠালে আপনার বাজেট অনুযায়ী পুরো পরিকল্পনা সাজিয়ে জানাবো।'];
+ document.getElementById('bg-out').textContent=lines.join('\n');
+ return {svc:svc,events:events,guests:guests,budget:budget};
+}
+document.getElementById('bg-suggest').addEventListener('click',budgetSuggestion);
+document.getElementById('budget-form').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const en=LANG==='en',st=document.getElementById('bg-status');
+ if(!val('bg-name')||val('bg-phone').replace(/\D/g,'').length<7){st.className='b-status err';st.textContent=en?'Please give your name and mobile/WhatsApp number.':'অনুগ্রহ করে নাম ও মোবাইল/WhatsApp নম্বর দিন।';return;}
+ const sug=budgetSuggestion();
+ await sendFeature('উৎসব — বাজেট প্যাকেজ অনুরোধ',{event_type:sug.events.join(', '),services:sug.svc.join(', '),guests:String(sug.guests||''),budget:sug.budget,name:val('bg-name'),phone:val('bg-phone'),note:document.getElementById('bg-out').textContent},'bg-status',this.querySelector('button[type=submit]'));
+});
+document.getElementById('multi-form').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const en=LANG==='en',st=document.getElementById('me-status');
+ const dates=[['গায়ে হলুদ','me-holud'],['বিয়ে','me-wedding'],['রিসেপশন','me-reception']].filter(x=>val(x[1])).map(x=>x[0]+': '+val(x[1]));
+ if(!dates.length){st.className='b-status err';st.textContent=en?'Please give at least one event date.':'অনুগ্রহ করে অন্তত একটি অনুষ্ঠানের তারিখ দিন।';return;}
+ await sendFeature('উৎসব — হলুদ+বিয়ে+রিসেপশন অনুরোধ',{event_type:'গায়ে হলুদ + বিয়ে + রিসেপশন',date:dates.join(' | '),district:val('me-district'),guests:val('me-guests'),budget:val('me-budget'),services:checkedVals('me-services').join(', '),name:val('me-name'),phone:val('me-phone'),note:dates.join('\n')},'me-status',this.querySelector('button'));
+});
+document.getElementById('celebrity').addEventListener('submit',async function(e){
+ e.preventDefault();
+ await sendFeature('উৎসব — সেলিব্রিটি/শিল্পী আমন্ত্রণ অনুরোধ',{event_type:val('ce-type'),date:val('ce-date'),district:val('ce-district'),guests:val('ce-guests'),services:'সেলিব্রিটি / শিল্পী আমন্ত্রণ — '+val('ce-kind'),name:val('ce-name'),phone:val('ce-phone'),note:'Artist: '+(val('ce-artist')||'—')+'\nPerformance: '+val('ce-kind')+(val('ce-note')?'\n'+val('ce-note'):'')},'ce-status',this.querySelector('button'));
+});
+function ivRefresh(){
+ document.getElementById('iv-names').textContent=val('iv-name-in')||'A & B';
+ const d=val('iv-date-in');
+ document.getElementById('iv-when').textContent=d?(LANG==='en'?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):locNum(d)):'';
+ document.getElementById('iv-where').textContent=val('iv-venue-in');
+}
+['iv-name-in','iv-date-in','iv-venue-in'].forEach(id=>document.getElementById(id).addEventListener('input',ivRefresh));
+document.getElementById('iv-share').addEventListener('click',function(){
+ const en=LANG==='en';
+ const txt=(en?'Assalamu alaikum! You are invited to the wedding of ':'আসসালামু আলাইকুম! আপনাকে আমন্ত্রণ জানাচ্ছি — ')+(val('iv-name-in')||'A & B')+(val('iv-date-in')?('\n'+(en?'Date: ':'তারিখ: ')+val('iv-date-in')):'')+(val('iv-venue-in')?('\n'+(en?'Venue: ':'জায়গা: ')+val('iv-venue-in')):'')+'\n'+(en?'Please confirm your attendance (RSVP) at https://utsab.online/#invitation':'অনুগ্রহ করে https://utsab.online/#invitation -এ RSVP জানান।');
+ open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');
+});
+document.getElementById('rsvp-form').addEventListener('submit',async function(e){
+ e.preventDefault();
+ await sendFeature('উৎসব — RSVP ('+val('rs-code')+')',{event_type:'RSVP',name:val('rs-name'),phone:val('rs-phone'),guests:val('rs-guests'),note:'Attending: '+val('rs-attend')+'\nEvent code: '+val('rs-code')+'\nGuests: '+val('rs-guests')},'rs-status',this.querySelector('button'));
+});
+const CK=[
+ [90,'ভেন্যু ও তারিখ নিশ্চিত করুন, অতিথির তালিকা শুরু করুন','Confirm venue and date, start the guest list'],
+ [60,'ডেকোরেশন, খাবার আর ছবি-ভিডিওর পরিকল্পনা চূড়ান্ত করুন','Finalise decoration, food and photo-video plans'],
+ [45,'দাওয়াতের কার্ড তৈরি ও পাঠানো শুরু করুন','Prepare and start sending invitation cards'],
+ [30,'মেকআপ, গাড়ি আর আলো-সাউন্ড নিশ্চিত করুন','Confirm makeup, car and light-sound'],
+ [21,'অতিথির সংখ্যা আর মেনু চূড়ান্ত করুন','Finalise guest count and menu'],
+ [14,'RSVP দেখে আসন ও খাবারের হিসাব মেলান','Check RSVPs and match seating and food counts'],
+ [7,'সব সেবার সময়সূচি আর যোগাযোগের নম্বর গুছিয়ে রাখুন','Keep the full schedule and contact numbers ready'],
+ [3,'পোশাক, গয়না আর জরুরি জিনিস গুছিয়ে রাখুন','Pack outfits, jewellery and essentials'],
+ [1,'ভেন্যুতে সাজসজ্জা দেখে নিন, তাড়াতাড়ি ঘুমান','Check the venue decor and rest early'],
+ [0,'আজ বিয়ে — আপনি শুধু আনন্দ করুন, দায়িত্ব উৎসবের','Wedding day — you enjoy, Utsab handles the rest']
+];
+function ckMake(){
+ const en=LANG==='en',d=val('ck-date'),list=document.getElementById('ck-list');
+ if(!d){list.innerHTML='<li>'+(en?'Please choose your wedding date first.':'আগে বিয়ের তারিখ বেছে নিন।')+'</li>';return;}
+ const base=new Date(d+'T12:00:00');
+ list.innerHTML=CK.map(function(x){
+  const dt=new Date(base);dt.setDate(dt.getDate()-x[0]);
+  const ds=en?dt.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):locNum(dt.toISOString().slice(0,10));
+  const when=x[0]===0?(en?'Wedding day':'বিয়ের দিন'):(en?x[0]+' days before':locNum(x[0])+' দিন আগে');
+  return '<li><span class="cd">'+ds+'<br><small>'+when+'</small></span><span>'+(en?x[2]:x[1])+'</span></li>';
+ }).join('');
+}
+document.getElementById('ck-make').addEventListener('click',ckMake);
+const _plannerLangHook=vendorLangHook;
+vendorLangHook=function(){_plannerLangHook();ivRefresh();if(val('ck-date'))ckMake();if(document.getElementById('bg-out').textContent)budgetSuggestion();};
+
+
+// ---- more services / expat / reviews ----
+document.querySelectorAll('[data-more-service]').forEach(function(a){
+ a.addEventListener('click',function(){
+  const sel=document.getElementById('ms-service');
+  if(sel)sel.value=a.dataset.moreService;
+ });
+});
+document.getElementById('more-form').addEventListener('submit',async function(e){
+ e.preventDefault();
+ await sendFeature('উৎসব — সেবার অনুরোধ: '+val('ms-service'),{event_type:val('ms-service'),services:val('ms-service'),date:val('ms-date'),district:val('ms-district'),name:val('ms-name'),phone:val('ms-phone'),note:val('ms-note')},'ms-status',this.querySelector('button'));
+});
+document.getElementById('expat-form').addEventListener('submit',async function(e){
+ e.preventDefault();
+ await sendFeature('উৎসব — প্রবাসী পরিবার বুকিং / ভিডিও কল',{event_type:val('ex-type'),date:val('ex-date'),district:val('ex-district'),name:val('ex-name'),phone:val('ex-phone'),services:'প্রবাসী বুকিং'+(val('ex-live')==='হ্যাঁ'?' + লাইভ স্ট্রিমিং':''),note:'Country: '+val('ex-country')+'\nVideo call time: '+(val('ex-time')||'—')+'\nLive streaming: '+val('ex-live')},'ex-status',this.querySelector('button'));
+});
+document.getElementById('review-form').addEventListener('submit',async function(e){
+ e.preventDefault();
+ await sendFeature('উৎসব — ক্লায়েন্ট রিভিউ',{event_type:val('rv-event'),name:val('rv-name'),note:'Rating: '+val('rv-rating')+'/5\n'+val('rv-text')},'rv-status',this.querySelector('button'));
+});
 
 /* Hero video rotation: current wedding video, then stage videos 1-3, looping with a fade. */
 (function(){
