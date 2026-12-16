@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -660,7 +660,7 @@ async function postToUtsab(fields){
   return data;
 }
 
-let LANG=localStorage.getItem('utsab-lang')||'bn';
+let LANG='en';
 const BN_DIGITS='০১২৩৪৫৬৭৮৯';
 const toBnNum=v=>String(v).replace(/\d/g,d=>BN_DIGITS[d]);
 const toEnNum=v=>String(v).replace(/[০-৯]/g,d=>BN_DIGITS.indexOf(d));
