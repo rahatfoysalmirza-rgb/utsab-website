@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>উৎসব — বিয়ে ও সব অনুষ্ঠানের সম্পূর্ণ আয়োজন | সারা বাংলাদেশ</title>
 <meta name="description" content="উৎসব — বিয়ে, গায়ে হলুদ, জন্মদিনসহ সব অনুষ্ঠানের সম্পূর্ণ আয়োজন সারা বাংলাদেশে। ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু — সব এক জায়গায়, এক দায়িত্বে। WhatsApp: +39 344 511 3676">
+<meta property="og:type" content="website">
+<meta property="og:title" content="উৎসব — বিয়ে ও সব অনুষ্ঠানের সম্পূর্ণ আয়োজন">
+<meta property="og:description" content="বিয়ে, গায়ে হলুদ, জন্মদিনসহ সব অনুষ্ঠানের প্রিমিয়াম আয়োজন সারা বাংলাদেশে। নিজের মতো প্যাকেজ সাজান, WhatsApp-এ পাঠান।">
+<meta property="og:url" content="https://utsab.online/">
+<meta property="og:image" content="https://utsab.online/images/bride-groom.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://utsab.online/">
+<link rel="preload" as="image" href="images/bride-groom.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%237a1f3d'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23f5c86b' font-family='serif'%3E%E0%A6%89%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -106,6 +114,64 @@ footer a{color:var(--maroon);font-weight:600}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 </style>
+
+<style>
+.slideshow{position:relative;max-width:860px;margin:34px auto 6px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/9;background:#f7e8dc}
+.slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slide 20s infinite}
+.slideshow img:nth-child(2){animation-delay:5s}.slideshow img:nth-child(3){animation-delay:10s}.slideshow img:nth-child(4){animation-delay:15s}
+@keyframes slide{0%{opacity:0;transform:scale(1.06)}4%{opacity:1}24%{opacity:1}29%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.slide-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 14px;color:#fff;font-family:'Great Vibes',cursive;font-size:clamp(20px,4vw,30px);text-align:center;background:linear-gradient(transparent,rgba(60,10,30,.55));z-index:2}
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.filter{border:1.5px solid var(--line);background:#fff;padding:8px 20px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer}
+.filter.active{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.g-item{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(122,31,61,.10);cursor:zoom-in}
+.g-item img{width:100%;height:210px;object-fit:cover;transition:transform .5s}
+.g-item:hover img{transform:scale(1.06)}
+.g-item figcaption{padding:12px 16px;display:flex;flex-direction:column}
+.g-item figcaption b{color:var(--maroon);font-family:'Noto Serif Bengali',serif}
+.g-item figcaption span{font-size:13.5px;color:var(--muted)}
+.g-item.hide{display:none}
+.note{font-size:13.5px;color:var(--muted);text-align:center;margin-top:16px}
+.builder{display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:start}
+@media(max-width:820px){.builder{grid-template-columns:1fr}.nav{display:none}}
+.b-form,.b-summary{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 12px 32px rgba(122,31,61,.08)}
+.b-form label{display:block;font-weight:600;color:var(--maroon);margin-bottom:16px}
+.b-form select,.b-form input,.b-form textarea,.support-form input,.support-form textarea{width:100%;margin-top:6px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:16px;background:var(--cream);color:var(--ink)}
+.b-form fieldset{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.b-form legend{font-weight:600;color:var(--maroon);padding:0 8px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.checks label{font-weight:500;color:var(--ink);margin:0;display:flex;gap:8px;align-items:center}
+.checks input{width:auto;margin:0;accent-color:var(--maroon)}
+.b-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.b-summary{position:sticky;top:96px}
+.b-summary h3{color:var(--maroon);margin-bottom:12px}
+.b-summary pre{white-space:pre-wrap;font-family:inherit;background:var(--cream);border:1px dashed var(--gold);border-radius:14px;padding:16px;line-height:1.8;margin-bottom:16px}
+.b-summary .btn{width:100%;justify-content:center;margin-bottom:10px}
+.support-form{max-width:520px;margin:22px auto 6px;display:grid;gap:10px;text-align:left}
+.lightbox{position:fixed;inset:0;background:rgba(30,8,18,.92);z-index:100;display:none;place-items:center;padding:20px}
+.lightbox.open{display:grid}
+.lightbox img{max-width:min(1000px,96vw);max-height:84vh;border-radius:16px}
+.lightbox figcaption{color:#ffe9c9;text-align:center;margin-top:12px;font-size:17px}
+.lb-close{position:absolute;top:16px;right:20px;background:none;border:none;color:#fff;font-size:38px;cursor:pointer}
+.chat-btn{position:fixed;right:18px;bottom:94px;z-index:61;background:var(--maroon);color:#fff;border:none;border-radius:999px;padding:13px 20px;font-family:inherit;font-size:15.5px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px rgba(122,31,61,.4)}
+.chat-box{position:fixed;right:16px;bottom:150px;z-index:62;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden;display:none;flex-direction:column}
+.chat-box.open{display:flex}
+.chat-head{background:linear-gradient(135deg,var(--maroon),var(--maroon-deep));color:#fff;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.chat-head button{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+.chat-body{padding:16px;height:300px;overflow-y:auto;background:var(--cream);display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;line-height:1.6;font-size:15px}
+.msg.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--maroon);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px;background:#fff;border-top:1px solid var(--line)}
+.quick button{border:1.5px solid var(--gold);color:var(--maroon);background:#fff;border-radius:999px;padding:6px 14px;font-family:inherit;font-weight:600;cursor:pointer;font-size:14px}
+.chat-foot{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid var(--line)}
+.chat-foot input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font-family:inherit;font-size:15px}
+.chat-foot button{background:var(--maroon);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-family:inherit;font-weight:700;cursor:pointer}
+.chat-links{display:flex;gap:8px;padding:0 14px 14px;background:#fff}
+.chat-links a{flex:1;text-align:center;padding:10px;border-radius:12px;font-weight:700;font-size:14.5px}
+.chat-links .wa{background:var(--green);color:#fff}.chat-links .mail{background:var(--cream);color:var(--maroon);border:1.5px solid var(--line)}
+</style>
 </head>
 <body>
 
@@ -117,6 +183,8 @@ footer a{color:var(--maroon);font-weight:600}
     </a>
     <nav class="nav">
       <a href="#services">সেবা</a>
+      <a href="#catalog">ক্যাটালগ</a>
+      <a href="#builder">প্যাকেজ সাজান</a>
       <a href="#why">কেন উৎসব</a>
       <a href="#how">কীভাবে বুক করবেন</a>
       <a href="#contact">যোগাযোগ</a>
@@ -131,58 +199,13 @@ footer a{color:var(--maroon);font-weight:600}
     <h1>আপনার অনুষ্ঠান,<br><span class="gold">আমাদের দায়িত্বে</span></h1>
     <p class="lead">বিয়ে, গায়ে হলুদ, জন্মদিনসহ সব অনুষ্ঠানের সম্পূর্ণ আয়োজন — ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড, সব এক জায়গায়, এক দায়িত্বে। সারা বাংলাদেশে।</p>
 
-    <!-- bride & groom motif, original illustration -->
-    <svg class="motif" viewBox="0 0 460 300" role="img" aria-label="বর ও কনে">
-      <defs>
-        <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fbe9d8"/><stop offset="1" stop-color="#f7d9e4"/>
-        </linearGradient>
-        <linearGradient id="sari" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#b03a5f"/><stop offset="1" stop-color="#7a1f3d"/>
-        </linearGradient>
-        <linearGradient id="sher" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#f3e3c2"/><stop offset="1" stop-color="#dfc08a"/>
-        </linearGradient>
-      </defs>
-      <path d="M70 300 V150 a160 140 0 0 1 320 0 V300 Z" fill="url(#arch)"/>
-      <path d="M70 300 V150 a160 140 0 0 1 320 0 V300" fill="none" stroke="#c9973f" stroke-width="3"/>
-      <g fill="#c9973f" opacity=".85">
-        <circle cx="105" cy="105" r="5"/><circle cx="150" cy="62" r="5"/><circle cx="230" cy="38" r="6"/>
-        <circle cx="310" cy="62" r="5"/><circle cx="355" cy="105" r="5"/>
-      </g>
-      <g stroke="#e8b4c8" stroke-width="2" fill="none" opacity=".8">
-        <path d="M105 105 q10 26 0 48"/><path d="M355 105 q-10 26 0 48"/><path d="M230 38 q8 22 0 40"/>
-      </g>
-      <!-- groom -->
-      <g>
-        <path d="M150 300 L162 196 q4-26 30-26 q26 0 30 26 L234 300 Z" fill="url(#sher)"/>
-        <path d="M192 172 v128" stroke="#c9973f" stroke-width="3"/>
-        <circle cx="192" cy="196" r="4" fill="#7a1f3d"/><circle cx="192" cy="222" r="4" fill="#7a1f3d"/><circle cx="192" cy="248" r="4" fill="#7a1f3d"/>
-        <circle cx="192" cy="138" r="27" fill="#e8b08a"/>
-        <path d="M163 132 a29 29 0 0 1 58 0 l-4-16 a30 22 0 0 0-50 0 Z" fill="#7a1f3d"/>
-        <circle cx="192" cy="106" r="6" fill="#f5c86b"/>
-        <path d="M222 210 q34 14 46 40" stroke="#e8b08a" stroke-width="13" fill="none" stroke-linecap="round"/>
-      </g>
-      <!-- bride -->
-      <g>
-        <path d="M238 300 L262 200 q6-30 34-30 q28 0 34 30 L352 300 Z" fill="url(#sari)"/>
-        <path d="M252 300 L278 196 q4-16 18-22 l10 126 Z" fill="#93305a" opacity=".65"/>
-        <path d="M262 200 q34 18 68 0" stroke="#f5c86b" stroke-width="4" fill="none"/>
-        <circle cx="296" cy="138" r="26" fill="#f0bc94"/>
-        <path d="M268 140 a28 30 0 0 1 56 0 q-4-30-28-30 q-24 0-28 30Z" fill="#3a2430"/>
-        <path d="M270 122 q26-20 52 0 l6 66 q-32-14-64 0 Z" fill="#b03a5f" opacity=".55"/>
-        <circle cx="296" cy="116" r="5" fill="#f5c86b"/>
-        <circle cx="296" cy="128" r="3.5" fill="#c9973f"/>
-        <path d="M266 212 q-14 22-8 42" stroke="#f0bc94" stroke-width="12" fill="none" stroke-linecap="round"/>
-      </g>
-      <!-- joined hands + flowers -->
-      <circle cx="262" cy="252" r="9" fill="#eeb98f"/>
-      <g>
-        <circle cx="96" cy="282" r="10" fill="#d96a8b"/><circle cx="120" cy="292" r="8" fill="#f5c86b"/>
-        <circle cx="364" cy="282" r="10" fill="#d96a8b"/><circle cx="340" cy="292" r="8" fill="#f5c86b"/>
-        <circle cx="230" cy="288" r="7" fill="#e8b4c8"/>
-      </g>
-    </svg>
+    <div class="slideshow" aria-label="উৎসবের আয়োজনের ছবি">
+      <img src="images/bride-groom.webp" alt="প্রিমিয়াম বিয়েতে বর-কনে" fetchpriority="high">
+      <img src="images/gaye-holud.webp" alt="গায়ে হলুদের রঙিন আয়োজন" loading="lazy">
+      <img src="images/stage-decor.webp" alt="বিয়ের প্রিমিয়াম স্টেজ ডেকোরেশন" loading="lazy">
+      <img src="images/reception-catering.webp" alt="রিসেপশন ও ক্যাটারিং আয়োজন" loading="lazy">
+      <div class="slide-cap">✦ Premium celebrations, beautifully arranged ✦</div>
+    </div>
 
     <div class="divider">✦</div>
     <div class="hero-cta">
@@ -214,12 +237,91 @@ footer a{color:var(--maroon);font-weight:600}
   </div>
 </section>
 
+
+<section id="catalog" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Our catalogue</div>
+      <h2>প্রিমিয়াম ক্যাটালগ</h2>
+      <p>পছন্দের স্টাইলটা বেছে নিন — ছবিতে চাপ দিলে বড় করে দেখা যাবে। নিজের অনুষ্ঠানে এমন সাজ চাইলে প্যাকেজ সাজিয়ে WhatsApp-এ পাঠিয়ে দিন।</p>
+    </div>
+    <div class="filters reveal" role="tablist">
+      <button class="filter active" data-f="all">সব</button>
+      <button class="filter" data-f="wedding">বিয়ে</button>
+      <button class="filter" data-f="holud">গায়ে হলুদ</button>
+      <button class="filter" data-f="decor">ডেকোরেশন</button>
+      <button class="filter" data-f="food">খাবার ও রিসেপশন</button>
+    </div>
+    <div class="gallery">
+      <figure class="g-item reveal" data-cat="wedding"><img src="images/bride-groom.webp" alt="বর-কনে প্রিমিয়াম বিয়ে" loading="lazy"><figcaption><b>রাজকীয় বিয়ে</b><span>মেরুন-সোনালি থিম, ফুল আর আলোর সাজ</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="holud"><img src="images/gaye-holud.webp" alt="গায়ে হলুদ আয়োজন" loading="lazy"><figcaption><b>রঙিন গায়ে হলুদ</b><span>গাঁদা ফুল, হলুদ-কমলা রঙের উৎসব</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="decor"><img src="images/stage-decor.webp" alt="বিয়ের স্টেজ ডেকোরেশন" loading="lazy"><figcaption><b>প্রিমিয়াম স্টেজ</b><span>ফুলের আর্চ, ঝাড়বাতি, সোনালি ছোঁয়া</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="food"><img src="images/reception-catering.webp" alt="রিসেপশন ক্যাটারিং" loading="lazy"><figcaption><b>রিসেপশন ও খাবার</b><span>অতিথি আপ্যায়নের রাজকীয় টেবিল</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding"><img src="images/bride-portrait.webp" alt="কনের সাজ" loading="lazy"><figcaption><b>কনের সাজ</b><span>মেকআপ ও পোশাকের যত্নে সাজানো রূপ</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="holud"><img src="images/holud-detail.webp" alt="হলুদের ফুলের সাজ" loading="lazy"><figcaption><b>হলুদের ফুলসাজ</b><span>ফুলের গয়না আর রঙের মেলা</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="decor"><img src="images/stage-close.webp" alt="স্টেজের ফুলের কাজ" loading="lazy"><figcaption><b>ফুলের কারুকাজ</b><span>প্রতিটি কোণে যত্নের ছোঁয়া</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="food"><img src="images/catering-detail.webp" alt="ক্যাটারিং পরিবেশন" loading="lazy"><figcaption><b>যত্নে পরিবেশন</b><span>স্বাদ আর সাজ — দুটোতেই প্রিমিয়াম</span></figcaption></figure>
+    </div>
+    <p class="note reveal">ছবিগুলো আমাদের স্টাইল বোঝানোর জন্য সাজানো নমুনা — আপনার অনুষ্ঠান আপনার পছন্দমতোই কাস্টমাইজ করা হবে।</p>
+  </div>
+</section>
+
 <section id="why" style="padding-top:0">
   <div class="wrap">
     <div class="band reveal">
       <h2>অনুষ্ঠানের দিনে দৌড়াদৌড়ি নয়,<br>আনন্দটাই হোক আপনার</h2>
       <p>অনুষ্ঠানের দিনে সবচেয়ে বড় কষ্টটা আয়োজনের না, দৌড়াদৌড়ির। উৎসব সেই দৌড়টা আপনার হয়ে করে দেয় — এক জায়গায় সব সেবা, একজনের কাছেই সব হিসাব। আপনি থাকুন অতিথিদের পাশে, আয়োজনের দায়িত্ব আমাদের।</p>
       <a class="btn btn-wa" href="https://wa.me/393445113676" target="_blank" rel="noopener">তারিখ বুক করতে মেসেজ করুন</a>
+    </div>
+  </div>
+</section>
+
+
+<section id="builder" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Design your package</div>
+      <h2>নিজের মতো প্যাকেজ সাজান</h2>
+      <p>অনুষ্ঠান, থিম আর সেবা বেছে নিন — সারাংশ নিজে নিজেই তৈরি হবে। তারপর এক চাপে WhatsApp বা ইমেইলে পাঠিয়ে দিন। দাম নিয়ে কথা হবে আপনার বাজেট অনুযায়ী।</p>
+    </div>
+    <div class="builder reveal">
+      <div class="b-form">
+        <label>অনুষ্ঠানের ধরন
+          <select id="b-type"><option>বিয়ে</option><option>গায়ে হলুদ</option><option>রিসেপশন / বউভাত</option><option>জন্মদিন</option><option>আকিকা</option><option>বিবাহবার্ষিকী</option><option>অন্যান্য অনুষ্ঠান</option></select>
+        </label>
+        <label>থিম / রঙ
+          <select id="b-theme"><option>মেরুন-সোনালি রাজকীয়</option><option>সাদা-গোলাপি এলিগ্যান্ট</option><option>হলুদ-কমলা রঙিন</option><option>সবুজ-সোনালি</option><option>নিজের পছন্দমতো</option></select>
+        </label>
+        <fieldset><legend>যে সেবাগুলো চান</legend>
+          <div class="checks" id="b-services">
+            <label><input type="checkbox" value="স্টেজ ও ডেকোরেশন" checked> স্টেজ ও ডেকোরেশন</label>
+            <label><input type="checkbox" value="খাবার ও ক্যাটারিং" checked> খাবার ও ক্যাটারিং</label>
+            <label><input type="checkbox" value="ছবি ও ভিডিও"> ছবি ও ভিডিও</label>
+            <label><input type="checkbox" value="মেকআপ"> মেকআপ</label>
+            <label><input type="checkbox" value="ভেন্যু / হল"> ভেন্যু / হল</label>
+            <label><input type="checkbox" value="আলো ও সাউন্ড"> আলো ও সাউন্ড</label>
+            <label><input type="checkbox" value="দাওয়াতের কার্ড"> দাওয়াতের কার্ড</label>
+            <label><input type="checkbox" value="গাড়ি"> গাড়ি</label>
+            <label><input type="checkbox" value="কেক"> কেক</label>
+          </div>
+        </fieldset>
+        <div class="b-row">
+          <label>অতিথি কতজন?<input type="number" id="b-guests" min="10" step="10" value="200"></label>
+          <label>তারিখ<input type="date" id="b-date"></label>
+        </div>
+        <div class="b-row">
+          <label>জেলা / শহর<input type="text" id="b-district" placeholder="যেমন: সিলেট"></label>
+          <label>আপনার নাম<input type="text" id="b-name" placeholder="নাম লিখুন"></label>
+        </div>
+        <label>আর কিছু বলতে চান?<textarea id="b-note" rows="2" placeholder="বিশেষ কোনো চাহিদা থাকলে লিখুন"></textarea></label>
+      </div>
+      <aside class="b-summary">
+        <h3>আপনার প্যাকেজ</h3>
+        <pre id="b-out"></pre>
+        <a class="btn btn-wa" id="b-wa" target="_blank" rel="noopener">WhatsApp-এ পাঠান</a>
+        <a class="btn btn-call" id="b-mail">ইমেইলে পাঠান</a>
+        <p class="note">পাঠালে আমরা আপনার বাজেট অনুযায়ী পরিকল্পনা সাজিয়ে জানাবো।</p>
+      </aside>
     </div>
   </div>
 </section>
@@ -255,6 +357,16 @@ footer a{color:var(--maroon);font-weight:600}
       <p>তারিখ আর জায়গা জানিয়ে মেসেজ করুন — বাকি পরিকল্পনা আমরা সাজিয়ে দিচ্ছি।</p>
       <div class="phone-big">+39 344 511 3676</div>
       <p style="margin-top:0">WhatsApp ও কল — দুটোতেই পাবেন</p>
+      <p>কাস্টমার সাপোর্ট ইমেইল: <a href="mailto:support@utsab.online"><b>support@utsab.online</b></a></p>
+      <form class="support-form" id="support-form">
+        <input type="text" id="s-name" placeholder="আপনার নাম" required>
+        <input type="text" id="s-subject" placeholder="বিষয় (যেমন: বিয়ের বুকিং)">
+        <textarea id="s-msg" rows="3" placeholder="আপনার বার্তা লিখুন" required></textarea>
+        <div class="contact-cta">
+          <button type="submit" class="btn btn-call">ইমেইলে পাঠান</button>
+          <button type="button" class="btn btn-wa" id="s-wa">WhatsApp-এ পাঠান</button>
+        </div>
+      </form>
       <div class="contact-cta">
         <a class="btn btn-wa" href="https://wa.me/393445113676?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%85%E0%A6%A8%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%A0%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">WhatsApp করুন</a>
         <a class="btn btn-call" href="tel:+393445113676">কল করুন</a>
@@ -268,7 +380,7 @@ footer a{color:var(--maroon);font-weight:600}
   <div class="wrap">
     <div class="logo-name">উৎসব</div>
     <p>বিয়ে ও সব অনুষ্ঠানের সম্পূর্ণ আয়োজন — সারা বাংলাদেশে</p>
-    <p style="margin-top:8px"><a href="https://wa.me/393445113676" target="_blank" rel="noopener">WhatsApp: +39 344 511 3676</a> · <a href="https://www.facebook.com/profile.php?id=61597821291842" target="_blank" rel="noopener">Facebook</a></p>
+    <p style="margin-top:8px"><a href="https://wa.me/393445113676" target="_blank" rel="noopener">WhatsApp: +39 344 511 3676</a> · <a href="mailto:support@utsab.online">support@utsab.online</a> · <a href="https://www.facebook.com/profile.php?id=61597821291842" target="_blank" rel="noopener">Facebook</a></p>
     <p style="margin-top:14px;font-size:13.5px">© <span id="yr"></span> উৎসব · utsab.online</p>
   </div>
 </footer>
@@ -281,6 +393,76 @@ footer a{color:var(--maroon);font-weight:600}
 document.getElementById('yr').textContent = new Date().getFullYear();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+<div class="lightbox" id="lightbox"><button class="lb-close" aria-label="বন্ধ করুন">×</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure></div>
+<button class="chat-btn" id="chat-btn">💬 চ্যাট করুন</button>
+<div class="chat-box" id="chat-box" role="dialog" aria-label="উৎসব চ্যাট">
+  <div class="chat-head"><span>উৎসব সহায়তা</span><button id="chat-close" aria-label="বন্ধ করুন">×</button></div>
+  <div class="chat-body" id="chat-body"></div>
+  <div class="quick" id="chat-quick"></div>
+  <div class="chat-links"><a class="wa" href="https://wa.me/393445113676" target="_blank" rel="noopener">WhatsApp</a><a class="mail" href="mailto:support@utsab.online">support@utsab.online</a></div>
+  <form class="chat-foot" id="chat-form"><input id="chat-input" placeholder="আপনার প্রশ্ন লিখুন…" autocomplete="off"><button type="submit">পাঠান</button></form>
+</div>
+<script>
+(function(){
+const WA='393445113676', MAIL='support@utsab.online';
+// gallery filter + lightbox
+document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.querySelectorAll('.g-item').forEach(i=>i.classList.toggle('hide',b.dataset.f!=='all'&&i.dataset.cat!==b.dataset.f));
+});
+const lb=document.getElementById('lightbox');
+document.querySelectorAll('.g-item').forEach(i=>i.onclick=()=>{
+  document.getElementById('lb-img').src=i.querySelector('img').src;
+  document.getElementById('lb-cap').textContent=i.querySelector('figcaption').innerText.replace(/\n/g,' — ');
+  lb.classList.add('open');
+});
+lb.onclick=()=>lb.classList.remove('open');
+// package builder
+const $=id=>document.getElementById(id);
+function summary(){
+  const svc=[...document.querySelectorAll('#b-services input:checked')].map(x=>x.value);
+  const lines=['আসসালামু আলাইকুম, উৎসব! আমার অনুষ্ঠানের প্যাকেজ সাজিয়েছি:','',
+    'অনুষ্ঠান: '+$('b-type').value,'থিম: '+$('b-theme').value,
+    'সেবা: '+(svc.join(', ')||'—'),'অতিথি: '+($('b-guests').value||'—')+' জন',
+    'তারিখ: '+($('b-date').value||'পরে জানাবো'),'জেলা/শহর: '+($('b-district').value||'—')];
+  if($('b-name').value)lines.push('নাম: '+$('b-name').value);
+  if($('b-note').value)lines.push('বিশেষ চাহিদা: '+$('b-note').value);
+  lines.push('','আমার বাজেট অনুযায়ী পরিকল্পনা সাজিয়ে জানাবেন, ধন্যবাদ।');
+  return lines.join('\n');
+}
+function refresh(){const s=summary();$('b-out').textContent=s;
+  $('b-wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(s);
+  $('b-mail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('উৎসব প্যাকেজ: '+$('b-type').value)+'&body='+encodeURIComponent(s);}
+document.querySelectorAll('.builder input,.builder select,.builder textarea').forEach(el=>el.addEventListener('input',refresh));
+refresh();
+// support form
+function supportText(){return 'নাম: '+$('s-name').value+'\n\n'+$('s-msg').value;}
+$('support-form').onsubmit=e=>{e.preventDefault();
+  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent($('s-subject').value||'উৎসব সাপোর্ট')+'&body='+encodeURIComponent(supportText());};
+$('s-wa').onclick=()=>open('https://wa.me/'+WA+'?text='+encodeURIComponent(($('s-subject').value?$('s-subject').value+'\n':'')+supportText()),'_blank');
+// chat
+const body=$('chat-body'),quick=$('chat-quick');
+const QA=[
+ ['কী কী সেবা দেন?','বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন, আকিকাসহ সব অনুষ্ঠানের সম্পূর্ণ আয়োজন করি — স্টেজ-ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড সব এক জায়গায়। ক্যাটালগ অংশে নমুনা ছবি দেখতে পারেন।'],
+ ['কীভাবে বুক করবো?','সহজ! এই পেজের "প্যাকেজ সাজান" অংশে আপনার অনুষ্ঠান সাজিয়ে WhatsApp-এ পাঠিয়ে দিন, অথবা সরাসরি WhatsApp করুন: +39 344 511 3676। তারিখ আর জেলা জানালেই পরিকল্পনা সাজিয়ে দেবো।'],
+ ['দাম কত?','দাম নির্ভর করে অনুষ্ঠান, অতিথির সংখ্যা আর সেবার ওপর। আপনার বাজেট অনুযায়ীই প্যাকেজ সাজানো হয় — WhatsApp-এ বাজেটটা জানান, সেই অনুযায়ী পরিকল্পনা দেবো।'],
+ ['কোন কোন এলাকায় সেবা?','সারা বাংলাদেশে — ঢাকা, চট্টগ্রাম, সিলেট, খুলনা, রাজশাহী, বরিশাল, রংপুর, ময়মনসিংহসহ সব জেলায়।'],
+ ['কাস্টমাইজ করা যাবে?','অবশ্যই! থিম, রঙ, স্টেজ, খাবার — সব আপনার পছন্দমতো সাজানো যাবে। "প্যাকেজ সাজান" অংশে নিজের মতো বেছে পাঠিয়ে দিন।'],
+ ['যোগাযোগের উপায়?','WhatsApp/কল: +39 344 511 3676, ইমেইল: support@utsab.online, আর Facebook Page-এও মেসেজ করতে পারেন।']];
+function addMsg(text,me){const d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.textContent=text;body.appendChild(d);body.scrollTop=body.scrollHeight;}
+let greeted=false;
+$('chat-btn').onclick=()=>{const box=$('chat-box');box.classList.toggle('open');
+  if(!greeted){greeted=true;addMsg('আসসালামু আলাইকুম! উৎসবে স্বাগতম। আপনার অনুষ্ঠান নিয়ে কী জানতে চান? নিচের প্রশ্নগুলোতে চাপ দিন, বা নিজে লিখুন।');}};
+$('chat-close').onclick=()=>$('chat-box').classList.remove('open');
+QA.forEach(([q,a])=>{const b=document.createElement('button');b.textContent=q;
+  b.onclick=()=>{addMsg(q,true);setTimeout(()=>addMsg(a),350);};quick.appendChild(b);});
+$('chat-form').onsubmit=e=>{e.preventDefault();const v=$('chat-input').value.trim();if(!v)return;
+  addMsg(v,true);$('chat-input').value='';
+  const hit=QA.find(([q])=>v.includes(q.replace(/[?]/g,'').slice(0,6)))||QA.find(([q,a])=>q.split(' ').some(w=>w.length>3&&v.includes(w)));
+  setTimeout(()=>addMsg(hit?hit[1]:'ধন্যবাদ! এই বিষয়ে সরাসরি কথা বললে ভালো হবে — WhatsApp করুন +39 344 511 3676 নম্বরে, বা ইমেইল করুন support@utsab.online ঠিকানায়।'),400);};
+})();
 </script>
 </body>
 </html>
