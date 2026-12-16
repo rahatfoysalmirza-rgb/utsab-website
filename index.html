@@ -88,6 +88,14 @@ section{padding:66px 0}
 .card .icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:28px;margin-bottom:16px}
 .card h3{font-size:21px;color:var(--maroon);margin-bottom:8px}
 .card p{color:var(--muted);font-size:15.5px}
+.card[data-service]{cursor:pointer}
+.card[data-service]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card-cta{display:inline-flex;align-items:center;gap:7px;margin-top:16px;color:var(--maroon);font-weight:800;font-size:14.5px}
+.card-cta::after{content:'→';color:#b98a2e;transition:transform .2s}
+.card[data-service]:hover .card-cta::after{transform:translateX(4px)}
+.q-banner{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:34px 20px 46px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(201,162,75,.35),transparent 60%),linear-gradient(150deg,#2a0d16,#130709 70%)}
+.q-banner .q-ico{font-size:52px;line-height:1}
+.q-banner .q-bname{font-family:'Noto Serif Bengali',serif;font-size:clamp(24px,5vw,34px);color:#fff;font-weight:700}
 .i1{background:#fdeef3}.i2{background:#fff4d9}.i3{background:#e9f7ee}.i4{background:#eef0fd}.i5{background:#fdf0e6}.i6{background:#f3eafd}
 
 /* band */
@@ -308,15 +316,15 @@ footer a{color:var(--maroon);font-weight:600}
     <div class="sec-head reveal">
       <div class="kicker">What we arrange</div>
       <h2>যে অনুষ্ঠানই হোক, আয়োজন আমাদের</h2>
-      <p>আলাদা আলাদা জায়গায় দৌড়াতে হবে না। অনুষ্ঠানকে ঘিরে যা যা লাগে, সব এক জায়গায়, এক দায়িত্বে।</p>
+      <p>আলাদা আলাদা জায়গায় দৌড়াতে হবে না। অনুষ্ঠানকে ঘিরে যা যা লাগে, সব এক জায়গায়, এক দায়িত্বে। পছন্দের সেবায় চাপ দিলেই কাস্টমাইজ করার ফর্ম খুলবে।</p>
     </div>
     <div class="grid">
-      <div class="card reveal"><div class="icon i1">💍</div><h3>বিয়ের সম্পূর্ণ আয়োজন</h3><p>ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড, দাওয়াতের কার্ড, গাড়ি — বিয়েকে ঘিরে সবকিছু একসাথে।</p></div>
-      <div class="card reveal"><div class="icon i2">🌼</div><h3>গায়ে হলুদ</h3><p>হলুদের স্টেজ সাজানো থেকে খাবার, ছবি-ভিডিও আর সাউন্ড — রঙ আর গানের পুরো আয়োজনটা আমাদের হাতে ছেড়ে দিন।</p></div>
-      <div class="card reveal"><div class="icon i3">🎂</div><h3>জন্মদিন ও ছোট অনুষ্ঠান</h3><p>জন্মদিন, আকিকা, বিবাহবার্ষিকী — সাজসজ্জা, কেক ও খাবার, ছবি-ভিডিও, জায়গা; বাজেট অনুযায়ী সাজিয়ে দেওয়া হয়।</p></div>
-      <div class="card reveal"><div class="icon i4">🏛️</div><h3>ভেন্যু ও ডেকোরেশন</h3><p>কমিউনিটি সেন্টার, হল বা খোলা জায়গা — আপনার পছন্দ আর অতিথির সংখ্যা অনুযায়ী জায়গা ও সাজসজ্জার ব্যবস্থা।</p></div>
-      <div class="card reveal"><div class="icon i5">🍽️</div><h3>খাবার ও ক্যাটারিং</h3><p>অতিথিদের জন্য মানসম্মত খাবারের আয়োজন, মেনু আপনার পছন্দ অনুযায়ী সাজানো।</p></div>
-      <div class="card reveal"><div class="icon i6">📸</div><h3>ছবি, ভিডিও ও মেকআপ</h3><p>স্মৃতি ধরে রাখতে ফটোগ্রাফি-ভিডিওগ্রাফি, আর বিশেষ দিনের সাজে মেকআপের ব্যবস্থা।</p></div>
+      <div class="card reveal" data-service="wedding" tabindex="0" role="button" aria-label="বিয়ের সম্পূর্ণ আয়োজন"><div class="icon i1">💍</div><h3>বিয়ের সম্পূর্ণ আয়োজন</h3><p>ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড, দাওয়াতের কার্ড, গাড়ি — বিয়েকে ঘিরে সবকিছু একসাথে।</p><span class="card-cta">কাস্টমাইজ করতে চাপ দিন</span></div>
+      <div class="card reveal" data-service="holud" tabindex="0" role="button" aria-label="গায়ে হলুদ"><div class="icon i2">🌼</div><h3>গায়ে হলুদ</h3><p>হলুদের স্টেজ সাজানো থেকে খাবার, ছবি-ভিডিও আর সাউন্ড — রঙ আর গানের পুরো আয়োজনটা আমাদের হাতে ছেড়ে দিন।</p><span class="card-cta">কাস্টমাইজ করতে চাপ দিন</span></div>
+      <div class="card reveal" data-service="birthday" tabindex="0" role="button" aria-label="জন্মদিন ও ছোট অনুষ্ঠান"><div class="icon i3">🎂</div><h3>জন্মদিন ও ছোট অনুষ্ঠান</h3><p>জন্মদিন, আকিকা, বিবাহবার্ষিকী — সাজসজ্জা, কেক ও খাবার, ছবি-ভিডিও, জায়গা; বাজেট অনুযায়ী সাজিয়ে দেওয়া হয়।</p><span class="card-cta">কাস্টমাইজ করতে চাপ দিন</span></div>
+      <div class="card reveal" data-service="venue" tabindex="0" role="button" aria-label="ভেন্যু ও ডেকোরেশন"><div class="icon i4">🏛️</div><h3>ভেন্যু ও ডেকোরেশন</h3><p>কমিউনিটি সেন্টার, হল বা খোলা জায়গা — আপনার পছন্দ আর অতিথির সংখ্যা অনুযায়ী জায়গা ও সাজসজ্জার ব্যবস্থা।</p><span class="card-cta">কাস্টমাইজ করতে চাপ দিন</span></div>
+      <div class="card reveal" data-service="food" tabindex="0" role="button" aria-label="খাবার ও ক্যাটারিং"><div class="icon i5">🍽️</div><h3>খাবার ও ক্যাটারিং</h3><p>অতিথিদের জন্য মানসম্মত খাবারের আয়োজন, মেনু আপনার পছন্দ অনুযায়ী সাজানো।</p><span class="card-cta">কাস্টমাইজ করতে চাপ দিন</span></div>
+      <div class="card reveal" data-service="photo" tabindex="0" role="button" aria-label="ছবি, ভিডিও ও মেকআপ"><div class="icon i6">📸</div><h3>ছবি, ভিডিও ও মেকআপ</h3><p>স্মৃতি ধরে রাখতে ফটোগ্রাফি-ভিডিওগ্রাফি, আর বিশেষ দিনের সাজে মেকআপের ব্যবস্থা।</p><span class="card-cta">কাস্টমাইজ করতে চাপ দিন</span></div>
     </div>
   </div>
 </section>
@@ -565,14 +573,14 @@ const I18N={
 'WhatsApp-এ মেসেজ করুন':'Message on WhatsApp','📞 কল করুন: +39 344 511 3676':'📞 Call: +39 344 511 3676',
 'আপনার তারিখটা জানান — পুরো আয়োজনের পরিকল্পনা আমরা সাজিয়ে দিচ্ছি।':'Tell us your date — we will arrange the whole plan for you.',
 'যে অনুষ্ঠানই হোক, আয়োজন আমাদের':'Whatever the event, we arrange it',
-'আলাদা আলাদা জায়গায় দৌড়াতে হবে না। অনুষ্ঠানকে ঘিরে যা যা লাগে, সব এক জায়গায়, এক দায়িত্বে।':'No running around to different places. Everything your event needs, in one place, under one responsibility.',
+'আলাদা আলাদা জায়গায় দৌড়াতে হবে না। অনুষ্ঠানকে ঘিরে যা যা লাগে, সব এক জায়গায়, এক দায়িত্বে।':'No running around to different places. Everything your event needs, in one place, under one responsibility. Tap a service to open its customise form.',
 'বিয়ের সম্পূর্ণ আয়োজন':'Complete Wedding Arrangement','ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড, দাওয়াতের কার্ড, গাড়ি — বিয়েকে ঘিরে সবকিছু একসাথে।':'Decoration, food, photo-video, makeup, venue, light-sound, invitation cards, car — everything for the wedding, together.',
 'গায়ে হলুদ':'Gaye Holud','হলুদের স্টেজ সাজানো থেকে খাবার, ছবি-ভিডিও আর সাউন্ড — রঙ আর গানের পুরো আয়োজনটা আমাদের হাতে ছেড়ে দিন।':'From the holud stage to food, photo-video and sound — leave the colours and music to us.',
 'জন্মদিন ও ছোট অনুষ্ঠান':'Birthdays & Small Events','জন্মদিন, আকিকা, বিবাহবার্ষিকী — সাজসজ্জা, কেক ও খাবার, ছবি-ভিডিও, জায়গা; বাজেট অনুযায়ী সাজিয়ে দেওয়া হয়।':'Birthdays, akika, anniversaries — decor, cake and food, photo-video, venue; arranged to your budget.',
 'ভেন্যু ও ডেকোরেশন':'Venue & Decoration','কমিউনিটি সেন্টার, হল বা খোলা জায়গা — আপনার পছন্দ আর অতিথির সংখ্যা অনুযায়ী জায়গা ও সাজসজ্জার ব্যবস্থা।':'Community centre, hall or open space — venue and decor to your taste and guest count.',
 'খাবার ও ক্যাটারিং':'Food & Catering','অতিথিদের জন্য মানসম্মত খাবারের আয়োজন, মেনু আপনার পছন্দ অনুযায়ী সাজানো।':'Quality food for your guests, menu arranged to your preference.',
 'ছবি, ভিডিও ও মেকআপ':'Photo, Video & Makeup','স্মৃতি ধরে রাখতে ফটোগ্রাফি-ভিডিওগ্রাফি, আর বিশেষ দিনের সাজে মেকআপের ব্যবস্থা।':'Photography and videography to keep the memories, and makeup for the special day.',
-'প্রিমিয়াম ক্যাটালগ':'Premium Catalogue',
+'প্রিমিয়াম ক্যাটালগ':'Premium Catalogue','কাস্টমাইজ করতে চাপ দিন':'Tap to customise',
 'প্রোগ্রাম অনুযায়ী ডিজাইন সাজানো — বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন। পছন্দের ডিজাইনে চাপ দিলেই বেছে নেওয়া হবে, তারপর প্যাকেজ সাজিয়ে WhatsApp-এ পাঠিয়ে দিন।':'Designs by programme — wedding, gaye holud, reception, birthday. Tap a design to choose it, then build your package and send it on WhatsApp.',
 'সব প্রোগ্রাম':'All Programmes','বিয়ে':'Wedding','রিসেপশন':'Reception','জন্মদিন':'Birthday','সব ছবি':'All Photos','সব মুছুন':'Clear All','প্যাকেজে যান ↓':'Go to Package ↓',
 '✓ বেছে নিন':'✓ Choose','✓ বেছে নেওয়া হয়েছে':'✓ Chosen','পছন্দ হলে চাপ দিয়ে বেছে নিন':'Tap for details & quote','বিস্তারিত ও দাম জানতে চাপ দিন':'Tap for details & quote',
@@ -748,10 +756,10 @@ $('s-wa').onclick=()=>open('https://wa.me/'+WA+'?text='+encodeURIComponent(($('s
 const Q={
  bn:{title:'এই ডিজাইনে যা যা পাচ্ছেন',sub:'সুবিধাগুলো নিজের মতো বেছে নিন, তারপর যোগাযোগের তথ্য দিয়ে দাম জানতে পাঠান। আমরা আপনার চাহিদা বুঝে দাম জানিয়ে দেবো।',
  incl:'যা যা থাকছে / সুবিধা',custom:'আপনার অনুষ্ঠানের তথ্য',guests:'অতিথি কতজন?',date:'তারিখ',district:'জেলা / শহর',districtPh:'যেমন: সিলেট',budget:'আপনার বাজেট (ঐচ্ছিক)',
- contact:'যোগাযোগের তথ্য',name:'আপনার নাম *',namePh:'নাম লিখুন',phone:'মোবাইল / WhatsApp নম্বর *',phonePh:'যেমন: 017XXXXXXXX',email:'ইমেইল (ঐচ্ছিক)',note:'বিশেষ চাহিদা / নোট',notePh:'আর কিছু বলতে চাইলে লিখুন',
+ address:'অনুষ্ঠানের ঠিকানা / ভেন্যুর ঠিকানা',addressPh:'যেমন: বাসা/হলের নাম, রোড, এলাকা',guestRange:'অতিথির পরিসর',want:'আপনি কী কী চান',svcTitle:'নিজের মতো কাস্টমাইজ করুন',svcSub:'ঠিকানা, অতিথি আর আপনার চাহিদা জানান — আমরা বুঝে দাম জানিয়ে দেবো।',contact:'যোগাযোগের তথ্য',name:'আপনার নাম *',namePh:'নাম লিখুন',phone:'মোবাইল / WhatsApp নম্বর *',phonePh:'যেমন: 017XXXXXXXX',email:'ইমেইল (ঐচ্ছিক)',note:'বিশেষ চাহিদা / নোট',notePh:'আর কিছু বলতে চাইলে লিখুন',
  summary:'আপনার অনুরোধের সারাংশ',send:'অনুরোধ পাঠান',sendWa:'চাইলে WhatsApp-এও পাঠান (ঐচ্ছিক)',sending:'পাঠানো হচ্ছে…',fail:'পাঠানো যায়নি। আবার চেষ্টা করুন, অথবা নিচের ঐচ্ছিক WhatsApp লিংকটি ব্যবহার করুন।',
  err:'অনুগ্রহ করে নাম ও মোবাইল/WhatsApp নম্বর দিন।',ok:'ধন্যবাদ! আপনার অনুরোধ উৎসবের কাছে পৌঁছেছে — আমরা দাম জানিয়ে যোগাযোগ করবো।',
- design:'ডিজাইন',services:'সেবা',cat:{wedding:'বিয়ে',holud:'গায়ে হলুদ',reception:'রিসেপশন / বউভাত',birthday:'জন্মদিন'},
+ design:'ডিজাইন',services:'সেবা',cat:{wedding:'বিয়ে',holud:'গায়ে হলুদ',reception:'রিসেপশন / বউভাত',birthday:'জন্মদিন',venue:'ভেন্যু ও ডেকোরেশন',food:'খাবার ও ক্যাটারিং',photo:'ছবি, ভিডিও ও মেকআপ'},
  budgets:['বাজেট পরে জানাবো','৫০ হাজারের মধ্যে','৫০ হাজার – ১ লাখ','১ – ২ লাখ','২ – ৫ লাখ','৫ লাখের বেশি'],
  adminTitle:'দামের অনুরোধসমূহ',adminNote:'এই ডিভাইসে সংরক্ষিত অনুরোধ। আসল অনুরোধ support@utsab.online ইমেইলে পৌঁছায় — এখানে দাম বসিয়ে কাস্টমারকে উত্তর পাঠান।',
  adminEmpty:'এখনো কোনো অনুরোধ সংরক্ষিত নেই।',amount:'সাজেস্ট করা দাম (টাকা)',save:'সংরক্ষণ',reply:'WhatsApp-এ উত্তর',del:'মুছুন',
@@ -759,10 +767,10 @@ const Q={
  replyText:(n,d,a)=>'আসসালামু আলাইকুম '+n+', উৎসব থেকে বলছি। আপনার পছন্দের ডিজাইন "'+d+'" অনুযায়ী পুরো আয়োজনের আনুমানিক দাম: '+a+' টাকা। বিস্তারিত জানতে চাইলে জানাবেন, ধন্যবাদ।'},
  en:{title:'What this design includes',sub:'Choose the facilities you want, add your contact details and request a quote. We will reply with a price based on your needs.',
  incl:'Included facilities',custom:'Your event details',guests:'How many guests?',date:'Date',district:'District / City',districtPh:'e.g. Sylhet',budget:'Your budget (optional)',
- contact:'Your contact details',name:'Your name *',namePh:'Your name',phone:'Mobile / WhatsApp number *',phonePh:'e.g. 017XXXXXXXX',email:'Email (optional)',note:'Special requirements / note',notePh:'Anything else you want to tell us',
+ address:'Event / venue address',addressPh:'e.g. home/hall name, road, area',guestRange:'Guest range',want:'What you want',svcTitle:'Customise it your way',svcSub:'Tell us the address, guests and what you want — we will reply with a price.',contact:'Your contact details',name:'Your name *',namePh:'Your name',phone:'Mobile / WhatsApp number *',phonePh:'e.g. 017XXXXXXXX',email:'Email (optional)',note:'Special requirements / note',notePh:'Anything else you want to tell us',
  summary:'Your request summary',send:'Send request',sendWa:'Or send on WhatsApp too (optional)',sending:'Sending…',fail:'Sending failed. Please try again, or use the optional WhatsApp link below.',
  err:'Please give your name and mobile/WhatsApp number.',ok:'Thank you! Your request has reached Utsab — we will contact you with a price.',
- design:'Design',services:'Services',cat:{wedding:'Wedding',holud:'Gaye Holud',reception:'Reception / Walima',birthday:'Birthday'},
+ design:'Design',services:'Services',cat:{wedding:'Wedding',holud:'Gaye Holud',reception:'Reception / Walima',birthday:'Birthday',venue:'Venue & Decoration',food:'Food & Catering',photo:'Photo, Video & Makeup'},
  budgets:['I will share budget later','Under 50,000','50,000 – 1 lakh','1 – 2 lakh','2 – 5 lakh','Over 5 lakh'],
  adminTitle:'Quote Requests',adminNote:'Requests saved on this device. The actual requests arrive by email at support@utsab.online — set a price here and reply to the customer.',
  adminEmpty:'No requests saved yet.',amount:'Suggested amount (BDT)',save:'Save',reply:'Reply on WhatsApp',del:'Delete',
@@ -773,8 +781,41 @@ const QSVC={
  wedding:[['স্টেজ ও ডেকোরেশন','Stage & decoration',1],['ফুলের সাজ','Flower decoration',1],['খাবার ও ক্যাটারিং','Food & catering',1],['ছবি (ফটোগ্রাফি)','Photography',1],['ভিডিও (সিনেমাটোগ্রাফি)','Videography',1],['মেকআপ','Makeup',0],['ভেন্যু / হল','Venue / hall',0],['আলো ও সাউন্ড','Light & sound',1],['দাওয়াতের কার্ড','Invitation cards',0],['গাড়ি','Car',0],['অতিথি ব্যবস্থাপনা','Guest management',0]],
  holud:[['হলুদের স্টেজ ও ডেকোরেশন','Holud stage & decoration',1],['ফুল ও রঙিন সাজ','Flowers & colourful decor',1],['খাবার ও ক্যাটারিং','Food & catering',1],['ছবি (ফটোগ্রাফি)','Photography',1],['ভিডিও','Videography',0],['মেহেদি','Mehndi',0],['মেকআপ','Makeup',0],['ভেন্যু / জায়গা','Venue / space',0],['আলো ও সাউন্ড / গান','Light, sound & music',1],['অতিথি ব্যবস্থাপনা','Guest management',0]],
  reception:[['স্টেজ ও ডেকোরেশন','Stage & decoration',1],['ফুলের সাজ ও টেবিল সাজ','Flowers & table styling',1],['খাবার ও ক্যাটারিং','Food & catering',1],['ছবি (ফটোগ্রাফি)','Photography',1],['ভিডিও','Videography',0],['মেকআপ','Makeup',0],['ভেন্যু / হল','Venue / hall',0],['আলো ও সাউন্ড','Light & sound',1],['কেক','Cake',0],['অতিথি ব্যবস্থাপনা','Guest management',0]],
+ venue:[['স্টেজ সাজানো','Stage decoration',1],['ফুলের সাজ','Flower decoration',1],['প্রবেশদ্বার / গেট সাজ','Entrance / gate decor',1],['টেবিল-চেয়ার ও সিটিং','Tables, chairs & seating',0],['আলো / লাইটিং','Lighting',1],['সাউন্ড সিস্টেম','Sound system',0],['ফটো বুথ / সেলফি কর্নার','Photo booth / selfie corner',0],['অতিথি ব্যবস্থাপনা','Guest management',0]],
+ food:[['কাচ্চি বিরিয়ানি','Kacchi biryani',0],['মোরগ পোলাও','Chicken polao',0],['রোস্ট','Roast',0],['কাবাব','Kebab',0],['বোরহানি','Borhani',0],['সালাদ','Salad',0],['মিষ্টি / দই','Sweets / curd',0],['কোমল পানীয়','Soft drinks',0],['চা-কফি','Tea & coffee',0],['পরিবেশন স্টাফ','Serving staff',1],['প্লেট-গ্লাস ও সরঞ্জাম','Plates, glasses & equipment',1]],
+ photo:[['ছবি (ফটোগ্রাফি)','Photography',1],['ভিডিও (সিনেমাটোগ্রাফি)','Videography',1],['ড্রোন শট','Drone shots',0],['কনের মেকআপ','Bridal makeup',0],['সাধারণ মেকআপ (অতিথি)','Guest makeup',0],['হেয়ার স্টাইল','Hair styling',0],['প্রিন্ট করা অ্যালবাম','Printed album',0],['হাইলাইট ভিডিও / টিজার','Highlight video / teaser',0]],
  birthday:[['থিম ডেকোরেশন ও বেলুন','Theme decor & balloons',1],['কেক','Cake',1],['খাবার ও ক্যাটারিং','Food & catering',1],['ছবি (ফটোগ্রাফি)','Photography',0],['ভিডিও','Videography',0],['ভেন্যু / জায়গা','Venue / space',0],['আলো ও সাউন্ড / গান','Light, sound & music',1],['অতিথি ব্যবস্থাপনা','Guest management',0]]
 };
+
+const SVCDEF={
+ wedding:{ico:'💍',bn:'বিয়ের সম্পূর্ণ আয়োজন',en:'Complete Wedding Arrangement',opts:[
+  ['venueType','ভেন্যুর ধরন','Venue type',[['কমিউনিটি সেন্টার / হল','Community centre / hall'],['বাসা / বাড়ি','Home'],['খোলা জায়গা / মাঠ','Open space'],['আপনারা সাজেস্ট করুন','Please suggest']]],
+  ['theme','থিম / রঙ','Theme / colour',[['মেরুন-সোনালি রাজকীয়','Maroon-gold royal'],['সাদা-গোলাপি এলিগ্যান্ট','White-pink elegant'],['সবুজ-সোনালি','Green-gold'],['নিজের পছন্দমতো','My own choice']]],
+  ['menu','খাবারের ধরন','Menu type',[['কাচ্চি বিরিয়ানি','Kacchi biryani'],['মোরগ পোলাও','Chicken polao'],['বুফে','Buffet'],['আপনারা সাজেস্ট করুন','Please suggest']]]]},
+ holud:{ico:'🌼',bn:'গায়ে হলুদ',en:'Gaye Holud',opts:[
+  ['venueType','জায়গার ধরন','Venue type',[['বাসা / বাড়ি','Home'],['হল / কমিউনিটি সেন্টার','Hall / community centre'],['ছাদ / খোলা জায়গা','Rooftop / open space'],['আপনারা সাজেস্ট করুন','Please suggest']]],
+  ['theme','থিম / রঙ','Theme / colour',[['হলুদ-কমলা রঙিন','Yellow-orange colourful'],['সবুজ-হলুদ','Green-yellow'],['গোলাপি-হলুদ','Pink-yellow'],['নিজের পছন্দমতো','My own choice']]],
+  ['music','গান / সাউন্ড','Music / sound',[['ডিজে ও সাউন্ড','DJ & sound'],['ঢোল / লাইভ গান','Dhol / live music'],['শুধু সাউন্ড সিস্টেম','Sound system only'],['লাগবে না','Not needed']]]]},
+ birthday:{ico:'🎂',bn:'জন্মদিন ও ছোট অনুষ্ঠান',en:'Birthdays & Small Events',opts:[
+  ['eventType','অনুষ্ঠানের ধরন','Event type',[['জন্মদিন','Birthday'],['আকিকা','Akika'],['বিবাহবার্ষিকী','Anniversary'],['অন্যান্য ছোট অনুষ্ঠান','Other small event']]],
+  ['venueType','জায়গার ধরন','Venue type',[['বাসা / বাড়ি','Home'],['হল / রেস্টুরেন্ট','Hall / restaurant'],['ছাদ / খোলা জায়গা','Rooftop / open space'],['আপনারা সাজেস্ট করুন','Please suggest']]],
+  ['theme','থিম','Theme',[['বেলুন ও রঙিন','Balloons & colourful'],['কার্টুন থিম','Cartoon theme'],['এলিগ্যান্ট সাদা-সোনালি','Elegant white-gold'],['নিজের পছন্দমতো','My own choice']]]]},
+ venue:{ico:'🏛️',bn:'ভেন্যু ও ডেকোরেশন',en:'Venue & Decoration',opts:[
+  ['eventType','অনুষ্ঠানের ধরন','Event type',[['বিয়ে','Wedding'],['গায়ে হলুদ','Gaye Holud'],['রিসেপশন / বউভাত','Reception / Walima'],['জন্মদিন / ছোট অনুষ্ঠান','Birthday / small event']]],
+  ['venueType','ভেন্যুর ধরন','Venue type',[['কমিউনিটি সেন্টার / হল','Community centre / hall'],['বাসা / বাড়ি','Home'],['খোলা জায়গা / মাঠ','Open space'],['ভেন্যু আপনারা ঠিক করে দিন','Please arrange the venue']]],
+  ['theme','ডেকোরেশনের থিম / রঙ','Decoration theme / colour',[['মেরুন-সোনালি রাজকীয়','Maroon-gold royal'],['সাদা-গোলাপি এলিগ্যান্ট','White-pink elegant'],['হলুদ-কমলা রঙিন','Yellow-orange colourful'],['নিজের পছন্দমতো','My own choice']]]]},
+ food:{ico:'🍽️',bn:'খাবার ও ক্যাটারিং',en:'Food & Catering',opts:[
+  ['eventType','অনুষ্ঠানের ধরন','Event type',[['বিয়ে','Wedding'],['গায়ে হলুদ','Gaye Holud'],['রিসেপশন / বউভাত','Reception / Walima'],['জন্মদিন / ছোট অনুষ্ঠান','Birthday / small event']]],
+  ['menu','মেনুর ধরন','Menu type',[['কাচ্চি বিরিয়ানি','Kacchi biryani'],['মোরগ পোলাও','Chicken polao'],['বুফে (নানা আইটেম)','Buffet (many items)'],['আপনারা সাজেস্ট করুন','Please suggest']]],
+  ['serving','পরিবেশনের ধরন','Serving style',[['টেবিলে পরিবেশন','Served at table'],['বুফে','Buffet'],['প্যাকেট / বক্স','Packed boxes'],['আপনারা সাজেস্ট করুন','Please suggest']]]]},
+ photo:{ico:'📸',bn:'ছবি, ভিডিও ও মেকআপ',en:'Photo, Video & Makeup',opts:[
+  ['eventType','অনুষ্ঠানের ধরন','Event type',[['বিয়ে','Wedding'],['গায়ে হলুদ','Gaye Holud'],['রিসেপশন / বউভাত','Reception / Walima'],['জন্মদিন / ছোট অনুষ্ঠান','Birthday / small event']]],
+  ['coverage','কতক্ষণ কভারেজ','Coverage duration',[['২–৩ ঘণ্টা','2–3 hours'],['অর্ধেক দিন','Half day'],['পুরো অনুষ্ঠান','Full event'],['আলোচনা করে ঠিক করবো','To discuss']]],
+  ['delivery','ডেলিভারি','Delivery',[['সফট কপি (ড্রাইভে)','Soft copy (drive)'],['প্রিন্টসহ অ্যালবাম','Album with prints'],['দুটোই','Both'],['আলোচনা করে ঠিক করবো','To discuss']]]]}
+};
+const GUEST_RANGES=[['৫০ জনের কম','Under 50',40],['৫০–১০০ জন','50–100',80],['১০০–২০০ জন','100–200',150],['২০০–৩০০ জন','200–300',250],['৩০০–৫০০ জন','300–500',400],['৫০০ জনের বেশি','Over 500',600]];
+function guestRangeOf(n){n=+n||0;return n<50?0:n<=100?1:n<=200?2:n<=300?3:n<=500?4:5;}
+
 let qCur=null;
 const qEsc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function qLoad(){try{return JSON.parse(localStorage.getItem('utsab-requests')||'[]');}catch(e){return[];}}
@@ -790,6 +831,17 @@ function openQuote(fig){
  document.getElementById('q-modal').classList.add('open');
  document.body.style.overflow='hidden';
 }
+function openService(key){
+ const def=SVCDEF[key];if(!def)return;
+ qCur={design:def.bn,cat:key,img:'',video:'',service:key};
+ renderQuote();
+ document.getElementById('q-modal').classList.add('open');
+ document.body.style.overflow='hidden';
+}
+document.querySelectorAll('.card[data-service]').forEach(c=>{
+ c.addEventListener('click',()=>openService(c.dataset.service));
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openService(c.dataset.service);}});
+});
 function closeQuote(){document.getElementById('q-modal').classList.remove('open');document.body.style.overflow='';}
 document.getElementById('q-close').onclick=closeQuote;
 document.getElementById('q-modal').addEventListener('click',e=>{if(e.target.id==='q-modal')closeQuote();});
@@ -797,22 +849,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQuote();});
 function qData(){
  const L=Q[LANG==='en'?'en':'bn'];
  const svc=[...document.querySelectorAll('.q-svc input:checked')].map(x=>x.value);
- return {design:qCur.design,cat:qCur.cat,img:qCur.img,services:svc,
-  guests:document.getElementById('q-guests').value,date:document.getElementById('q-date').value,
+ const opts={};document.querySelectorAll('.q-opt').forEach(el=>{opts[el.dataset.k]=el.value;});
+ return {design:qCur.design,cat:qCur.cat,img:qCur.img,services:svc,options:opts,
+  guests:document.getElementById('q-guests').value,guestRange:document.getElementById('q-grange').value,
+  address:document.getElementById('q-address').value.trim(),
+  date:document.getElementById('q-date').value,
   district:document.getElementById('q-district').value.trim(),budget:document.getElementById('q-budget').value,
   name:document.getElementById('q-name').value.trim(),phone:document.getElementById('q-phone').value.trim(),
   email:document.getElementById('q-email').value.trim(),note:document.getElementById('q-note').value.trim()};
 }
 function qText(d){
  const en=LANG==='en',L=Q[en?'en':'bn'];
- const lines=en?['Assalamu alaikum, Utsab! I would like a quote for this design:','',
-   'Design: '+d.design,'Event: '+L.cat[d.cat],'Services: '+(d.services.join(', ')||'—'),
-   'Guests: '+(d.guests||'—'),'Date: '+(d.date||'to be confirmed'),'District/City: '+(d.district||'—'),'Budget: '+d.budget,'',
+ const lines=en?[(qCur&&qCur.service?'Assalamu alaikum, Utsab! I would like to customise this service:':'Assalamu alaikum, Utsab! I would like a quote for this design:'),'',
+   (qCur&&qCur.service?'Service: ':'Design: ')+(en&&qCur&&qCur.service?SVCDEF[qCur.service].en:d.design),'Event: '+L.cat[d.cat],'Services: '+(d.services.join(', ')||'—'),
+   'Guests: '+(d.guests||'—')+' ('+d.guestRange+')','Date: '+(d.date||'to be confirmed'),'District/City: '+(d.district||'—'),'Budget: '+d.budget,'',
    'Name: '+d.name,'Mobile/WhatsApp: '+d.phone]
-  :['আসসালামু আলাইকুম, উৎসব! এই ডিজাইনের দাম জানতে চাই:','',
-   'ডিজাইন: '+d.design,'অনুষ্ঠান: '+L.cat[d.cat],'সেবা: '+(d.services.join(', ')||'—'),
-   'অতিথি: '+(d.guests||'—')+' জন','তারিখ: '+(d.date||'পরে জানাবো'),'জেলা/শহর: '+(d.district||'—'),'বাজেট: '+d.budget,'',
+  :[(qCur&&qCur.service?'আসসালামু আলাইকুম, উৎসব! এই সেবাটা কাস্টমাইজ করতে চাই:':'আসসালামু আলাইকুম, উৎসব! এই ডিজাইনের দাম জানতে চাই:'),'',
+   (qCur&&qCur.service?'সেবা: ':'ডিজাইন: ')+d.design,'অনুষ্ঠান: '+L.cat[d.cat],'সেবা: '+(d.services.join(', ')||'—'),
+   'অতিথি: '+(d.guests||'—')+' জন ('+d.guestRange+')','তারিখ: '+(d.date||'পরে জানাবো'),'জেলা/শহর: '+(d.district||'—'),'বাজেট: '+d.budget,'',
    'নাম: '+d.name,'মোবাইল/WhatsApp: '+d.phone];
+ if(d.address)lines.splice(7,0,(en?'Event/Venue address: ':'অনুষ্ঠান/ভেন্যুর ঠিকানা: ')+d.address);
+ const optVals=Object.values(d.options||{});
+ if(optVals.length)lines.splice(d.address?8:7,0,(en?'Choices: ':'পছন্দ: ')+optVals.join(' · '));
  if(d.email)lines.push((en?'Email: ':'ইমেইল: ')+d.email);
  if(d.note)lines.push((en?'Special requirements: ':'বিশেষ চাহিদা: ')+d.note);
  lines.push('',en?'Please let me know the price. Thank you.':'দামটা জানিয়ে দেবেন, ধন্যবাদ।');
@@ -822,8 +880,11 @@ function qRefresh(){const el=document.getElementById('q-sum');if(el)el.textConte
 function renderQuote(){
  if(!qCur)return;
  const en=LANG==='en',L=Q[en?'en':'bn'];
- document.getElementById('q-code').textContent=qCur.design;
- document.getElementById('q-media').innerHTML=qCur.video
+ const def=qCur.service?SVCDEF[qCur.service]:null;
+ document.getElementById('q-code').textContent=def?(en?def.en:def.bn):qCur.design;
+ document.getElementById('q-media').innerHTML=def
+   ?'<div class="q-banner"><div class="q-ico">'+def.ico+'</div><div class="q-bname">'+qEsc(en?def.en:def.bn)+'</div></div>'
+   :qCur.video
    ?'<video controls playsinline poster="'+qEsc(qCur.img)+'"><source src="'+qEsc(qCur.video)+'" type="video/mp4"></video>'
    :'<img src="'+qEsc(qCur.img)+'" alt="'+qEsc(qCur.design)+'">';
  const prev=document.getElementById('q-name')?qData():null;
@@ -833,13 +894,25 @@ function renderQuote(){
    return '<label><input type="checkbox" value="'+qEsc(label)+'"'+(checked?' checked':'')+'> '+qEsc(label)+'</label>';
  }).join('');
  const budgets=L.budgets.map((b,i)=>'<option'+(prev&&prev.budget===b?' selected':'')+'>'+qEsc(b)+'</option>').join('');
+ const grIdx=prev?guestRangeOf(prev.guests):2;
+ const granges=GUEST_RANGES.map((g,i)=>'<option value="'+qEsc(en?g[1]:g[0])+'"'+(i===grIdx?' selected':'')+'>'+qEsc(en?g[1]:g[0])+'</option>').join('');
+ const optHtml=def?def.opts.map(o=>{
+   const label=en?o[2]:o[1];
+   const prevVal=prev&&prev.options?prev.options[o[0]]:null;
+   const options=o[3].map(v=>{const val=en?v[1]:v[0];
+     return '<option'+(prevVal===val||prevVal===v[0]||prevVal===v[1]?' selected':'')+'>'+qEsc(val)+'</option>';}).join('');
+   return '<label>'+qEsc(label)+'<select class="q-opt" data-k="'+o[0]+'">'+options+'</select></label>';
+ }).join(''):'';
  document.getElementById('q-body').innerHTML=
-  '<h3>'+qEsc(L.title)+'</h3><p class="q-sub">'+qEsc(L.sub)+'</p>'
-  +'<div class="q-h">✓ '+qEsc(L.incl)+'</div><div class="q-svc">'+svc+'</div>'
+  '<h3>'+qEsc(def?L.svcTitle:L.title)+'</h3><p class="q-sub">'+qEsc(def?L.svcSub:L.sub)+'</p>'
+  +'<div class="q-h">✓ '+qEsc(def?L.want:L.incl)+'</div><div class="q-svc">'+svc+'</div>'
+  +(optHtml?'<div class="q-grid" style="margin-top:13px">'+optHtml+'</div>':'')
   +'<div class="q-h">'+qEsc(L.custom)+'</div><div class="q-grid">'
+  +'<label>'+qEsc(L.guestRange)+'<select id="q-grange">'+granges+'</select></label>'
   +'<label>'+qEsc(L.guests)+'<input type="number" id="q-guests" min="10" step="10" value="'+qEsc(prev?prev.guests:200)+'"></label>'
   +'<label>'+qEsc(L.date)+'<input type="date" id="q-date" value="'+qEsc(prev?prev.date:'')+'"></label>'
   +'<label>'+qEsc(L.district)+'<input type="text" id="q-district" placeholder="'+qEsc(L.districtPh)+'" value="'+qEsc(prev?prev.district:'')+'"></label>'
+  +'<label class="q-full">'+qEsc(L.address)+'<input type="text" id="q-address" placeholder="'+qEsc(L.addressPh)+'" value="'+qEsc(prev?prev.address:'')+'" autocomplete="street-address"></label>'
   +'<label>'+qEsc(L.budget)+'<select id="q-budget">'+budgets+'</select></label></div>'
   +'<div class="q-h">'+qEsc(L.contact)+'</div><div class="q-grid">'
   +'<label>'+qEsc(L.name)+'<input type="text" id="q-name" placeholder="'+qEsc(L.namePh)+'" value="'+qEsc(prev?prev.name:'')+'" autocomplete="name"></label>'
@@ -851,6 +924,10 @@ function renderQuote(){
   +'<div class="q-actions"><button type="button" class="btn btn-primary" id="q-send">'+qEsc(L.send)+'</button></div>'
   +'<button type="button" class="wa-optional" id="q-wa">'+qEsc(L.sendWa)+'</button>';
  document.querySelectorAll('#q-body input,#q-body select').forEach(el=>el.addEventListener('input',qRefresh));
+ document.getElementById('q-grange').addEventListener('change',e=>{
+   document.getElementById('q-guests').value=GUEST_RANGES[e.target.selectedIndex][2];qRefresh();});
+ document.getElementById('q-guests').addEventListener('input',e=>{
+   document.getElementById('q-grange').selectedIndex=guestRangeOf(e.target.value);});
  document.getElementById('q-send').onclick=()=>qSubmit('form');
  document.getElementById('q-wa').onclick=()=>qSubmit('wa');
  qRefresh();
@@ -873,7 +950,8 @@ async function qSubmit(via){
  try{
    await postToUtsab({_subject:(LANG==='en'?'Quote request: ':'দামের অনুরোধ: ')+d.design,
      design:d.design,event_type:L.cat[d.cat]||d.cat,services:d.services.join(', '),
-     guests:d.guests,date:d.date,district:d.district,budget:d.budget,
+     choices:Object.values(d.options||{}).join(' · '),
+     guests:d.guests,guest_range:d.guestRange,address:d.address,date:d.date,district:d.district,budget:d.budget,
      name:d.name,phone:d.phone,email:d.email,note:d.note,message:qText(d)});
    saveLocal();
    document.getElementById('q-ok').textContent=L.ok;
@@ -903,7 +981,9 @@ function renderAdmin(){
    +'<b>'+qEsc(r.design)+'</b> · '+qEsc(L.cat[r.cat]||r.cat)+' · '+qEsc(new Date(r.created).toLocaleString())+'<br>'
    +qEsc(r.name)+' · '+qEsc(r.phone)+(r.email?' · '+qEsc(r.email):'')
    +'<pre>'+qEsc([L.services+': '+(r.services||[]).join(', '),
-      L.guests+' '+(r.guests||'—'),L.date+': '+(r.date||'—'),L.district+': '+(r.district||'—'),
+      r.options&&Object.values(r.options).length?Object.values(r.options).join(' · '):'',
+      L.guests+' '+(r.guests||'—')+(r.guestRange?' ('+r.guestRange+')':''),L.date+': '+(r.date||'—'),L.district+': '+(r.district||'—'),
+      r.address?L.address+': '+r.address:'',
       L.budget+': '+(r.budget||'—'),r.note?L.note+': '+r.note:''].filter(Boolean).join('\n'))+'</pre>'
    +'<div class="adm-row"><select class="adm-status">'+opts+'</select>'
    +'<input class="adm-amount" type="text" inputmode="numeric" placeholder="'+qEsc(L.amount)+'" value="'+qEsc(r.amount||'')+'">'
