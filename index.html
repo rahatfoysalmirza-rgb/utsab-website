@@ -9,6 +9,8 @@
 <meta property="og:title" content="উৎসব — বিয়ে ও সব অনুষ্ঠানের সম্পূর্ণ আয়োজন">
 <meta property="og:description" content="বিয়ে, গায়ে হলুদ, জন্মদিনসহ সব অনুষ্ঠানের প্রিমিয়াম আয়োজন সারা বাংলাদেশে। নিজের মতো প্যাকেজ সাজান, WhatsApp-এ পাঠান।">
 <meta property="og:url" content="https://utsab.online/">
+<meta property="og:site_name" content="উৎসব · Utsab Events">
+<meta property="og:locale" content="bn_BD">
 <meta property="og:image" content="https://utsab.online/images/wedding-01.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://utsab.online/">
@@ -1039,7 +1041,59 @@ $('chat-form').onsubmit=e=>{e.preventDefault();const v=$('chat-input').value.tri
   addMsg(v,true);$('chat-input').value='';
   const hit=QA().find(([q])=>v.includes(q.replace(/[?]/g,'').slice(0,6)))||QA().find(([q,a])=>q.split(' ').some(w=>w.length>3&&v.includes(w)));
   setTimeout(()=>addMsg(hit?hit[1]:(LANG==='en'?'Thank you! It is best to talk directly about this — WhatsApp +39 344 511 3676, or email support@utsab.online.':'ধন্যবাদ! এই বিষয়ে সরাসরি কথা বললে ভালো হবে — WhatsApp করুন +39 344 511 3676 নম্বরে, বা ইমেইল করুন support@utsab.online ঠিকানায়।')),400);};
-renderGallery();applyLang();
+
+// deep links for Facebook/share posts — no login, no permission prompts
+const DL_CATS=['wedding','holud','reception','birthday'];
+const DL_SVCS={'service-wedding':'wedding','service-holud':'holud','service-birthday':'birthday','service-venue':'venue','service-food':'food','service-photo':'photo'};
+function dlSetCategory(cat){
+ document.querySelectorAll('#catalog .filter[data-f]').forEach(b=>b.classList.toggle('active',b.dataset.f===cat));
+ document.querySelectorAll('#catalog .g-item').forEach(i=>i.classList.toggle('hide',i.dataset.cat!==cat));
+ document.querySelectorAll('.gfilter').forEach(b=>b.classList.toggle('active',b.dataset.gf===cat));
+ galFilter=cat;galShown=24;renderGallery();
+ const el=document.getElementById('catalog');
+ if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60);
+}
+function dlSlug(fig){
+ const bn={'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+ const num=(fig.dataset.design||'').replace(/[০-৯]/g,d=>bn[d]).match(/(\d+)/);
+ return num?fig.dataset.cat+'-'+num[1].padStart(2,'0'):'';
+}
+function dlOpenDesign(slug){
+ slug=slug.toLowerCase().replace(/_/g,'-');
+ // gallery: design-g123 (global gallery number) or design-wedding-g123
+ let m=slug.match(/^(?:(wedding|holud|reception|birthday)-)?g-?(\d+)$/);
+ if(m){
+  const idx=+m[2]-1,g=GALLERY[idx];
+  if(g&&(!m[1]||g[0]===m[1])){
+   dlSetCategory(g[0]);
+   const fig=document.createElement('figure');
+   fig.className='g-item';fig.dataset.cat=g[0];fig.dataset.design=galCode(g[0],idx);
+   fig.innerHTML='<span class="pick"></span><img src="'+g[1]+'" alt="">';
+   openQuote(fig);return true;
+  }
+  return false;
+ }
+ m=slug.match(/^(wedding|holud|reception|birthday)-0*(\d+)$/);
+ if(!m)return false;
+ const want=m[1]+'-'+m[2].padStart(2,'0');
+ const fig=[...document.querySelectorAll('#catalog .g-item')].find(i=>dlSlug(i)===want);
+ if(!fig)return false;
+ dlSetCategory(m[1]);
+ setTimeout(()=>openQuote(fig),120);
+ return true;
+}
+function dlHandle(){
+ let h='';
+ try{h=decodeURIComponent(location.hash.replace(/^#/,'')).trim().toLowerCase();}catch(e){h=location.hash.replace(/^#/,'').toLowerCase();}
+ if(!h||h==='admin')return;
+ if(DL_CATS.includes(h)){closeQuote();dlSetCategory(h);return;}
+ if(DL_SVCS[h]){openService(DL_SVCS[h]);return;}
+ if(h.startsWith('design-')){dlOpenDesign(h.slice(7));return;}
+ // plain section hashes (#services,#catalog,#gallery,#builder,#contact) use native anchor scroll
+}
+window.addEventListener('hashchange',dlHandle);
+
+renderGallery();applyLang();dlHandle();
 })();
 </script>
 </body>
