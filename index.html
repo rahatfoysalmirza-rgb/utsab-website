@@ -48,7 +48,7 @@ img,svg{display:block;max-width:100%}
 .footer-logo{width:min(300px,78vw);margin:0 auto 14px;border-radius:18px;box-shadow:0 14px 34px rgba(43,20,10,.28)}
 .logo-name{font-family:'Noto Serif Bengali',serif;font-size:21px;font-weight:700;color:#fff;line-height:1;letter-spacing:.2px}
 .logo-sub{font-size:10.5px;letter-spacing:2.2px;color:var(--gold-soft);text-transform:uppercase;font-weight:600}
-.nav{display:flex;gap:20px;font-weight:500;color:#d8c9bd;font-size:15px;white-space:nowrap}
+.nav{display:flex;gap:16px;font-weight:500;color:#d8c9bd;font-size:15px;white-space:nowrap}
 .nav a:hover{color:var(--gold-soft)}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .2s,box-shadow .2s;border:none;cursor:pointer}
 .btn:hover{transform:translateY(-2px)}
@@ -59,7 +59,7 @@ img,svg{display:block;max-width:100%}
 .wa-optional{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--green);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;width:100%}
 .b-status{font-weight:600;margin-top:8px;min-height:20px}.b-status.ok{color:#1d7a43}.b-status.err{color:#b3261e}
 .btn-small{padding:9px 20px;font-size:15px}
-@media(max-width:1020px){.nav{display:none}}
+@media(max-width:1120px){.nav{display:none}}
 
 /* hero */
 .hero{position:relative;text-align:center;padding:58px 0 54px;background:
@@ -126,21 +126,25 @@ section{padding:66px 0}
 .phone-big{font-family:'Noto Serif Bengali',serif;font-size:clamp(26px,5vw,38px);font-weight:800;color:var(--maroon);margin:22px 0 4px;letter-spacing:.5px}
 .contact-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 
-footer{border-top:1px solid var(--line);padding:36px 0 110px;text-align:center;color:var(--muted);font-size:15px}
+footer{border-top:1px solid var(--line);padding:36px 0 92px;text-align:center;color:var(--muted);font-size:15px}
 footer .logo-name{font-size:22px;color:var(--maroon)}
 footer a{color:var(--maroon);font-weight:600}
 
-/* floating whatsapp */
-.float-wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 14px 30px rgba(31,170,85,.45);animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 14px 30px rgba(31,170,85,.45),0 0 0 0 rgba(31,170,85,.4)}70%{box-shadow:0 14px 30px rgba(31,170,85,.45),0 0 0 16px rgba(31,170,85,0)}100%{box-shadow:0 14px 30px rgba(31,170,85,.45),0 0 0 0 rgba(31,170,85,0)}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 
 /* vendor 3-dot menu + form */
 .dots{position:relative;flex:none}.dots>button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,162,75,.55);background:transparent;color:var(--gold-soft);font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
-.dots-menu{display:none;position:absolute;right:0;top:calc(100% + 10px);min-width:240px;background:#221014;border:1px solid rgba(201,162,75,.55);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:80}
-.dots-menu.open{display:block}.dots-menu button,.dots-menu a{display:block;width:100%;text-align:left;background:none;border:0;color:#f5ead2;text-decoration:none;padding:13px 14px;border-radius:10px;font-size:16px;font-family:inherit;cursor:pointer}
-.dots-menu button:hover,.dots-menu a:hover{background:rgba(201,162,75,.16);color:var(--gold-soft)}
+.dots-menu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:min(292px,calc(100vw - 24px));max-height:calc(100vh - 86px);overflow-y:auto;background:linear-gradient(160deg,#2a1218,#170a10 72%);border:1px solid rgba(201,162,75,.6);border-radius:18px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:80}
+.dots-menu.open{display:block}.dots-menu>button,.dots-menu>a{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:#f5ead2;text-decoration:none;padding:11px 13px;border-radius:11px;font-size:15.5px;font-family:inherit;cursor:pointer;line-height:1.45}.dots-menu .mi{width:22px;text-align:center;color:var(--gold-soft);flex:none}.dots-sep{height:1px;background:linear-gradient(90deg,transparent,rgba(201,162,75,.5),transparent);margin:7px 8px}.dots-lang{display:flex;align-items:center;gap:9px;padding:9px 13px 5px;color:#e8dcc3;font-size:15px}.dots-lang .mi{width:22px;text-align:center;color:var(--gold-soft)}.dots-lang .sp{flex:1}.dots-lang button{border:1px solid rgba(201,162,75,.55);background:transparent;color:#e8dcc3;border-radius:999px;padding:5px 12px;font-family:inherit;font-weight:700;cursor:pointer}.dots-lang button.active{background:var(--gold);color:var(--obsidian)}
+.dots-menu>button:hover,.dots-menu>a:hover{background:rgba(201,162,75,.16);color:var(--gold-soft)}
+.social-links{display:flex;justify-content:center;gap:12px;margin:14px 0 4px}
+.social-links a{width:42px;height:42px;border:1px solid rgba(201,162,75,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold-soft);text-decoration:none}
+.social-links a:hover{background:rgba(201,162,75,.16);color:#fff}
+.social-links svg{width:19px;height:19px;fill:currentColor}
+.dots-menu>a[hidden],.social-links a[hidden]{display:none!important}
+.dots-menu .mi svg{width:17px;height:17px;fill:currentColor;vertical-align:-3px}
+
 .v-modal{position:fixed;inset:0;z-index:130;background:rgba(10,3,6,.8);backdrop-filter:blur(6px);display:none;overflow-y:auto;padding:18px 12px}
 .v-modal.open{display:block}.v-card{position:relative;max-width:680px;margin:0 auto;background:#170a10;color:#f5ead6;border:1px solid rgba(201,162,75,.5);border-radius:24px;padding:26px 24px 30px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .v-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,162,75,.6);background:rgba(19,7,9,.85);color:#fff;font-size:24px;cursor:pointer}
@@ -159,6 +163,9 @@ footer a{color:var(--maroon);font-weight:600}
 .v-status{display:none;padding:15px;border-radius:12px;margin-top:18px;line-height:1.65}.v-status.ok{display:block;background:#1d3320;border:1px solid #7bc47f;color:#d8f3da}.v-status.err{display:block;background:#3a1a1a;border:1px solid #e08a8a;color:#f6d8d8}.v-status.info{display:block;background:#221014;border:1px solid var(--gold);color:#f5ead2}
 .v-manager{display:none;margin-top:10px;background:#1d3320;border:1px solid #7bc47f;color:#d8f3da;border-radius:12px;padding:12px 14px}
 @media(max-width:480px){.dots>button{width:34px;height:34px}.v-card{padding:22px 16px 26px}.logo-sub{display:none}}
+.info-modal{position:fixed;inset:0;z-index:125;background:rgba(10,3,6,.8);backdrop-filter:blur(6px);display:none;overflow-y:auto;padding:18px 12px}
+.info-modal.open{display:block}.info-card{position:relative;max-width:680px;margin:0 auto;background:#170a10;color:#f5ead6;border:1px solid rgba(201,162,75,.5);border-radius:24px;padding:30px 28px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.info-card h3{font-size:clamp(24px,4vw,32px);color:var(--gold-soft);margin:0 48px 14px 0}.info-card p{color:#e8dcc3;margin:0 0 13px;line-height:1.85}.info-card ul{margin:0 0 13px 20px;color:#e8dcc3;line-height:1.85}.info-card a{color:var(--gold-soft);font-weight:700}
 </style>
 
 <style>
@@ -200,8 +207,8 @@ footer a{color:var(--maroon);font-weight:600}
 .lightbox img{max-width:min(1000px,96vw);max-height:84vh;border-radius:16px}
 .lightbox figcaption{color:#ffe9c9;text-align:center;margin-top:12px;font-size:17px}
 .lb-close{position:absolute;top:16px;right:20px;background:none;border:none;color:#fff;font-size:38px;cursor:pointer}
-.chat-btn{position:fixed;right:18px;bottom:88px;z-index:61;background:var(--maroon);color:#fff;border:none;border-radius:999px;padding:10px 17px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px rgba(122,31,61,.4)}
-.chat-box{position:fixed;right:16px;bottom:150px;z-index:62;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden;display:none;flex-direction:column}
+.chat-btn{position:fixed;right:18px;bottom:18px;z-index:61;background:var(--maroon);color:#fff;border:none;border-radius:999px;padding:10px 17px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 14px 30px rgba(122,31,61,.4)}
+.chat-box{position:fixed;right:16px;bottom:80px;z-index:62;width:min(360px,calc(100vw - 32px));background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden;display:none;flex-direction:column}
 .chat-box.open{display:flex}
 .chat-head{background:linear-gradient(135deg,var(--maroon),var(--maroon-deep));color:#fff;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 .chat-head button{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
@@ -309,21 +316,37 @@ footer a{color:var(--maroon);font-weight:600}
     <span class="header-actions">
       <span class="lang-toggle" role="group" aria-label="Language"><button type="button" id="lang-bn" class="active">বাংলা</button><button type="button" id="lang-en">EN</button></span>
       <a class="header-wa" href="https://wa.me/393445113676?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%85%E0%A6%A8%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%A0%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg></a>
-      <span class="dots"><button type="button" id="dots-btn" aria-label="Menu" aria-haspopup="true">⋮</button><span class="dots-menu" id="dots-menu"><button type="button" id="menu-vendor" data-v-bn="🤝 আমাদের সাথে কাজ করুন" data-v-en="🤝 Work with us">🤝 আমাদের সাথে কাজ করুন</button><a href="#contact" data-v-bn="📞 যোগাযোগ" data-v-en="📞 Contact">📞 যোগাযোগ</a></span></span>
+      <span class="dots"><button type="button" id="dots-btn" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button><span class="dots-menu" id="dots-menu" role="menu">
+<button type="button" data-info="about"><span class="mi">✦</span><span data-v-bn="আমাদের সম্পর্কে" data-v-en="About us">আমাদের সম্পর্কে</span></button>
+<a href="#services"><span class="mi">✿</span><span data-v-bn="সেবাসমূহ" data-v-en="Services">সেবাসমূহ</span></a>
+<a href="#builder"><span class="mi">❖</span><span data-v-bn="প্যাকেজ" data-v-en="Packages">প্যাকেজ</span></a>
+<a href="#gallery"><span class="mi">▦</span><span data-v-bn="গ্যালারি" data-v-en="Gallery">গ্যালারি</span></a>
+<button type="button" id="menu-vendor"><span class="mi">🤝</span><span data-v-bn="আমাদের সাথে কাজ করুন" data-v-en="Work with us">আমাদের সাথে কাজ করুন</span></button>
+<span class="dots-sep"></span>
+<a href="#contact"><span class="mi">✉</span><span data-v-bn="যোগাযোগ" data-v-en="Contact">যোগাযোগ</span></a>
+<a href="https://wa.me/393445113676" target="_blank" rel="noopener"><span class="mi">◉</span><span>WhatsApp</span></a>
+<a data-social="facebook" href="https://www.facebook.com/profile.php?id=61597821291842" target="_blank" rel="noopener"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></span><span>Facebook</span></a>
+<a data-social="instagram" href="" target="_blank" rel="noopener" hidden><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8zm0-2.1a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm6.9-.3a1.24 1.24 0 1 1-2.48 0 1.24 1.24 0 0 1 2.48 0zM12 4.2c2.5 0 2.8 0 3.8.06 2.6.12 3.8 1.36 3.9 3.9.05 1 .06 1.3.06 3.84s0 2.84-.06 3.84c-.12 2.54-1.3 3.78-3.9 3.9-1 .05-1.3.06-3.8.06s-2.8 0-3.8-.06c-2.6-.12-3.78-1.36-3.9-3.9C4.2 14.84 4.2 14.5 4.2 12s0-2.84.06-3.84c.12-2.54 1.3-3.78 3.9-3.9C9.2 4.2 9.5 4.2 12 4.2zM12 2.5c-2.56 0-2.88 0-3.88.06C4.7 2.7 2.7 4.7 2.56 8.12 2.5 9.12 2.5 9.44 2.5 12s0 2.88.06 3.88c.14 3.42 2.14 5.42 5.56 5.56 1 .05 1.32.06 3.88.06s2.88 0 3.88-.06c3.42-.14 5.42-2.14 5.56-5.56.05-1 .06-1.32.06-3.88s0-2.88-.06-3.88C21.3 4.7 19.3 2.7 15.88 2.56 14.88 2.5 14.56 2.5 12 2.5z"/></svg></span><span>Instagram</span></a>
+<a data-social="x" href="" target="_blank" rel="noopener" hidden><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg></span><span>X</span></a>
+<span class="dots-sep"></span>
+<button type="button" data-info="terms"><span class="mi">§</span><span data-v-bn="শর্তাবলী" data-v-en="Terms">শর্তাবলী</span></button>
+<button type="button" data-info="privacy"><span class="mi">⚿</span><span data-v-bn="গোপনীয়তা নীতি" data-v-en="Privacy Policy">গোপনীয়তা নীতি</span></button>
+<span class="dots-sep"></span>
+<span class="dots-lang"><span class="mi">◎</span><span data-v-bn="ভাষা" data-v-en="Language">ভাষা</span><span class="sp"></span><button type="button" id="menu-lang-bn">বাংলা</button><button type="button" id="menu-lang-en">EN</button></span>
+</span></span>
     </span>
   </div>
 </header>
 
 <div class="hero">
   <div class="wrap">
-    <div class="kicker">Premium Celebrations</div>
+    <div class="kicker">প্রিমিয়াম উদ্‌যাপন</div>
     <h1>আপনার অনুষ্ঠান,<br><span class="gold">আমাদের দায়িত্বে</span></h1>
     <p class="lead">বিয়ে, গায়ে হলুদ, জন্মদিনসহ সব অনুষ্ঠানের সম্পূর্ণ আয়োজন — ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড, সব এক জায়গায়, এক দায়িত্বে। সারা বাংলাদেশে।</p>
 
     <div class="slideshow" aria-label="উৎসবের প্রিমিয়াম ওয়েডিং ভিডিও">
       <video autoplay muted loop playsinline preload="metadata" poster="images/wedding-video-01-poster.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><source src="videos/wedding-video-01.mp4" type="video/mp4"></video>
-      <div class="slide-cap">✦ Premium celebrations, beautifully arranged ✦</div>
-    </div>
+      <div class="slide-cap">✦ সুন্দর আয়োজনে প্রিমিয়াম উৎসব ✦</div>
     </div>
 
     <div class="divider">✦</div>
@@ -341,7 +364,7 @@ footer a{color:var(--maroon);font-weight:600}
 <section id="services">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">What we arrange</div>
+      <div class="kicker">আমাদের সেবা</div>
       <h2>যে অনুষ্ঠানই হোক, আয়োজন আমাদের</h2>
       <p>আলাদা আলাদা জায়গায় দৌড়াতে হবে না। অনুষ্ঠানকে ঘিরে যা যা লাগে, সব এক জায়গায়, এক দায়িত্বে। পছন্দের সেবায় চাপ দিলেই কাস্টমাইজ করার ফর্ম খুলবে।</p>
     </div>
@@ -360,9 +383,9 @@ footer a{color:var(--maroon);font-weight:600}
 <section id="catalog" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">Our catalogue</div>
+      <div class="kicker">ডিজাইন ক্যাটালগ</div>
       <h2>প্রিমিয়াম ক্যাটালগ</h2>
-      <p>প্রোগ্রাম অনুযায়ী ডিজাইন সাজানো — বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন। পছন্দের ডিজাইনে চাপ দিলেই বেছে নেওয়া হবে, তারপর প্যাকেজ সাজিয়ে WhatsApp-এ পাঠিয়ে দিন।</p>
+      <p>প্রোগ্রাম অনুযায়ী ডিজাইন সাজানো — বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন। পছন্দের ডিজাইনে চাপ দিলেই বেছে নেওয়া হবে, তারপর প্যাকেজ সাজিয়ে অনুরোধ পাঠিয়ে দিন।</p>
     </div>
     <div class="filters reveal" role="tablist">
       <button class="filter active" data-f="all">সব প্রোগ্রাম</button>
@@ -377,21 +400,21 @@ footer a{color:var(--maroon);font-weight:600}
       <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০২" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০২</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-02.webp" alt="মোমবাতির আলোয় ফুলের স্টেজ" loading="lazy"><figcaption><b>মোমবাতির আলোয় ফুলের স্টেজ</b><span>বিয়ে ডিজাইন ০২ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৩" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৩</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-03.webp" alt="স্পার্কলার ও কেকের মুহূর্ত" loading="lazy"><figcaption><b>স্পার্কলার ও কেকের মুহূর্ত</b><span>বিয়ে ডিজাইন ০৩ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৪" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৪</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-04.webp" alt="মেহেদি ও গয়নার কারুকাজ" loading="lazy"><figcaption><b>মেহেদি ও গয়নার কারুকাজ</b><span>বিয়ে ডিজাইন ০৪ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৫ (ভিডিও)" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৫ (ভিডিও)</span><span class="pick">✓ বেছে নিন</span><video muted loop playsinline controls preload="none" poster="images/wedding-video-01-poster.webp"><source src="videos/wedding-video-01.mp4" type="video/mp4"></video><figcaption><b>বর-কনের রোমান্টিক মুহূর্ত</b><span>বিয়ে ডিজাইন ০৫ (ভিডিও) — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৬" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৬</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-06.webp" alt="রাতের ফুলেল স্টেজ" loading="lazy"><figcaption><b>রাতের ফুলেল স্টেজ</b><span>বিয়ে ডিজাইন ০৬ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৭" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৭</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-07.webp" alt="খোলা আকাশে রোমান্টিক বিয়ে" loading="lazy"><figcaption><b>খোলা আকাশে রোমান্টিক বিয়ে</b><span>বিয়ে ডিজাইন ০৭ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৮" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৮</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-08.webp" alt="শহরের রাস্তায় আনন্দের মুহূর্ত" loading="lazy"><figcaption><b>শহরের রাস্তায় আনন্দের মুহূর্ত</b><span>বিয়ে ডিজাইন ০৮ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="holud" data-design="গায়ে হলুদ ডিজাইন ০১" tabindex="0" role="button" aria-pressed="false"><span class="code">গায়ে হলুদ ডিজাইন ০১</span><span class="pick">✓ বেছে নিন</span><img src="images/holud-01.webp" alt="হলুদের আনন্দ-উৎসব" loading="lazy"><figcaption><b>হলুদের আনন্দ-উৎসব</b><span>গায়ে হলুদ ডিজাইন ০১ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="holud" data-design="গায়ে হলুদ ডিজাইন ০২" tabindex="0" role="button" aria-pressed="false"><span class="code">গায়ে হলুদ ডিজাইন ০২</span><span class="pick">✓ বেছে নিন</span><img src="images/holud-02.webp" alt="হলুদ সাজে কনে" loading="lazy"><figcaption><b>হলুদ সাজে কনে</b><span>গায়ে হলুদ ডিজাইন ০২ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="holud" data-design="গায়ে হলুদ ডিজাইন ০৩ (ভিডিও)" tabindex="0" role="button" aria-pressed="false"><span class="code">গায়ে হলুদ ডিজাইন ০৩ (ভিডিও)</span><span class="pick">✓ বেছে নিন</span><video muted loop playsinline controls preload="none" poster="images/holud-video-01-poster.webp"><source src="videos/holud-video-01.mp4" type="video/mp4"></video><figcaption><b>হলুদের রঙিন আনন্দ</b><span>গায়ে হলুদ ডিজাইন ০৩ (ভিডিও) — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="reception" data-design="রিসেপশন ডিজাইন ০১" tabindex="0" role="button" aria-pressed="false"><span class="code">রিসেপশন ডিজাইন ০১</span><span class="pick">✓ বেছে নিন</span><img src="images/reception-01.webp" alt="সাদা ফুলের এলিগ্যান্ট টেবিল" loading="lazy"><figcaption><b>সাদা ফুলের এলিগ্যান্ট টেবিল</b><span>রিসেপশন ডিজাইন ০১ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="reception" data-design="রিসেপশন ডিজাইন ০২" tabindex="0" role="button" aria-pressed="false"><span class="code">রিসেপশন ডিজাইন ০২</span><span class="pick">✓ বেছে নিন</span><img src="images/reception-02.webp" alt="লাল গোলাপের রিসেপশন" loading="lazy"><figcaption><b>লাল গোলাপের রিসেপশন</b><span>রিসেপশন ডিজাইন ০২ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="reception" data-design="রিসেপশন ডিজাইন ০৩" tabindex="0" role="button" aria-pressed="false"><span class="code">রিসেপশন ডিজাইন ০৩</span><span class="pick">✓ বেছে নিন</span><img src="images/reception-03.webp" alt="ঝাড়বাতির ব্যাংকুয়েট হল" loading="lazy"><figcaption><b>ঝাড়বাতির ব্যাংকুয়েট হল</b><span>রিসেপশন ডিজাইন ০৩ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="reception" data-design="রিসেপশন ডিজাইন ০৩" tabindex="0" role="button" aria-pressed="false"><span class="code">রিসেপশন ডিজাইন ০৩</span><span class="pick">✓ বেছে নিন</span><img src="images/reception-03.webp" alt="ঝাড়বাতির ব্যাংকোয়েট হল" loading="lazy"><figcaption><b>ঝাড়বাতির ব্যাংকোয়েট হল</b><span>রিসেপশন ডিজাইন ০৩ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="reception" data-design="রিসেপশন ডিজাইন ০৪" tabindex="0" role="button" aria-pressed="false"><span class="code">রিসেপশন ডিজাইন ০৪</span><span class="pick">✓ বেছে নিন</span><img src="images/reception-04.webp" alt="ফুলে সাজানো অতিথি টেবিল" loading="lazy"><figcaption><b>ফুলে সাজানো অতিথি টেবিল</b><span>রিসেপশন ডিজাইন ০৪ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="birthday" data-design="জন্মদিন ডিজাইন ০১" tabindex="0" role="button" aria-pressed="false"><span class="code">জন্মদিন ডিজাইন ০১</span><span class="pick">✓ বেছে নিন</span><img src="images/birthday-01.webp" alt="থিম জন্মদিনের সাজ" loading="lazy"><figcaption><b>থিম জন্মদিনের সাজ</b><span>জন্মদিন ডিজাইন ০১ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="birthday" data-design="জন্মদিন ডিজাইন ০২" tabindex="0" role="button" aria-pressed="false"><span class="code">জন্মদিন ডিজাইন ০২</span><span class="pick">✓ বেছে নিন</span><img src="images/birthday-02.webp" alt="বেলুন-কেকের পার্টি টেবিল" loading="lazy"><figcaption><b>বেলুন-কেকের পার্টি টেবিল</b><span>জন্মদিন ডিজাইন ০২ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="birthday" data-design="জন্মদিন ডিজাইন ০৩" tabindex="0" role="button" aria-pressed="false"><span class="code">জন্মদিন ডিজাইন ০৩</span><span class="pick">✓ বেছে নিন</span><img src="images/birthday-03.webp" alt="রঙিন জন্মদিন কেক" loading="lazy"><figcaption><b>রঙিন জন্মদিন কেক</b><span>জন্মদিন ডিজাইন ০৩ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
       <figure class="g-item reveal" data-cat="birthday" data-design="জন্মদিন ডিজাইন ০৪" tabindex="0" role="button" aria-pressed="false"><span class="code">জন্মদিন ডিজাইন ০৪</span><span class="pick">✓ বেছে নিন</span><img src="images/birthday-04.webp" alt="বাচ্চাদের জন্মদিন উৎসব" loading="lazy"><figcaption><b>বাচ্চাদের জন্মদিন উৎসব</b><span>জন্মদিন ডিজাইন ০৪ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৬" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৬</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-06.webp" alt="রাতের ফুলেল স্টেজ" loading="lazy"><figcaption><b>রাতের ফুলেল স্টেজ</b><span>বিয়ে ডিজাইন ০৬ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৭" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৭</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-07.webp" alt="খোলা আকাশে রোমান্টিক বিয়ে" loading="lazy"><figcaption><b>খোলা আকাশে রোমান্টিক বিয়ে</b><span>বিয়ে ডিজাইন ০৭ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৮" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৮</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-08.webp" alt="শহরের রাস্তায় আনন্দের মুহূর্ত" loading="lazy"><figcaption><b>শহরের রাস্তায় আনন্দের মুহূর্ত</b><span>বিয়ে ডিজাইন ০৮ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৫ (ভিডিও)" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৫ (ভিডিও)</span><span class="pick">✓ বেছে নিন</span><video muted loop playsinline controls preload="none" poster="images/wedding-video-01-poster.webp"><source src="videos/wedding-video-01.mp4" type="video/mp4"></video><figcaption><b>বর-কনের রোমান্টিক মুহূর্ত</b><span>বিয়ে ডিজাইন ০৫ (ভিডিও) — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="holud" data-design="গায়ে হলুদ ডিজাইন ০৩ (ভিডিও)" tabindex="0" role="button" aria-pressed="false"><span class="code">গায়ে হলুদ ডিজাইন ০৩ (ভিডিও)</span><span class="pick">✓ বেছে নিন</span><video muted loop playsinline controls preload="none" poster="images/holud-video-01-poster.webp"><source src="videos/holud-video-01.mp4" type="video/mp4"></video><figcaption><b>হলুদের রঙিন আনন্দ</b><span>গায়ে হলুদ ডিজাইন ০৩ (ভিডিও) — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
     </div>
     <p class="note reveal">প্রতিটি ডিজাইনের কোড আছে (যেমন: বিয়ে ডিজাইন ০১)। এক প্রোগ্রামের জন্য একটা বা একাধিক ডিজাইন বেছে নিতে পারবেন — বেছে নেওয়া ডিজাইন প্যাকেজের সারাংশে নিজে নিজেই যোগ হয়ে যাবে। ছবি-ভিডিও স্টাইল বোঝানোর নমুনা, আপনার অনুষ্ঠান পছন্দমতো কাস্টমাইজ করা হবে।</p>
   </div>
@@ -401,9 +424,9 @@ footer a{color:var(--maroon);font-weight:600}
 <section id="gallery" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">Photo gallery</div>
+      <div class="kicker">ছবির সংগ্রহ</div>
       <h2>ছবির গ্যালারি</h2>
-      <p>কয়েকশ প্রিমিয়াম আসল ছবি — বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন। পছন্দের ছবিতে চাপ দিলে বিস্তারিত, সুবিধা আর দাম জানার ফর্ম খুলবে।</p>
+      <p>কয়েকশো প্রিমিয়াম আসল ছবি — বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন। পছন্দের ছবিতে চাপ দিলে বিস্তারিত, সুবিধা আর দাম জানার ফর্ম খুলবে।</p>
     </div>
     <div class="filters reveal" id="gal-filters">
       <button class="filter gfilter active" data-gf="all">সব ছবি</button>
@@ -413,7 +436,7 @@ footer a{color:var(--maroon);font-weight:600}
       <button class="filter gfilter" data-gf="birthday">জন্মদিন</button>
     </div>
     <div class="gal-grid" id="gal-grid"></div>
-    <button class="btn btn-call load-more" id="gal-more" type="button">আরো ছবি দেখুন</button>
+    <button class="btn btn-call load-more" id="gal-more" type="button">আরও ছবি দেখুন</button>
     <p class="g-count" id="gal-count"></p>
   </div>
 </section>
@@ -432,7 +455,7 @@ footer a{color:var(--maroon);font-weight:600}
 <section id="builder" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">Design your package</div>
+      <div class="kicker">প্যাকেজ তৈরি</div>
       <h2>নিজের মতো প্যাকেজ সাজান</h2>
       <p>অনুষ্ঠান, থিম আর সেবা বেছে নিন — সারাংশ নিজে নিজেই তৈরি হবে। তারপর এক চাপে আমাদের কাছে অনুরোধ পাঠিয়ে দিন। দাম নিয়ে কথা হবে আপনার বাজেট অনুযায়ী।</p>
     </div>
@@ -489,11 +512,11 @@ footer a{color:var(--maroon);font-weight:600}
 <section id="how" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">Simple steps</div>
+      <div class="kicker">সহজ ধাপ</div>
       <h2>কীভাবে বুক করবেন</h2>
     </div>
     <div class="steps">
-      <div class="step reveal"><div class="num">১</div><h3>মেসেজ করুন</h3><p>WhatsApp-এ অনুষ্ঠানের ধরন, তারিখ, জায়গা আর অতিথির সংখ্যা জানান।</p></div>
+      <div class="step reveal"><div class="num">১</div><h3>মেসেজ করুন</h3><p>অনুরোধ পাঠিয়ে বা WhatsApp-এ অনুষ্ঠানের ধরন, তারিখ, জায়গা আর অতিথির সংখ্যা জানান।</p></div>
       <div class="step reveal"><div class="num">২</div><h3>পরিকল্পনা পান</h3><p>আপনার চাহিদা আর বাজেট অনুযায়ী পুরো আয়োজনের পরিকল্পনা সাজিয়ে দেওয়া হবে।</p></div>
       <div class="step reveal"><div class="num">৩</div><h3>নিশ্চিন্তে উপভোগ করুন</h3><p>অনুষ্ঠানের দিন সব দায়িত্ব আমাদের — আপনি শুধু আপনজনদের সঙ্গে আনন্দ করুন।</p></div>
     </div>
@@ -528,7 +551,6 @@ footer a{color:var(--maroon);font-weight:600}
         </div>
       </form>
       <div class="contact-cta">
-        <a class="btn btn-wa" href="https://wa.me/393445113676?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%85%E0%A6%A8%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%A0%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">WhatsApp করুন</a>
         <a class="btn btn-call" href="tel:+393445113676">কল করুন</a>
         <a class="btn btn-call" href="https://www.facebook.com/profile.php?id=61597821291842" target="_blank" rel="noopener">Facebook Page</a>
       </div>
@@ -541,17 +563,18 @@ footer a{color:var(--maroon);font-weight:600}
     <img class="footer-logo" src="images/logo-full.webp" alt="Utsab Events — Premium Celebrations" loading="lazy">
     <div class="logo-name">উৎসব</div>
     <p>বিয়ে ও সব অনুষ্ঠানের সম্পূর্ণ আয়োজন — সারা বাংলাদেশে</p>
+    <div class="social-links" aria-label="Social media"><a data-social="facebook" href="https://www.facebook.com/profile.php?id=61597821291842" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a><a data-social="instagram" href="" target="_blank" rel="noopener" aria-label="Instagram" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8zm0-2.1a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm6.9-.3a1.24 1.24 0 1 1-2.48 0 1.24 1.24 0 0 1 2.48 0zM12 4.2c2.5 0 2.8 0 3.8.06 2.6.12 3.8 1.36 3.9 3.9.05 1 .06 1.3.06 3.84s0 2.84-.06 3.84c-.12 2.54-1.3 3.78-3.9 3.9-1 .05-1.3.06-3.8.06s-2.8 0-3.8-.06c-2.6-.12-3.78-1.36-3.9-3.9C4.2 14.84 4.2 14.5 4.2 12s0-2.84.06-3.84c.12-2.54 1.3-3.78 3.9-3.9C9.2 4.2 9.5 4.2 12 4.2zM12 2.5c-2.56 0-2.88 0-3.88.06C4.7 2.7 2.7 4.7 2.56 8.12 2.5 9.12 2.5 9.44 2.5 12s0 2.88.06 3.88c.14 3.42 2.14 5.42 5.56 5.56 1 .05 1.32.06 3.88.06s2.88 0 3.88-.06c3.42-.14 5.42-2.14 5.56-5.56.05-1 .06-1.32.06-3.88s0-2.88-.06-3.88C21.3 4.7 19.3 2.7 15.88 2.56 14.88 2.5 14.56 2.5 12 2.5z"/></svg></a><a data-social="x" href="" target="_blank" rel="noopener" aria-label="X" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3l-6.7 7.7L22 21h-6.2l-4.8-6.3L5.4 21h-3l7.2-8.2L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.1h1.7L7.4 4.8H5.6l11.1 14.3z"/></svg></a></div>
     <p style="margin-top:8px"><a href="https://wa.me/393445113676" target="_blank" rel="noopener">WhatsApp: +39 344 511 3676</a> · <a href="mailto:support@utsab.online">support@utsab.online</a> · <a href="https://www.facebook.com/profile.php?id=61597821291842" target="_blank" rel="noopener">Facebook</a></p>
     <p class="credits">ছবি ও ভিডিও (সব আসল ছবি, AI নয়): <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a> অনুযায়ী ফ্রি ব্যবহার — Fliqa India, Sabir Khan Shourov, Amodita's Frame, Arif Rifat, Kewal Nagda, Arto Suraj, Amar Preciado, Masood Aslami, Agung Pandit Wiguna, Karina Benfica, PNW Production, Thirdman, Gustavo Fring, Aksh Shaurya, Aman Ragde, ALTECH Studio's প্রমুখের কাজ; গ্যালারির কিছু ছবি Openverse (Wikimedia Commons/Flickr, CC লাইসেন্স) (<a href="https://www.pexels.com" target="_blank" rel="noopener">pexels.com</a>)।</p>
     <p style="margin-top:14px;font-size:13.5px">© <span id="yr"></span> উৎসব · utsab.online</p>
   </div>
 </footer>
 
-<a class="float-wa" href="https://wa.me/393445113676" target="_blank" rel="noopener" aria-label="WhatsApp">
-  <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg>
-</a>
 
 <script>
+/* Social links — উৎসবের Instagram/X handle পেলেই এখানে URL বসালেই menu ও footer-এ দেখা যাবে */
+const SOCIAL_LINKS={facebook:'https://www.facebook.com/profile.php?id=61597821291842',instagram:'',x:''};
+document.querySelectorAll('[data-social]').forEach(function(a){var u=SOCIAL_LINKS[a.getAttribute('data-social')];if(u){a.href=u;a.hidden=false;}else{a.hidden=true;}});
 document.getElementById('yr').textContent = new Date().getFullYear();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
@@ -559,7 +582,7 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 
 <section id="admin"><div class="wrap">
- <div class="sec-head"><div class="kicker">Admin</div><h2 id="adm-title">দামের অনুরোধসমূহ</h2>
+ <div class="sec-head"><div class="kicker">পরিচালনা</div><h2 id="adm-title">দামের অনুরোধসমূহ</h2>
  <p id="adm-note">এই ডিভাইসে সংরক্ষিত অনুরোধ। আসল অনুরোধ support@utsab.online ইমেইলে পৌঁছায় — এখানে দাম বসিয়ে কাস্টমারকে উত্তর পাঠান।</p></div>
  <div id="adm-list"></div>
 </div></section>
@@ -597,15 +620,22 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
    <div id="v-waWrap" style="display:none"><label for="v-wa">WhatsApp</label><input id="v-wa" inputmode="tel" placeholder="01XXXXXXXXX"></div>
    <label for="v-exp" data-v-bn="অভিজ্ঞতা" data-v-en="Experience">অভিজ্ঞতা</label>
    <select id="v-exp"></select>
-   <label data-v-bn="কী কী সাপোর্ট দিতে পারবেন?" data-v-en="What support can you give?">কী কী সাপোর্ট দিতে পারবেন?</label>
+   <label data-v-bn="কী কী সেবা দিতে পারবেন?" data-v-en="What services can you provide?">কী কী সেবা দিতে পারবেন?</label>
    <div class="v-chips" id="v-support"></div>
-   <textarea id="v-note" rows="3" style="margin-top:10px" placeholder="আরো কিছু লিখতে চাইলে এখানে…" data-v-bn-ph="আরো কিছু লিখতে চাইলে এখানে…" data-v-en-ph="Anything else you would like to write…"></textarea>
+   <textarea id="v-note" rows="3" style="margin-top:10px" placeholder="আরও কিছু লিখতে চাইলে এখানে…" data-v-bn-ph="আরও কিছু লিখতে চাইলে এখানে…" data-v-en-ph="Anything else you would like to write…"></textarea>
    <label data-v-bn="নিজের সরঞ্জাম / টিম আছে?" data-v-en="Own equipment / team?">নিজের সরঞ্জাম / টিম আছে?</label>
    <div class="v-chips" id="v-equip"></div>
    <button class="v-submit" id="v-submit" type="submit" data-v-bn="তথ্য পাঠান" data-v-en="Send details">তথ্য পাঠান</button>
    <div class="v-status" id="v-status" role="status"></div>
    <p class="v-note" data-v-bn="আপনার তথ্য শুধু উৎসব টিম দেখবে।" data-v-en="Your details will be seen only by the Utsab team.">আপনার তথ্য শুধু উৎসব টিম দেখবে।</p>
   </form>
+ </div>
+</div>
+<div class="info-modal" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title">
+ <div class="info-card">
+  <button class="v-close" id="info-close" type="button" aria-label="Close">×</button>
+  <h3 id="info-title"></h3>
+  <div id="info-body"></div>
  </div>
 </div>
 <div class="lightbox" id="lightbox"><button class="lb-close" aria-label="বন্ধ করুন">×</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure></div>
@@ -631,6 +661,17 @@ async function postToUtsab(fields){
 }
 
 let LANG=localStorage.getItem('utsab-lang')||'bn';
+const BN_DIGITS='০১২৩৪৫৬৭৮৯';
+const toBnNum=v=>String(v).replace(/\d/g,d=>BN_DIGITS[d]);
+const toEnNum=v=>String(v).replace(/[০-৯]/g,d=>BN_DIGITS.indexOf(d));
+const locNum=v=>LANG==='en'?toEnNum(v):toBnNum(v);
+function designLabel(code){
+ if(!code)return '';
+ const gm=String(code).match(/^g-(\d+)$/);
+ if(gm&&typeof GALLERY!=='undefined'){const g=GALLERY[+gm[1]];if(g)return (LANG==='en'?CATEN[g[0]]+' Design G-':CATBN[g[0]]+' ডিজাইন G-')+locNum(+gm[1]+1);}
+ if(LANG!=='en')return code;
+ return String(code).replace('বিয়ে ডিজাইন','Wedding Design').replace('গায়ে হলুদ ডিজাইন','Gaye Holud Design').replace('রিসেপশন ডিজাইন','Reception Design').replace('জন্মদিন ডিজাইন','Birthday Design').replace('(ভিডিও)','(Video)').replace(/[০-৯]/g,d=>BN_DIGITS.indexOf(d));
+}
 const I18N={
 'সেবা':'Services','ক্যাটালগ':'Catalogue','ছবির গ্যালারি':'Photo Gallery','প্যাকেজ সাজান':'Build Package','কেন উৎসব':'Why Utsab','কীভাবে বুক করবেন':'How to Book','যোগাযোগ':'Contact','WhatsApp করুন':'WhatsApp Us',
 'আপনার অনুষ্ঠান,':'Your celebration,','আমাদের দায়িত্বে':'our responsibility',
@@ -638,7 +679,7 @@ const I18N={
 'WhatsApp-এ মেসেজ করুন':'Message on WhatsApp','📞 কল করুন: +39 344 511 3676':'📞 Call: +39 344 511 3676',
 'আপনার তারিখটা জানান — পুরো আয়োজনের পরিকল্পনা আমরা সাজিয়ে দিচ্ছি।':'Tell us your date — we will arrange the whole plan for you.',
 'যে অনুষ্ঠানই হোক, আয়োজন আমাদের':'Whatever the event, we arrange it',
-'আলাদা আলাদা জায়গায় দৌড়াতে হবে না। অনুষ্ঠানকে ঘিরে যা যা লাগে, সব এক জায়গায়, এক দায়িত্বে।':'No running around to different places. Everything your event needs, in one place, under one responsibility. Tap a service to open its customise form.',
+'আলাদা আলাদা জায়গায় দৌড়াতে হবে না। অনুষ্ঠানকে ঘিরে যা যা লাগে, সব এক জায়গায়, এক দায়িত্বে। পছন্দের সেবায় চাপ দিলেই কাস্টমাইজ করার ফর্ম খুলবে।':'No running around to different places. Everything your event needs, in one place, under one responsibility. Tap a service to open its customise form.',
 'বিয়ের সম্পূর্ণ আয়োজন':'Complete Wedding Arrangement','ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড, দাওয়াতের কার্ড, গাড়ি — বিয়েকে ঘিরে সবকিছু একসাথে।':'Decoration, food, photo-video, makeup, venue, light-sound, invitation cards, car — everything for the wedding, together.',
 'গায়ে হলুদ':'Gaye Holud','হলুদের স্টেজ সাজানো থেকে খাবার, ছবি-ভিডিও আর সাউন্ড — রঙ আর গানের পুরো আয়োজনটা আমাদের হাতে ছেড়ে দিন।':'From the holud stage to food, photo-video and sound — leave the colours and music to us.',
 'জন্মদিন ও ছোট অনুষ্ঠান':'Birthdays & Small Events','জন্মদিন, আকিকা, বিবাহবার্ষিকী — সাজসজ্জা, কেক ও খাবার, ছবি-ভিডিও, জায়গা; বাজেট অনুযায়ী সাজিয়ে দেওয়া হয়।':'Birthdays, akika, anniversaries — decor, cake and food, photo-video, venue; arranged to your budget.',
@@ -646,13 +687,13 @@ const I18N={
 'খাবার ও ক্যাটারিং':'Food & Catering','অতিথিদের জন্য মানসম্মত খাবারের আয়োজন, মেনু আপনার পছন্দ অনুযায়ী সাজানো।':'Quality food for your guests, menu arranged to your preference.',
 'ছবি, ভিডিও ও মেকআপ':'Photo, Video & Makeup','স্মৃতি ধরে রাখতে ফটোগ্রাফি-ভিডিওগ্রাফি, আর বিশেষ দিনের সাজে মেকআপের ব্যবস্থা।':'Photography and videography to keep the memories, and makeup for the special day.',
 'প্রিমিয়াম ক্যাটালগ':'Premium Catalogue','কাস্টমাইজ করতে চাপ দিন':'Tap to customise',
-'প্রোগ্রাম অনুযায়ী ডিজাইন সাজানো — বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন। পছন্দের ডিজাইনে চাপ দিলেই বেছে নেওয়া হবে, তারপর প্যাকেজ সাজিয়ে WhatsApp-এ পাঠিয়ে দিন।':'Designs by programme — wedding, gaye holud, reception, birthday. Tap a design to choose it, then build your package and send it on WhatsApp.',
+'প্রোগ্রাম অনুযায়ী ডিজাইন সাজানো — বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন। পছন্দের ডিজাইনে চাপ দিলেই বেছে নেওয়া হবে, তারপর প্যাকেজ সাজিয়ে অনুরোধ পাঠিয়ে দিন।':'Designs by programme — wedding, gaye holud, reception, birthday. Tap a design to choose it, then build your package and send your request.',
 'সব প্রোগ্রাম':'All Programmes','বিয়ে':'Wedding','রিসেপশন':'Reception','জন্মদিন':'Birthday','সব ছবি':'All Photos','সব মুছুন':'Clear All','প্যাকেজে যান ↓':'Go to Package ↓',
 '✓ বেছে নিন':'✓ Choose','✓ বেছে নেওয়া হয়েছে':'✓ Chosen','পছন্দ হলে চাপ দিয়ে বেছে নিন':'Tap for details & quote','বিস্তারিত ও দাম জানতে চাপ দিন':'Tap for details & quote',
-'ফুলের আর্চে বর-কনে':'Couple Under Floral Arch','মোমবাতির আলোয় ফুলের স্টেজ':'Floral Stage in Candlelight','স্পার্কলার ও কেকের মুহূর্ত':'Sparkler & Cake Moment','রাতের ফুলেল স্টেজ':'Floral Night Stage','খোলা আকাশে রোমান্টিক বিয়ে':'Romantic Open-Air Wedding','শহরের রাস্তায় আনন্দের মুহূর্ত':'Joyful City Wedding Moment','মেহেদি ও গয়নার কারুকাজ':'Mehndi & Jewellery','হলুদের আনন্দ-উৎসব':'Holud Celebration','হলুদ সাজে কনে':'Bride in Holud Attire','সাদা ফুলের এলিগ্যান্ট টেবিল':'Elegant White Flower Table','লাল গোলাপের রিসেপশন':'Red Rose Reception','ঝাড়বাতির ব্যাংকুয়েট হল':'Chandelier Banquet Hall','ফুলে সাজানো অতিথি টেবিল':'Floral Guest Table','থিম জন্মদিনের সাজ':'Theme Birthday Decor','বেলুন-কেকের পার্টি টেবিল':'Balloon & Cake Party Table','রঙিন জন্মদিন কেক':'Colourful Birthday Cake','বাচ্চাদের জন্মদিন উৎসব':'Kids Birthday Party','বর-কনের রোমান্টিক মুহূর্ত':'Romantic Couple Moment','হলুদের রঙিন আনন্দ':'Colourful Holud Joy',
+'ফুলের আর্চে বর-কনে':'Couple Under Floral Arch','মোমবাতির আলোয় ফুলের স্টেজ':'Floral Stage in Candlelight','স্পার্কলার ও কেকের মুহূর্ত':'Sparkler & Cake Moment','রাতের ফুলেল স্টেজ':'Floral Night Stage','খোলা আকাশে রোমান্টিক বিয়ে':'Romantic Open-Air Wedding','শহরের রাস্তায় আনন্দের মুহূর্ত':'Joyful City Wedding Moment','মেহেদি ও গয়নার কারুকাজ':'Mehndi & Jewellery','হলুদের আনন্দ-উৎসব':'Holud Celebration','হলুদ সাজে কনে':'Bride in Holud Attire','সাদা ফুলের এলিগ্যান্ট টেবিল':'Elegant White Flower Table','লাল গোলাপের রিসেপশন':'Red Rose Reception','ঝাড়বাতির ব্যাংকোয়েট হল':'Chandelier Banquet Hall','ফুলে সাজানো অতিথি টেবিল':'Floral Guest Table','থিম জন্মদিনের সাজ':'Theme Birthday Decor','বেলুন-কেকের পার্টি টেবিল':'Balloon & Cake Party Table','রঙিন জন্মদিন কেক':'Colourful Birthday Cake','বাচ্চাদের জন্মদিন উৎসব':'Kids Birthday Party','বর-কনের রোমান্টিক মুহূর্ত':'Romantic Couple Moment','হলুদের রঙিন আনন্দ':'Colourful Holud Joy',
 'প্রতিটি ডিজাইনের কোড আছে (যেমন: বিয়ে ডিজাইন ০১)। এক প্রোগ্রামের জন্য একটা বা একাধিক ডিজাইন বেছে নিতে পারবেন — বেছে নেওয়া ডিজাইন প্যাকেজের সারাংশে নিজে নিজেই যোগ হয়ে যাবে। ছবি-ভিডিও স্টাইল বোঝানোর নমুনা, আপনার অনুষ্ঠান পছন্দমতো কাস্টমাইজ করা হবে।':'Every design has a code (e.g. Wedding Design 01). Choose one or more designs per programme — chosen designs are added to your package summary automatically. Photos and videos are style samples; your event will be customised to your taste.',
-'কয়েকশ প্রিমিয়াম আসল ছবি — বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন। পছন্দের ছবিতে চাপ দিলে বিস্তারিত, সুবিধা আর দাম জানার ফর্ম খুলবে।':'Hundreds of premium real photos — wedding, gaye holud, reception, birthday. Tap a photo for details, facilities and the quote form.',
-'আরো ছবি দেখুন':'Load More Photos',
+'কয়েকশো প্রিমিয়াম আসল ছবি — বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন। পছন্দের ছবিতে চাপ দিলে বিস্তারিত, সুবিধা আর দাম জানার ফর্ম খুলবে।':'Hundreds of premium real photos — wedding, gaye holud, reception, birthday. Tap a photo for details, facilities and the quote form.',
+'আরও ছবি দেখুন':'Load More Photos',
 'অনুষ্ঠানের দিনে দৌড়াদৌড়ি নয়,':'No running around on the day,','আনন্দটাই হোক আপনার':'the joy is yours',
 'অনুষ্ঠানের দিনে সবচেয়ে বড় কষ্টটা আয়োজনের না, দৌড়াদৌড়ির। উৎসব সেই দৌড়টা আপনার হয়ে করে দেয় — এক জায়গায় সব সেবা, একজনের কাছেই সব হিসাব। আপনি থাকুন অতিথিদের পাশে, আয়োজনের দায়িত্ব আমাদের।':'The hardest part of the day is not the event, it is the running around. Utsab does that running for you — every service in one place, one account for everything. You stay with your guests; the arrangements are ours.',
 'তারিখ বুক করতে মেসেজ করুন':'Message to Book Your Date',
@@ -663,12 +704,12 @@ const I18N={
 'মেরুন-সোনালি রাজকীয়':'Maroon-Gold Royal','সাদা-গোলাপি এলিগ্যান্ট':'White-Pink Elegant','হলুদ-কমলা রঙিন':'Yellow-Orange Colourful','সবুজ-সোনালি':'Green-Gold','নিজের পছন্দমতো':'My Own Choice',
 'স্টেজ ও ডেকোরেশন':'Stage & Decoration','ছবি ও ভিডিও':'Photo & Video','মেকআপ':'Makeup','ভেন্যু / হল':'Venue / Hall','আলো ও সাউন্ড':'Light & Sound','দাওয়াতের কার্ড':'Invitation Cards','গাড়ি':'Car','কেক':'Cake',
 'অতিথি কতজন?':'How Many Guests?','তারিখ':'Date','জেলা / শহর':'District / City','আপনার নাম':'Your Name','আর কিছু বলতে চান?':'Anything Else?',
-'আপনার প্যাকেজ':'Your Package','অনুরোধ পাঠান':'Send request','চাইলে WhatsApp-এও পাঠান (ঐচ্ছিক)':'Or send on WhatsApp too (optional)','মোবাইল / WhatsApp নম্বর *':'Mobile / WhatsApp number *','ইমেইল (ঐচ্ছিক)':'Email (optional)','আপনার বাজেট (ঐচ্ছিক)':'Your budget (optional)','বাজেট পরে জানাবো':'I will share budget later','৫০ হাজারের মধ্যে':'Under 50,000','৫০ হাজার – ১ লাখ':'50,000 – 1 lakh','১ – ২ লাখ':'1 – 2 lakh','২ – ৫ লাখ':'2 – 5 lakh','৫ লাখের বেশি':'Over 5 lakh','WhatsApp-এ পাঠান':'Send on WhatsApp','ইমেইলে পাঠান':'Send by Email',
+'আপনার প্যাকেজ':'Your Package','অনুরোধ পাঠান':'Send request','চাইলে WhatsApp-এও পাঠান (ঐচ্ছিক)':'Or send on WhatsApp too (optional)','মোবাইল / WhatsApp নম্বর *':'Mobile / WhatsApp number *','ইমেইল (ঐচ্ছিক)':'Email (optional)','আপনার বাজেট (ঐচ্ছিক)':'Your budget (optional)','বাজেট পরে জানাবো':'I will share budget later','৫০ হাজারের মধ্যে':'Under BDT 50,000','৫০ হাজার – ১ লাখ':'BDT 50,000 – 100,000','১ – ২ লাখ':'BDT 100,000 – 200,000','২ – ৫ লাখ':'BDT 200,000 – 500,000','৫ লাখের বেশি':'Over BDT 500,000','WhatsApp-এ পাঠান':'Send on WhatsApp','ইমেইলে পাঠান':'Send by Email',
 'পাঠালে আমরা আপনার বাজেট অনুযায়ী পরিকল্পনা সাজিয়ে জানাবো।':'Send it and we will reply with a plan around your budget.',
-'কীভাবে বুক করবেন':'How to Book','মেসেজ করুন':'Message Us','WhatsApp-এ অনুষ্ঠানের ধরন, তারিখ, জায়গা আর অতিথির সংখ্যা জানান।':'Tell us the event type, date, place and guest count on WhatsApp.',
+'কীভাবে বুক করবেন':'How to Book','মেসেজ করুন':'Message Us','অনুরোধ পাঠিয়ে বা WhatsApp-এ অনুষ্ঠানের ধরন, তারিখ, জায়গা আর অতিথির সংখ্যা জানান।':'Send a request or tell us the event type, date, place and guest count on WhatsApp.',
 'পরিকল্পনা পান':'Get the Plan','আপনার চাহিদা আর বাজেট অনুযায়ী পুরো আয়োজনের পরিকল্পনা সাজিয়ে দেওয়া হবে।':'We arrange the full plan around your needs and budget.',
 'নিশ্চিন্তে উপভোগ করুন':'Enjoy, Worry-Free','অনুষ্ঠানের দিন সব দায়িত্ব আমাদের — আপনি শুধু আপনজনদের সঙ্গে আনন্দ করুন।':'On the day, every responsibility is ours — you just enjoy with your loved ones.',
-'সারা বাংলাদেশে সেবা':'Service All Over Bangladesh','ঢাকা হোক বা সিলেট, চট্টগ্রাম হোক বা খুলনা — আপনি যেখানেই থাকুন, উৎসব পৌঁছে যাবে।':'Dhaka or Sylhet, Chattogram or Khulna — wherever you are, Utsab will reach you.',
+'সারা বাংলাদেশে সেবা':'Serving All of Bangladesh','ঢাকা হোক বা সিলেট, চট্টগ্রাম হোক বা খুলনা — আপনি যেখানেই থাকুন, উৎসব পৌঁছে যাবে।':'Dhaka or Sylhet, Chattogram or Khulna — wherever you are, Utsab will reach you.',
 'ঢাকা':'Dhaka','চট্টগ্রাম':'Chattogram','সিলেট':'Sylhet','খুলনা':'Khulna','রাজশাহী':'Rajshahi','বরিশাল':'Barishal','রংপুর':'Rangpur','ময়মনসিংহ':'Mymensingh',
 'আপনার অনুষ্ঠানের কথা বলুন':'Tell Us About Your Event','তারিখ আর জায়গা জানিয়ে মেসেজ করুন — বাকি পরিকল্পনা আমরা সাজিয়ে দিচ্ছি।':'Message us your date and place — we arrange the rest.',
 'WhatsApp ও কল — দুটোতেই পাবেন':'Available on WhatsApp and call','কাস্টমার সাপোর্ট ইমেইল:':'Customer support email:',
@@ -676,12 +717,20 @@ const I18N={
 'বিয়ে ও সব অনুষ্ঠানের সম্পূর্ণ আয়োজন — সারা বাংলাদেশে':'Complete wedding & event arrangements — all over Bangladesh',
 '💬 চ্যাট করুন':'💬 Chat','উৎসব সহায়তা':'Utsab Support','পাঠান':'Send',
 'যেমন: সিলেট':'e.g. Sylhet','যেমন: 017XXXXXXXX':'e.g. 017XXXXXXXX','নাম লিখুন':'Your name','বিশেষ কোনো চাহিদা থাকলে লিখুন':'Any special requirements',
-'বিষয় (যেমন: বিয়ের বুকিং)':'Subject (e.g. Wedding booking)','আপনার বার্তা লিখুন':'Write your message','আপনার প্রশ্ন লিখুন…':'Write your question…','ছবি ও ভিডিও (সব আসল ছবি, AI নয়):':'Photos & videos (all real photos, no AI):','অনুযায়ী ফ্রি ব্যবহার — Fliqa India, Sabir Khan Shourov, Amodita\'s Frame, Arif Rifat, Kewal Nagda, Arto Suraj, Amar Preciado, Masood Aslami, Agung Pandit Wiguna, Karina Benfica, PNW Production, Thirdman, Gustavo Fring, Aksh Shaurya, Aman Ragde, ALTECH Studio\'s প্রমুখের কাজ; গ্যালারির কিছু ছবি Openverse (Wikimedia Commons/Flickr, CC লাইসেন্স) (':'free to use — work by Fliqa India, Sabir Khan Shourov, Amodita\'s Frame, Arif Rifat, Kewal Nagda, Arto Suraj, Amar Preciado, Masood Aslami, Agung Pandit Wiguna, Karina Benfica, PNW Production, Thirdman, Gustavo Fring, Aksh Shaurya, Aman Ragde, ALTECH Studio\'s and others; some gallery photos via Openverse (Wikimedia Commons/Flickr, CC licenses) (','উৎসব':'Utsab'
+'বিষয় (যেমন: বিয়ের বুকিং)':'Subject (e.g. Wedding booking)','আপনার বার্তা লিখুন':'Write your message','আপনার প্রশ্ন লিখুন…':'Write your question…','ছবি ও ভিডিও (সব আসল ছবি, AI নয়):':'Photos & videos (all real photos, no AI):','অনুযায়ী ফ্রি ব্যবহার — Fliqa India, Sabir Khan Shourov, Amodita\'s Frame, Arif Rifat, Kewal Nagda, Arto Suraj, Amar Preciado, Masood Aslami, Agung Pandit Wiguna, Karina Benfica, PNW Production, Thirdman, Gustavo Fring, Aksh Shaurya, Aman Ragde, ALTECH Studio\'s প্রমুখের কাজ; গ্যালারির কিছু ছবি Openverse (Wikimedia Commons/Flickr, CC লাইসেন্স) (':'free to use — work by Fliqa India, Sabir Khan Shourov, Amodita\'s Frame, Arif Rifat, Kewal Nagda, Arto Suraj, Amar Preciado, Masood Aslami, Agung Pandit Wiguna, Karina Benfica, PNW Production, Thirdman, Gustavo Fring, Aksh Shaurya, Aman Ragde, ALTECH Studio\'s and others; some gallery photos via Openverse (Wikimedia Commons/Flickr, CC licenses) (','উৎসব':'Utsab','উৎসব · utsab.online':'Utsab · utsab.online','আমাদের সেবা':'What we arrange','ডিজাইন ক্যাটালগ':'Our catalogue','ছবির সংগ্রহ':'Photo gallery','প্যাকেজ তৈরি':'Design your package','সহজ ধাপ':'Simple steps','✦ সুন্দর আয়োজনে প্রিমিয়াম উৎসব ✦':'✦ Premium celebrations, beautifully arranged ✦','১':'1','২':'2','৩':'3','প্রিমিয়াম উদ্‌যাপন':'Premium Celebrations','পরিচালনা':'Admin'
 };
 function t(bn){return LANG==='en'?(I18N[bn]||bn):bn;}
 const origText=new Map(),origPh=new Map();
 function applyLang(){
  document.documentElement.lang=LANG==='en'?'en':'bn';
+ document.title=LANG==='en'?'Utsab — Complete Wedding & Event Arrangements | All Over Bangladesh':'উৎসব — বিয়ে ও সব অনুষ্ঠানের সম্পূর্ণ আয়োজন | সারা বাংলাদেশ';
+ const yr=document.getElementById('yr');if(yr)yr.textContent=locNum(new Date().getFullYear());
+ const enA=LANG==='en';
+ document.getElementById('dots-btn').setAttribute('aria-label',enA?'Menu':'মেনু');
+ document.querySelectorAll('.q-close,.v-close,.lb-close,#chat-close').forEach(b=>b.setAttribute('aria-label',enA?'Close':'বন্ধ করুন'));
+ document.getElementById('chat-box').setAttribute('aria-label',enA?'Utsab chat':'উৎসব চ্যাট');
+ const mlb=document.getElementById('menu-lang-bn'),mle=document.getElementById('menu-lang-en');
+ if(mlb)mlb.classList.toggle('active',!enA);if(mle)mle.classList.toggle('active',enA);
  document.getElementById('lang-bn').classList.toggle('active',LANG==='bn');
  document.getElementById('lang-en').classList.toggle('active',LANG==='en');
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -692,7 +741,7 @@ function applyLang(){
   const orig=origText.get(n),key=orig.trim();
   if(I18N[key])n.nodeValue=LANG==='en'?orig.replace(key,I18N[key]):orig;
   else if(key.startsWith('বিয়ে ডিজাইন')||key.startsWith('গায়ে হলুদ ডিজাইন')||key.startsWith('রিসেপশন ডিজাইন')||key.startsWith('জন্মদিন ডিজাইন')){
-   const en=key.replace('বিয়ে ডিজাইন','Wedding Design').replace('গায়ে হলুদ ডিজাইন','Gaye Holud Design').replace('রিসেপশন ডিজাইন','Reception Design').replace('জন্মদিন ডিজাইন','Birthday Design').replace('(ভিডিও)','(Video)').replace(/[০-৯]/g,d=>'0123456789'['০১২৩৪৫৬৭৮৯'.indexOf(d)]);
+   const en=designLabel(key).replace(' — পছন্দ হলে চাপ দিয়ে বেছে নিন',' — tap to choose');
    n.nodeValue=LANG==='en'?orig.replace(key,en):orig;
   }
  });
@@ -704,20 +753,23 @@ function applyLang(){
   const chosen=el.closest('.g-item').classList.contains('selected');
   el.textContent=chosen?t('✓ বেছে নেওয়া হয়েছে'):t('✓ বেছে নিন');
  });
+ document.querySelectorAll('#catalog .g-item').forEach(fig=>{const img=fig.querySelector('img'),b=fig.querySelector('figcaption b');if(img&&b)img.alt=b.textContent;});
+ document.querySelectorAll('.card[data-service]').forEach(c=>{const h=c.querySelector('h3');if(h)c.setAttribute('aria-label',h.textContent);});
+ const ss=document.querySelector('.slideshow');if(ss)ss.setAttribute('aria-label',LANG==='en'?'Utsab premium wedding video':'উৎসবের প্রিমিয়াম ওয়েডিং ভিডিও');
  selText();renderGallery();refresh();renderQuick();if(typeof qLangHook==='function')qLangHook();if(typeof vendorLangHook==='function')vendorLangHook();
 }
 document.getElementById('lang-bn').onclick=()=>{LANG='bn';localStorage.setItem('utsab-lang','bn');applyLang();};
 document.getElementById('lang-en').onclick=()=>{LANG='en';localStorage.setItem('utsab-lang','en');applyLang();};
 
 // gallery filter + lightbox
-document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-  document.querySelectorAll('.g-item').forEach(i=>i.classList.toggle('hide',b.dataset.f!=='all'&&i.dataset.cat!==b.dataset.f));
+document.querySelectorAll('#catalog .filter').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#catalog .filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  document.querySelectorAll('#catalog .g-item').forEach(i=>i.classList.toggle('hide',b.dataset.f!=='all'&&i.dataset.cat!==b.dataset.f));
 });
 const lb=document.getElementById('lightbox');
 const selected=new Set();
 function selText(){const el=document.getElementById('sel-text');
-  el.innerHTML='<b>'+(LANG==='en'?'Chosen designs:':'পছন্দের ডিজাইন:')+'</b> '+(selected.size?[...selected].join(', '):(LANG==='en'?'none yet — tap a photo/video':'এখনো বেছে নেননি — ছবি/ভিডিওতে চাপ দিন'));}
+  el.innerHTML='<b>'+(LANG==='en'?'Chosen designs:':'পছন্দের ডিজাইন:')+'</b> '+(selected.size?[...selected].map(designLabel).join(', '):(LANG==='en'?'none yet — tap a photo/video':'এখনো বেছে নেননি — ছবি/ভিডিওতে চাপ দিন'));}
 function bindItem(i){
   const open=e=>{if(e.target.tagName==='VIDEO')return;openQuote(i);};
   i.addEventListener('click',open);
@@ -725,27 +777,27 @@ function bindItem(i){
 }
 document.querySelectorAll('#catalog .g-item').forEach(bindItem);
 document.getElementById('sel-clear').onclick=()=>{selected.clear();
-  document.querySelectorAll('.g-item.selected').forEach(i=>{i.classList.remove('selected');i.setAttribute('aria-pressed','false');i.querySelector('.pick').textContent='✓ বেছে নিন';});
+  document.querySelectorAll('.g-item.selected').forEach(i=>{i.classList.remove('selected');i.setAttribute('aria-pressed','false');i.querySelector('.pick').textContent=t('✓ বেছে নিন');});
   selText();refresh();};
 lb.onclick=()=>lb.classList.remove('open');
 const GALLERY=[["wedding", "https://images.pexels.com/photos/15637923/pexels-photo-15637923.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/31619527/pexels-photo-31619527.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/5912545/pexels-photo-5912545.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/16800908/pexels-photo-16800908.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/30723908/pexels-photo-30723908.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/31619518/pexels-photo-31619518.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/10624425/pexels-photo-10624425.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/26665107/pexels-photo-26665107.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/31629932/pexels-photo-31629932.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/7961695/pexels-photo-7961695.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/30723915/pexels-photo-30723915.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/8236174/pexels-photo-8236174.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/29629761/pexels-photo-29629761.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/31619524/pexels-photo-31619524.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/12909017/pexels-photo-12909017.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/17224950/pexels-photo-17224950.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/11895938/pexels-photo-11895938.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/10662064/pexels-photo-10662064.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/15415371/pexels-photo-15415371.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/12542073/pexels-photo-12542073.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/18427746/pexels-photo-18427746.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/11754698/pexels-photo-11754698.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/13661845/pexels-photo-13661845.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/13661786/pexels-photo-13661786.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/20883949/pexels-photo-20883949.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/8538850/pexels-photo-8538850.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/30167011/pexels-photo-30167011.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/35963188/pexels-photo-35963188.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/25309046/pexels-photo-25309046.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/13661785/pexels-photo-13661785.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/32276773/pexels-photo-32276773.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/30167019/pexels-photo-30167019.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/13661851/pexels-photo-13661851.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/12411110/pexels-photo-12411110.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/25309042/pexels-photo-25309042.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/3460676/pexels-photo-3460676.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/6018680/pexels-photo-6018680.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/18748381/pexels-photo-18748381.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/18556227/pexels-photo-18556227.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/37476808/pexels-photo-37476808.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/16814682/pexels-photo-16814682.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/7122162/pexels-photo-7122162.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/5736611/pexels-photo-5736611.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/27024449/pexels-photo-27024449.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/40503353/pexels-photo-40503353.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/4859427/pexels-photo-4859427.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/35102038/pexels-photo-35102038.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/30608517/pexels-photo-30608517.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/11602384/pexels-photo-11602384.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/35171278/pexels-photo-35171278.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/27024444/pexels-photo-27024444.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/35253850/pexels-photo-35253850.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/12721426/pexels-photo-12721426.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/27059308/pexels-photo-27059308.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://images.pexels.com/photos/19947334/pexels-photo-19947334.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/23180769/pexels-photo-23180769.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/5401225/pexels-photo-5401225.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/26860127/pexels-photo-26860127.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/16814609/pexels-photo-16814609.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/12426864/pexels-photo-12426864.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/12942524/pexels-photo-12942524.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/5235411/pexels-photo-5235411.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/28901124/pexels-photo-28901124.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/7651365/pexels-photo-7651365.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/31965615/pexels-photo-31965615.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/20142550/pexels-photo-20142550.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/33552292/pexels-photo-33552292.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/6387627/pexels-photo-6387627.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/29311987/pexels-photo-29311987.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/37930322/pexels-photo-37930322.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["holud", "https://images.pexels.com/photos/32500103/pexels-photo-32500103.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/17023020/pexels-photo-17023020.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/12688993/pexels-photo-12688993.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/41294701/pexels-photo-41294701.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/10633534/pexels-photo-10633534.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/20499528/pexels-photo-20499528.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/9375456/pexels-photo-9375456.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/13045649/pexels-photo-13045649.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/16120193/pexels-photo-16120193.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/34278809/pexels-photo-34278809.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/14608917/pexels-photo-14608917.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/37302293/pexels-photo-37302293.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/17315423/pexels-photo-17315423.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/17023138/pexels-photo-17023138.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/16935992/pexels-photo-16935992.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/11981162/pexels-photo-11981162.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/37900974/pexels-photo-37900974.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/12876493/pexels-photo-12876493.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/14608968/pexels-photo-14608968.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/16120219/pexels-photo-16120219.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/28931887/pexels-photo-28931887.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/32593148/pexels-photo-32593148.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/16120230/pexels-photo-16120230.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/16884249/pexels-photo-16884249.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/17315409/pexels-photo-17315409.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/30215011/pexels-photo-30215011.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/35985211/pexels-photo-35985211.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["reception", "https://images.pexels.com/photos/16120164/pexels-photo-16120164.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/7561038/pexels-photo-7561038.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/9189207/pexels-photo-9189207.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/19976279/pexels-photo-19976279.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/20448691/pexels-photo-20448691.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/7180579/pexels-photo-7180579.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/39226151/pexels-photo-39226151.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/10651680/pexels-photo-10651680.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/14457404/pexels-photo-14457404.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/28757666/pexels-photo-28757666.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/33759172/pexels-photo-33759172.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/10336810/pexels-photo-10336810.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/33019551/pexels-photo-33019551.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/7600385/pexels-photo-7600385.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/41298784/pexels-photo-41298784.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/7099884/pexels-photo-7099884.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/7328586/pexels-photo-7328586.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/8014840/pexels-photo-8014840.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/30181037/pexels-photo-30181037.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/7840296/pexels-photo-7840296.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/37754294/pexels-photo-37754294.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/1359294/pexels-photo-1359294.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/33008514/pexels-photo-33008514.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["birthday", "https://images.pexels.com/photos/7600380/pexels-photo-7600380.jpeg?auto=compress&cs=tinysrgb&w=800", "Pexels"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/5/55/Muslim_wedding_rukhsati.jpg", "Muslim wedding rukhsati"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/c/c0/Muslim_Wedding.JPG", "Muslim Wedding"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/1/14/Traditional_Wedding_Feast_for_the_Baraat_at_a_Muslim_Wedding_in_East_Champaran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Traditional Wedding Feast for the Baraat at a Muslim Wedding in East C"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/4/41/The_Muslims_friend_and_groom_at_Muslims_Wedding_Prayer_ceremony.jpg", "The Muslims friend and groom at Muslims Wedding Prayer ceremony"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/7/76/The_incredible_picture_together_with_the_Groom_at_Muslims_Wedding_Prayer.jpg", "The incredible picture together with the Groom at Muslims Wedding Pray"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/a/a0/Traditional_Wedding_Feast_for_the_Baraat_at_a_Muslim_Wedding%2CBihar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Traditional Wedding Feast for the Baraat at a Muslim Wedding,Bihar"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/0/09/A_Muslim_groom_is_preparing_for_his_Nikah_%28Wedding_ceremony%29.jpg", "A Muslim groom is preparing for his Nikah (Wedding ceremony)"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/8/8b/The_simple_culture_form_of_Pakistani_bride_and_groom%2Cliving_in_harmony_and_peace_with_simple_cultural_lifestyle.jpg", "The simple culture form of Pakistani bride and groom,living in harmony"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/7/74/Engagement_Dresses_in_Pakistan.jpg", "File:Engagement Dresses in Pakistan.jpg"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/a/ab/Bangladeshi_bride_in_Jamdani_sari.jpg", "Bangladeshi bride in Jamdani sari"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/1/1e/Bengali_Bride.jpg", "Bengali Bride"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/4/48/Bangladeshi_handicrafts_doll.jpg", "Bangladeshi handicrafts doll"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/5/52/A_Bengali_Bride.jpg", "A Bengali Bride"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/e/e7/Upohar_at_Bangladeshi_Sylhety_Wedding_3.jpg", "File:Upohar at Bangladeshi Sylhety Wedding 3.jpg"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/e/e2/Upohar_at_Bangladeshi_Sylhety_Wedding_1.jpg", "File:Upohar at Bangladeshi Sylhety Wedding 1.jpg"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/2/2b/Bridal_gold_jewellery_in_Bangladeshi_wedding.jpg", "Bridal gold jewellery in Bangladeshi wedding"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/2/29/Upohar_at_Bangladeshi_Sylhety_Wedding_2.jpg", "File:Upohar at Bangladeshi Sylhety Wedding 2.jpg"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/5/5e/Traditional_Gaye_Holud_of_Groom.jpg", "Traditional Gaye Holud of Groom"], ["wedding", "https://live.staticflickr.com/8193/8116278336_7547fd68be_b.jpg", ""], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/2/2f/Henna_on_a_Muslim_bride%27s_hands%2C_Madurai%2C_Tamil_Nadu%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Henna on a Muslim bride's hands, Madurai, Tamil Nadu, India"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/a/a9/Bengali_Muslim_bride.jpg", "Bengali Muslim bride"], ["wedding", "https://live.staticflickr.com/6228/6368698875_a81d3ba105_b.jpg", "Damascus, Umayyad Mosque"], ["wedding", "https://live.staticflickr.com/7527/16070732288_2ce8e46f73_b.jpg", "20141001_Uzbekistan_0727 crop Samarkand"], ["wedding", "https://live.staticflickr.com/2036/2137525601_f0151f2bd5_b.jpg", "Zaidi+Shamin | Pahang"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/6/6b/Prayers-collage.png", "Prayers-collage"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/0/06/Islamic_marriage.jpg", "Islamic marriage"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/d/d3/Sungkeman_muslim_jawa.jpg", "Sungkeman muslim jawa"], ["wedding", "https://upload.wikimedia.org/wikipedia/commons/7/74/Indonesian_Muslim_Marriage_vow.jpg", "Indonesian Muslim Marriage vow"], ["holud", "https://live.staticflickr.com/65535/51495142728_7f240f1f28_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://live.staticflickr.com/65535/51495829685_c46e082e07_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://live.staticflickr.com/65535/51495631899_e73d479b0f_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://live.staticflickr.com/65535/51495200888_63160fd354_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://live.staticflickr.com/65535/51495624404_d240f9969b_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://live.staticflickr.com/65535/51494915076_d3871a180d_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://live.staticflickr.com/65535/51495629979_daceff317f_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://live.staticflickr.com/65535/51495161993_d65c1d2580_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://live.staticflickr.com/65535/51495029366_8d36238b32_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://live.staticflickr.com/65535/51495740814_c31b3b1192_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://live.staticflickr.com/65535/51494918146_fcf48e7af4_b.jpg", "mehndi ceremony photography by DG Event Photographer 9891478005"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/1/1f/All_grown_up_and_married%21.jpg", "All grown up and married!"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/b/b9/Wedding_Henna.jpg", "Wedding Henna"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/5/53/Henna_on_hands.png", "Henna on hands"], ["holud", "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJoYW5kc19yaW5nX3dlZGRpbmdfaGVubmEtaW1hZ2Uta3liZGgyazkuanBn.jpg", "Indian bride henna, background photo"], ["holud", "https://pd.w.org/2023/11/456549784e91d573.91290592-1365x2048.jpg", "A woman at a wedding walking away from the camera. She has flowers in "], ["holud", "https://upload.wikimedia.org/wikipedia/commons/8/88/Bride_And_Groom_After_An_Indian_Wedding_%28156684579%29.jpeg", "<div class='fn'> Bride And Groom After An Indian Wedding</div>"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/d/df/Henna_application_on_a_bride%E2%80%99s_hand_during_wedding_preparations.jpg", "Henna application on a bride’s hand during wedding preparations"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/0/05/M%26S_Jertik_01.jpg", "M&S Jertik 01"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/f/ff/Henna_on_the_hand_of_a_bride%2C_India_%282016%29.jpg", "Henna on the hand of a bride, India (2016)"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/c/ca/Indian_Folk_Mehndi_Ceremony_%283%29.jpg", "Indian Folk Mehndi Ceremony (3)"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/5/55/M%26S_Jertik_02.jpg", "M&S Jertik 02"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/c/c1/Indian_Folk_Mehndi_Ceremony_%284%29.jpg", "Indian Folk Mehndi Ceremony (4)"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/e/eb/Haldi_Ceremony_in_a_Bengali_Wedding_06.jpg", "Haldi Ceremony in a Bengali Wedding 06"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/f/f2/Haldi_Ceremony_in_a_Bengali_Wedding_15.jpg", "Haldi Ceremony in a Bengali Wedding 15"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/e/e8/Haldi_Ceremony_in_a_Bengali_Wedding_16.jpg", "Haldi Ceremony in a Bengali Wedding 16"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/b/b7/Haldi_Ceremony_in_a_Bengali_Wedding_21.jpg", "Haldi Ceremony in a Bengali Wedding 21"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/3/33/Haldi_Ceremony_in_a_Bengali_Wedding_13.jpg", "Haldi Ceremony in a Bengali Wedding 13"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/e/e8/Haldi_Ceremony_in_a_Bengali_Wedding_14.jpg", "Haldi Ceremony in a Bengali Wedding 14"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/6/60/Haldi_Ceremony_in_a_Bengali_Wedding_19.jpg", "Haldi Ceremony in a Bengali Wedding 19"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/7/7c/Haldi_ceremony_1.jpg", "Haldi ceremony 1"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/c/c5/Haldi_Ceremony_in_a_Bengali_Wedding_23.jpg", "Haldi Ceremony in a Bengali Wedding 23"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/8/86/Haldi_Ceremony_in_a_Bengali_Wedding_05.jpg", "Haldi Ceremony in a Bengali Wedding 05"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/6/6d/Haldi_Ceremony_in_a_Bengali_Wedding_10.jpg", "Haldi Ceremony in a Bengali Wedding 10"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/8/83/Gaye_holud.jpg", "Gaye holud"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/a/a1/Gaye_Holud%2C_Dhaka%2C_Bangladesh%2C_JBI.jpg", "Gaye Holud, Dhaka, Bangladesh, JBI"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/d/d5/Gaye_Holud_Bangladesh.jpg", "Gaye Holud Bangladesh"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/4/47/A_prparation_for_Gaye_holud.JPG", "A prparation for Gaye holud"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/b/bf/Gaye-Holud_ceremony_of_Bengali_groom.jpg", "Gaye-Holud ceremony of Bengali groom"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/3/3a/Traditional_Gaye_Holud_of_Groom_in_Dhaka.jpg", "Traditional Gaye Holud of Groom in Dhaka"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/1/19/Gaye_holud_%2808%29.JPG", "Gaye holud (08)"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/b/bb/Gaye_Holud_and_Mehendi.jpg", "Gaye Holud and Mehendi"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/a/aa/Fun_in_Gaye_Holud_Bangladesh.jpg", "File:Fun in Gaye Holud Bangladesh.jpg"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/3/3c/Gaye_holud_%2804%29.JPG", "Gaye holud (04)"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/2/2b/Gaye_holud_%2805%29.JPG", "Gaye holud (05)"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/2/2c/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_43.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 43"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/a/a1/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_59.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 59"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/6/65/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_70.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 70"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/a/a1/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_71.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 71"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/2/29/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 12"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/4/4f/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_57.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 57"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/c/c3/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_68.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 68"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/f/f4/Gaye_holud_%2806%29.JPG", "Gaye holud (06)"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/c/c9/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_58.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 58"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/5/51/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 06"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/c/cb/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_49.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 49"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/f/fe/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 08"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/6/62/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_65.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 65"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/4/4f/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 31"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/4/4e/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_56.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 56"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/7/7f/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_63.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 63"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/c/c7/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 27"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/a/aa/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 15"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/f/f0/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_42.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 42"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/f/fd/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 01"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/8/85/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 33"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/7/71/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 34"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/e/ea/Gaye_Holud_and_Snan.jpg", "Gaye Holud and Snan"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/f/f0/Fun_in_Gaye_Holud.jpg", "Fun in Gaye Holud"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/b/b9/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_79.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 79"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/b/b7/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 18"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/d/d6/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 04"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/b/bb/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_60.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 60"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/7/72/Gaye_holud_%2803%29.JPG", "Gaye holud (03)"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/a/a7/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_32.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 32"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/0/00/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 14"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/4/42/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_35.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 35"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/f/f3/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_37.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 37"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/e/ee/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_50.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 50"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/5/51/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 26"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/5/54/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_62.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 62"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/9/94/Gaye-Holud_ceremony_of_groom.jpg", "Gaye-Holud ceremony of groom"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/9/9b/Gaye_holud_%2807%29.JPG", "Gaye holud (07)"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/6/65/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_55.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 55"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/f/f5/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 05"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/b/b8/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_45.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 45"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/e/e2/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 03"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/b/b7/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 28"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/8/84/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Gaye Holud and Boron a part of the Bengali wedding tradition 20"], ["holud", "https://upload.wikimedia.org/wikipedia/commons/4/4e/Gaye_Holud_and_Boron_a_part_of_the_Bengali_wedding_tradition_53.jpg", "Gaye Holud and Boron a part of the Bengali wedding tradition 53"], ["reception", "https://live.staticflickr.com/23/34704932_c137cb1fb2_b.jpg", "Wedding Cake, Before"], ["reception", "https://live.staticflickr.com/78/164578909_51f245d3fa_b.jpg", "Centerpieces"], ["reception", "https://live.staticflickr.com/48/133891501_7384bdeeb2_b.jpg", "Table Setting"], ["reception", "https://live.staticflickr.com/3280/2949945463_366bc63079_b.jpg", "My bouquet..."], ["reception", "https://live.staticflickr.com/2470/4041503799_96e5544f6e_b.jpg", "Cakes later on..."], ["reception", "https://live.staticflickr.com/73/169740178_5fdd4dca54_b.jpg", "Table Setting"], ["reception", "https://live.staticflickr.com/55/121601422_d54187ba88_b.jpg", "Table Setting"], ["reception", "https://live.staticflickr.com/8644/15773753809_1f6f7b8441_b.jpg", "Thanksgiving table"], ["reception", "https://live.staticflickr.com/4315/36084692321_824b740621_b.jpg", "Butterfly confetti"], ["reception", "https://live.staticflickr.com/8479/8188822589_1c43306d54_b.jpg", "DIY $10 Marquee Initial"], ["reception", "https://live.staticflickr.com/8120/8610275970_b82164c813_b.jpg", "Lace Coasters, Ivory Vintage flower design - Shabby Chic Wedding decor"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/6/64/Wedding_stage_decoration_in_thrissur_kerala.jpg", "Wedding stage decoration in thrissur kerala"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/8/83/Wedding_stage_decoration.jpg", "Wedding stage decoration"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/9/9e/Beach_wedding_stage_decoration_in_Thrissur%2C_Kerala.jpg", "Beach wedding stage decoration in Thrissur, Kerala"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/5/5a/Indoor_wedding_stage_decoration_in_Kerala.jpg", "Indoor wedding stage decoration in Kerala"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/2/27/Wedding_Stage_Decor_2024.jpg", "Wedding Stage Decor 2024"], ["reception", "https://live.staticflickr.com/7002/6619074417_3d2db287e5_b.jpg", "Sydney Town Hall c.1889"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/5/59/Vietnamese_wedding_reception.jpg", "Vietnamese wedding reception"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/0/0a/Olsen_House_%282012%29_-_Lewis_and_Clark_County%2C_Montana.png", "Olsen House (2012) - Lewis and Clark County, Montana"], ["reception", "https://live.staticflickr.com/150/372996705_1a3beb3add_b.jpg", "Diamond Macro 3"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/9/9d/Suleymaniye_Mosque_London%2C_E2.jpg", "File:Suleymaniye Mosque London, E2.jpg"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/5/53/Gradska_ku%C4%87a_u_Subotici_-_City_Hall_in_Subotica_02.jpg", "Gradska kuća u Subotici - City Hall in Subotica 02"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/5/5e/Wedding_Walima_%28Dawat-e-Walima%29_in_Ghorasahan_Siwan%2C_Adapur%2C_Bihar_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Wedding Walima (Dawat-e-Walima) in Ghorasahan Siwan, Adapur, Bihar (2)"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/e/e3/Kue_Walima.jpg", "Kue Walima"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/4/45/Wedding_Walima_%28Dawat-e-Walima%29_in_Ghorasahan_Siwan%2C_Adapur%2C_Bihar_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Wedding Walima (Dawat-e-Walima) in Ghorasahan Siwan, Adapur, Bihar (1)"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/8/85/Wedding_Walima_%28Dawat-e-Walima%29_in_Ghorasahan_Siwan%2C_Adapur%2C_Bihar_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Wedding Walima (Dawat-e-Walima) in Ghorasahan Siwan, Adapur, Bihar (5)"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/c/ca/Muslim_wedding_Walima_Reception_-South_Asian_Islamic_wedding_-_6693758175.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Muslim wedding Walima Reception -South Asian Islamic wedding - 6693758"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/5/55/Bride_on_walima-_South_Asian_Islamic_wedding_-_6693766021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Bride on walima- South Asian Islamic wedding - 6693766021"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/5/5c/Wedding_Walima_%28Dawat-e-Walima%29_in_Ghorasahan_Siwan%2C_Adapur%2C_Bihar_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Wedding Walima (Dawat-e-Walima) in Ghorasahan Siwan, Adapur, Bihar (4)"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/e/e9/Wedding_Walima_%28Dawat-e-Walima%29_in_Ghorasahan_Siwan%2C_Adapur%2C_Bihar_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Wedding Walima (Dawat-e-Walima) in Ghorasahan Siwan, Adapur, Bihar (3)"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/9/9a/Wedding_Walima_%28Dawat-e-Walima%29_in_Ghorasahan_Siwan%2C_Adapur%2C_Bihar_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Wedding Walima (Dawat-e-Walima) in Ghorasahan Siwan, Adapur, Bihar (7)"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/e/e8/Wedding_Walima_%28Dawat-e-Walima%29_in_Ghorasahan_Siwan%2C_Adapur%2C_Bihar_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Wedding Walima (Dawat-e-Walima) in Ghorasahan Siwan, Adapur, Bihar (6)"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/f/fb/Walima-_South_Asian_Islamic_wedding_-_6693761855.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original", "Walima- South Asian Islamic wedding - 6693761855"], ["reception", "https://upload.wikimedia.org/wikipedia/commons/5/57/Kue_Kolombengi.jpg", "Kue Kolombengi"], ["birthday", "https://live.staticflickr.com/28/36907307_1ac8507da1_b.jpg", "Birthday Cake"], ["birthday", "https://live.staticflickr.com/6/75978845_107e842c30_b.jpg", "GingerBread House"], ["birthday", "https://live.staticflickr.com/65535/33856678538_bb014ac8d1_b.jpg", "GAMER GIRL PARTY NIGHT"], ["birthday", "https://live.staticflickr.com/6106/6336650006_83fe3ecc3c_b.jpg", "3 on 11.11.11"], ["birthday", "https://live.staticflickr.com/5061/5857513348_8d247428b9_b.jpg", "Brighter Side of the Blues"], ["birthday", "https://live.staticflickr.com/1049/1458392811_fdbebdea4a_b.jpg", "Chocolate Tarte with Pears"], ["birthday", "https://live.staticflickr.com/5501/10403039754_74a962e341_b.jpg", "Lego Birthday Party"], ["birthday", "https://live.staticflickr.com/3245/3093113499_25e6853606_b.jpg", "Welcome, Baby Contarino"], ["birthday", "https://live.staticflickr.com/3530/3189330445_929b515924_b.jpg", ""], ["birthday", "https://live.staticflickr.com/3625/5821129557_b221fa2450_b.jpg", "Kids birthday party - 5yr 2yr 088"], ["birthday", "https://live.staticflickr.com/2744/5821694992_11085f7c1e_b.jpg", "Kids birthday party - 5yr 2yr 089"], ["birthday", "https://upload.wikimedia.org/wikipedia/commons/1/11/Pony_ride_at_a_kids_birthday_party_with_pony_eating_backyard_grass.JPG", "Pony ride at a kids birthday party with pony eating backyard grass"]];
 const CATBN={wedding:'বিয়ে',holud:'গায়ে হলুদ',reception:'রিসেপশন',birthday:'জন্মদিন'};
 const CATEN={wedding:'Wedding',holud:'Gaye Holud',reception:'Reception',birthday:'Birthday'};
 let galFilter='all',galShown=24;
-function galCode(cat,idx){return (LANG==='en'?CATEN[cat]+' Design G-':CATBN[cat]+' ডিজাইন G-')+(idx+1);}
+function galCode(cat,idx){return (LANG==='en'?CATEN[cat]+' Design G-':CATBN[cat]+' ডিজাইন G-')+locNum(idx+1);}
 function renderGallery(){
  const grid=document.getElementById('gal-grid');grid.innerHTML='';
  const list=GALLERY.map((g,i)=>({g,i})).filter(x=>galFilter==='all'||x.g[0]===galFilter);
  list.slice(0,galShown).forEach(({g,i})=>{
   const code=galCode(g[0],i);
   const fig=document.createElement('figure');
-  fig.className='g-item'+(selected.has(code)?' selected':'');fig.dataset.cat=g[0];fig.dataset.design=code;
-  fig.tabIndex=0;fig.setAttribute('role','button');fig.setAttribute('aria-pressed',selected.has(code));
-  fig.innerHTML='<span class="code">'+code+'</span><span class="pick">'+(selected.has(code)?t('✓ বেছে নেওয়া হয়েছে'):t('✓ বেছে নিন'))+'</span><img src="'+g[1]+'" alt="'+code+'" loading="lazy" onerror="this.closest(\'figure\').style.display=\'none\'"><figcaption><b>'+code+'</b><span>'+t('বিস্তারিত ও দাম জানতে চাপ দিন')+'</span></figcaption>';
+  fig.className='g-item'+(selected.has('g-'+i)?' selected':'');fig.dataset.cat=g[0];fig.dataset.design='g-'+i;
+  fig.tabIndex=0;fig.setAttribute('role','button');fig.setAttribute('aria-pressed',selected.has('g-'+i));
+  fig.innerHTML='<span class="code">'+code+'</span><span class="pick">'+(selected.has('g-'+i)?t('✓ বেছে নেওয়া হয়েছে'):t('✓ বেছে নিন'))+'</span><img src="'+g[1]+'" alt="'+code+'" loading="lazy" onerror="this.closest(\'figure\').style.display=\'none\'"><figcaption><b>'+code+'</b><span>'+t('বিস্তারিত ও দাম জানতে চাপ দিন')+'</span></figcaption>';
   bindItem(fig);grid.appendChild(fig);
  });
  document.getElementById('gal-more').style.display=galShown>=list.length?'none':'block';
- document.getElementById('gal-count').textContent=(LANG==='en'?'Showing ':'দেখানো হচ্ছে ')+Math.min(galShown,list.length)+' / '+list.length+(LANG==='en'?' photos':'টি ছবি');
+ document.getElementById('gal-count').textContent=(LANG==='en'?'Showing ':'দেখানো হচ্ছে ')+locNum(Math.min(galShown,list.length))+' / '+locNum(list.length)+(LANG==='en'?' photos':'টি ছবি');
 }
 document.querySelectorAll('.gfilter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.gfilter').forEach(x=>x.classList.remove('active'));b.classList.add('active');galFilter=b.dataset.gf;galShown=24;renderGallery();});
 document.getElementById('gal-more').onclick=()=>{galShown+=24;renderGallery();};
@@ -759,14 +811,14 @@ function summary(){
   const theme=en?(I18N[$('b-theme').value]||$('b-theme').value):$('b-theme').value;
   const lines=en?['Assalamu alaikum, Utsab! I have built my event package:','',
     'Event: '+type,'Theme: '+theme,
-    'Chosen designs: '+(selected.size?[...selected].join(', '):'I will choose from the catalogue later'),
+    'Chosen designs: '+(selected.size?[...selected].map(designLabel).join(', '):'I will choose from the catalogue later'),
     'Services: '+(svc.join(', ')||'—'),'Guests: '+($('b-guests').value||'—'),
     'Date: '+($('b-date').value||'to be confirmed'),'District/City: '+($('b-district').value||'—')]
   :['আসসালামু আলাইকুম, উৎসব! আমার অনুষ্ঠানের প্যাকেজ সাজিয়েছি:','',
     'অনুষ্ঠান: '+type,'থিম: '+theme,
-    'পছন্দের ডিজাইন: '+(selected.size?[...selected].join(', '):'ক্যাটালগ থেকে পরে বেছে জানাবো'),
-    'সেবা: '+(svc.join(', ')||'—'),'অতিথি: '+($('b-guests').value||'—')+' জন',
-    'তারিখ: '+($('b-date').value||'পরে জানাবো'),'জেলা/শহর: '+($('b-district').value||'—')];
+    'পছন্দের ডিজাইন: '+(selected.size?[...selected].map(designLabel).join(', '):'ক্যাটালগ থেকে পরে বেছে জানাবো'),
+    'সেবা: '+(svc.join(', ')||'—'),'অতিথি: '+($('b-guests').value?locNum($('b-guests').value):'—')+' জন',
+    'তারিখ: '+($('b-date').value?locNum($('b-date').value):'পরে জানাবো'),'জেলা/শহর: '+($('b-district').value||'—')];
   lines.push((en?'Budget: ':'বাজেট: ')+(en?(I18N[$('b-budget').value]||$('b-budget').value):$('b-budget').value));
   if($('b-name').value)lines.push((en?'Name: ':'নাম: ')+$('b-name').value);
   if($('b-phone').value)lines.push((en?'Mobile/WhatsApp: ':'মোবাইল/WhatsApp: ')+$('b-phone').value);
@@ -788,7 +840,7 @@ $('b-send').onclick=async()=>{
     return;
   }
   const svc=[...document.querySelectorAll('#b-services input:checked')].map(x=>x.value);
-  const design=selected.size?[...selected].join(', '):$('b-type').value;
+  const design=selected.size?[...selected].map(designLabel).join(', '):$('b-type').value;
   const fields={_subject:'উৎসব প্যাকেজ অনুরোধ: '+$('b-type').value,
     design:design,event_type:$('b-type').value,theme:$('b-theme').value,
     services:svc.join(', '),guests:$('b-guests').value,date:$('b-date').value,
@@ -812,9 +864,9 @@ $('b-send').onclick=async()=>{
   }finally{btn.disabled=false;}
 };
 // support form
-function supportText(){return 'নাম: '+$('s-name').value+'\n\n'+$('s-msg').value;}
+function supportText(){return (LANG==='en'?'Name: ':'নাম: ')+$('s-name').value+'\n\n'+$('s-msg').value;}
 $('support-form').onsubmit=e=>{e.preventDefault();
-  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent($('s-subject').value||'উৎসব সাপোর্ট')+'&body='+encodeURIComponent(supportText());};
+  location.href='mailto:'+MAIL+'?subject='+encodeURIComponent($('s-subject').value||(LANG==='en'?'Utsab support':'উৎসব সাপোর্ট'))+'&body='+encodeURIComponent(supportText());};
 $('s-wa').onclick=()=>open('https://wa.me/'+WA+'?text='+encodeURIComponent(($('s-subject').value?$('s-subject').value+'\n':'')+supportText()),'_blank');
 
 // ---- quote request flow (not a cart) ----
@@ -827,7 +879,7 @@ const Q={
  design:'ডিজাইন',services:'সেবা',cat:{wedding:'বিয়ে',holud:'গায়ে হলুদ',reception:'রিসেপশন / বউভাত',birthday:'জন্মদিন',venue:'ভেন্যু ও ডেকোরেশন',food:'খাবার ও ক্যাটারিং',photo:'ছবি, ভিডিও ও মেকআপ'},
  budgets:['বাজেট পরে জানাবো','৫০ হাজারের মধ্যে','৫০ হাজার – ১ লাখ','১ – ২ লাখ','২ – ৫ লাখ','৫ লাখের বেশি'],
  adminTitle:'দামের অনুরোধসমূহ',adminNote:'এই ডিভাইসে সংরক্ষিত অনুরোধ। আসল অনুরোধ support@utsab.online ইমেইলে পৌঁছায় — এখানে দাম বসিয়ে কাস্টমারকে উত্তর পাঠান।',
- adminEmpty:'এখনো কোনো অনুরোধ সংরক্ষিত নেই।',amount:'সাজেস্ট করা দাম (টাকা)',save:'সংরক্ষণ',reply:'WhatsApp-এ উত্তর',del:'মুছুন',
+ adminEmpty:'এখনো কোনো অনুরোধ সংরক্ষিত নেই।',amount:'প্রস্তাবিত দাম (টাকা)',save:'সংরক্ষণ',reply:'WhatsApp-এ উত্তর',del:'মুছুন',
  status:{new:'নতুন',seen:'দেখা হয়েছে',quoted:'দাম জানানো হয়েছে',done:'সম্পন্ন'},
  replyText:(n,d,a)=>'আসসালামু আলাইকুম '+n+', উৎসব থেকে বলছি। আপনার পছন্দের ডিজাইন "'+d+'" অনুযায়ী পুরো আয়োজনের আনুমানিক দাম: '+a+' টাকা। বিস্তারিত জানতে চাইলে জানাবেন, ধন্যবাদ।'},
  en:{title:'What this design includes',sub:'Choose the facilities you want, add your contact details and request a quote. We will reply with a price based on your needs.',
@@ -836,7 +888,7 @@ const Q={
  summary:'Your request summary',send:'Send request',sendWa:'Or send on WhatsApp too (optional)',sending:'Sending…',fail:'Sending failed. Please try again, or use the optional WhatsApp link below.',
  err:'Please give your name and mobile/WhatsApp number.',ok:'Thank you! Your request has reached Utsab — we will contact you with a price.',
  design:'Design',services:'Services',cat:{wedding:'Wedding',holud:'Gaye Holud',reception:'Reception / Walima',birthday:'Birthday',venue:'Venue & Decoration',food:'Food & Catering',photo:'Photo, Video & Makeup'},
- budgets:['I will share budget later','Under 50,000','50,000 – 1 lakh','1 – 2 lakh','2 – 5 lakh','Over 5 lakh'],
+ budgets:['I will share budget later','Under BDT 50,000','BDT 50,000 – 100,000','BDT 100,000 – 200,000','BDT 200,000 – 500,000','Over BDT 500,000'],
  adminTitle:'Quote Requests',adminNote:'Requests saved on this device. The actual requests arrive by email at support@utsab.online — set a price here and reply to the customer.',
  adminEmpty:'No requests saved yet.',amount:'Suggested amount (BDT)',save:'Save',reply:'Reply on WhatsApp',del:'Delete',
  status:{new:'New',seen:'Seen',quoted:'Quoted',done:'Done'},
@@ -926,12 +978,12 @@ function qData(){
 function qText(d){
  const en=LANG==='en',L=Q[en?'en':'bn'];
  const lines=en?[(qCur&&qCur.service?'Assalamu alaikum, Utsab! I would like to customise this service:':'Assalamu alaikum, Utsab! I would like a quote for this design:'),'',
-   (qCur&&qCur.service?'Service: ':'Design: ')+(en&&qCur&&qCur.service?SVCDEF[qCur.service].en:d.design),'Event: '+L.cat[d.cat],'Services: '+(d.services.join(', ')||'—'),
+   (qCur&&qCur.service?'Service: ':'Design: ')+(qCur&&qCur.service?SVCDEF[qCur.service].en:designLabel(d.design)),'Event: '+L.cat[d.cat],'Services: '+(d.services.join(', ')||'—'),
    'Guests: '+(d.guests||'—')+' ('+d.guestRange+')','Date: '+(d.date||'to be confirmed'),'District/City: '+(d.district||'—'),'Budget: '+d.budget,'',
    'Name: '+d.name,'Mobile/WhatsApp: '+d.phone]
   :[(qCur&&qCur.service?'আসসালামু আলাইকুম, উৎসব! এই সেবাটা কাস্টমাইজ করতে চাই:':'আসসালামু আলাইকুম, উৎসব! এই ডিজাইনের দাম জানতে চাই:'),'',
-   (qCur&&qCur.service?'সেবা: ':'ডিজাইন: ')+d.design,'অনুষ্ঠান: '+L.cat[d.cat],'সেবা: '+(d.services.join(', ')||'—'),
-   'অতিথি: '+(d.guests||'—')+' জন ('+d.guestRange+')','তারিখ: '+(d.date||'পরে জানাবো'),'জেলা/শহর: '+(d.district||'—'),'বাজেট: '+d.budget,'',
+   (qCur&&qCur.service?'সেবা: ':'ডিজাইন: ')+designLabel(d.design),'অনুষ্ঠান: '+L.cat[d.cat],'সেবা: '+(d.services.join(', ')||'—'),
+   'অতিথি: '+(d.guests?locNum(d.guests):'—')+' জন ('+d.guestRange+')','তারিখ: '+(d.date?locNum(d.date):'পরে জানাবো'),'জেলা/শহর: '+(d.district||'—'),'বাজেট: '+d.budget,'',
    'নাম: '+d.name,'মোবাইল/WhatsApp: '+d.phone];
  if(d.address)lines.splice(7,0,(en?'Event/Venue address: ':'অনুষ্ঠান/ভেন্যুর ঠিকানা: ')+d.address);
  const optVals=Object.values(d.options||{});
@@ -946,7 +998,7 @@ function renderQuote(){
  if(!qCur)return;
  const en=LANG==='en',L=Q[en?'en':'bn'];
  const def=qCur.service?SVCDEF[qCur.service]:null;
- document.getElementById('q-code').textContent=def?(en?def.en:def.bn):qCur.design;
+ document.getElementById('q-code').textContent=def?(en?def.en:def.bn):designLabel(qCur.design);
  document.getElementById('q-media').innerHTML=def
    ?'<div class="q-banner"><div class="q-ico">'+def.ico+'</div><div class="q-bname">'+qEsc(en?def.en:def.bn)+'</div></div>'
    :qCur.video
@@ -1014,7 +1066,7 @@ async function qSubmit(via){
  document.getElementById('q-ok').textContent=L.sending;
  try{
    await postToUtsab({_subject:(LANG==='en'?'Quote request: ':'দামের অনুরোধ: ')+d.design,
-     design:d.design,event_type:L.cat[d.cat]||d.cat,services:d.services.join(', '),
+     design:designLabel(d.design),event_type:L.cat[d.cat]||d.cat,services:d.services.join(', '),
      choices:Object.values(d.options||{}).join(' · '),
      guests:d.guests,guest_range:d.guestRange,address:d.address,date:d.date,district:d.district,budget:d.budget,
      name:d.name,phone:d.phone,email:d.email,note:d.note,message:qText(d)});
@@ -1040,10 +1092,10 @@ function renderAdmin(){
  if(!all.length){list.innerHTML='<p class="note">'+qEsc(L.adminEmpty)+'</p>';return;}
  list.innerHTML=all.map(r=>{
   const opts=Object.keys(L.status).map(k=>'<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+qEsc(L.status[k])+'</option>').join('');
-  const reply='https://wa.me/'+qPhoneIntl(r.phone)+'?text='+encodeURIComponent(L.replyText(r.name,r.design,r.amount||'—'));
+  const reply='https://wa.me/'+qPhoneIntl(r.phone)+'?text='+encodeURIComponent(L.replyText(r.name,designLabel(r.design),r.amount||'—'));
   return '<div class="adm-card" data-id="'+r.id+'">'
    +(r.img?'<img src="'+qEsc(r.img)+'" alt="">':'')
-   +'<b>'+qEsc(r.design)+'</b> · '+qEsc(L.cat[r.cat]||r.cat)+' · '+qEsc(new Date(r.created).toLocaleString())+'<br>'
+   +'<b>'+qEsc(designLabel(r.design))+'</b> · '+qEsc(L.cat[r.cat]||r.cat)+' · '+qEsc(new Date(r.created).toLocaleString())+'<br>'
    +qEsc(r.name)+' · '+qEsc(r.phone)+(r.email?' · '+qEsc(r.email):'')
    +'<pre>'+qEsc([L.services+': '+(r.services||[]).join(', '),
       r.options&&Object.values(r.options).length?Object.values(r.options).join(' · '):'',
@@ -1079,16 +1131,16 @@ qAdminCheck();
 const body=$('chat-body'),quick=$('chat-quick');
 const QA_BN=[
  ['কী কী সেবা দেন?','বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন, আকিকাসহ সব অনুষ্ঠানের সম্পূর্ণ আয়োজন করি — স্টেজ-ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড সব এক জায়গায়। ক্যাটালগ অংশে নমুনা ছবি দেখতে পারেন।'],
- ['কীভাবে বুক করবো?','সহজ! এই পেজের "প্যাকেজ সাজান" অংশে আপনার অনুষ্ঠান সাজিয়ে WhatsApp-এ পাঠিয়ে দিন, অথবা সরাসরি WhatsApp করুন: +39 344 511 3676। তারিখ আর জেলা জানালেই পরিকল্পনা সাজিয়ে দেবো।'],
- ['দাম কত?','দাম নির্ভর করে অনুষ্ঠান, অতিথির সংখ্যা আর সেবার ওপর। আপনার বাজেট অনুযায়ীই প্যাকেজ সাজানো হয় — WhatsApp-এ বাজেটটা জানান, সেই অনুযায়ী পরিকল্পনা দেবো।'],
+ ['কীভাবে বুক করবো?','সহজ! এই পেজের "প্যাকেজ সাজান" অংশে আপনার অনুষ্ঠান সাজিয়ে অনুরোধ পাঠিয়ে দিন, অথবা সরাসরি WhatsApp করুন: +39 344 511 3676। তারিখ আর জেলা জানালেই পরিকল্পনা সাজিয়ে দেবো।'],
+ ['দাম কত?','দাম নির্ভর করে অনুষ্ঠান, অতিথির সংখ্যা আর সেবার ওপর। আপনার বাজেট অনুযায়ীই প্যাকেজ সাজানো হয় — অনুরোধে বাজেটটা জানান, সেই অনুযায়ী পরিকল্পনা দেবো।'],
  ['কোন কোন এলাকায় সেবা?','সারা বাংলাদেশে — ঢাকা, চট্টগ্রাম, সিলেট, খুলনা, রাজশাহী, বরিশাল, রংপুর, ময়মনসিংহসহ সব জেলায়।'],
  ['কাস্টমাইজ করা যাবে?','অবশ্যই! থিম, রঙ, স্টেজ, খাবার — সব আপনার পছন্দমতো সাজানো যাবে। "প্যাকেজ সাজান" অংশে নিজের মতো বেছে পাঠিয়ে দিন।'],
  ['যোগাযোগের উপায়?','WhatsApp/কল: +39 344 511 3676, ইমেইল: support@utsab.online, আর Facebook Page-এও মেসেজ করতে পারেন।']];
 
 const QA_EN=[
  ['What services do you offer?','Complete arrangements for weddings, gaye holud, receptions, birthdays, akika and every celebration — stage decor, food, photo-video, makeup, venue, light and sound, all in one place. See samples in the catalogue.'],
- ['How do I book?','Easy! Build your package in the "Build Package" section and send it on WhatsApp, or WhatsApp us directly: +39 344 511 3676. Tell us the date and district and we will arrange the plan.'],
- ['What is the price?','Price depends on the event, guest count and services. Packages are built around your budget — tell us your budget on WhatsApp and we will plan accordingly.'],
+ ['How do I book?','Easy! Build your package in the "Build Package" section and send your request, or WhatsApp us directly: +39 344 511 3676. Tell us the date and district and we will arrange the plan.'],
+ ['What is the price?','Price depends on the event, guest count and services. Packages are built around your budget — tell us your budget in your request and we will plan accordingly.'],
  ['Which areas do you serve?','All over Bangladesh — Dhaka, Chattogram, Sylhet, Khulna, Rajshahi, Barishal, Rangpur, Mymensingh and every district.'],
  ['Can I customise?','Of course! Theme, colours, stage, food — everything to your taste. Build it your way in the "Build Package" section and send it to us.'],
  ['How can I contact you?','WhatsApp/call: +39 344 511 3676, email: support@utsab.online, or message our Facebook Page.']];
@@ -1117,7 +1169,7 @@ function dlSetCategory(cat){
  if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60);
 }
 function dlSlug(fig){
- const bn={'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+ const bn={'০':'0','১':'1','২':'2','৩':'3','প্রিমিয়াম উদ্‌যাপন':'Premium Celebrations','পরিচালনা':'Admin','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
  const num=(fig.dataset.design||'').replace(/[০-৯]/g,d=>bn[d]).match(/(\d+)/);
  return num?fig.dataset.cat+'-'+num[1].padStart(2,'0'):'';
 }
@@ -1130,7 +1182,7 @@ function dlOpenDesign(slug){
   if(g&&(!m[1]||g[0]===m[1])){
    dlSetCategory(g[0]);
    const fig=document.createElement('figure');
-   fig.className='g-item';fig.dataset.cat=g[0];fig.dataset.design=galCode(g[0],idx);
+   fig.className='g-item';fig.dataset.cat=g[0];fig.dataset.design='g-'+idx;
    fig.innerHTML='<span class="pick"></span><img src="'+g[1]+'" alt="">';
    openQuote(fig);return true;
   }
@@ -1160,7 +1212,7 @@ window.addEventListener('hashchange',dlHandle);
 // ---- vendor form (3-dot menu) ----
 const SHEET_ENDPOINT='https://script.google.com/macros/s/AKfycbyb-uLk7yqY13ZIbC0KvVslF7RoDU9DCf2dd9VpwWSQ0Vml_fQsHcqPvluPwz5q8qDr4A/exec';
 let vendorGeo=null,vendorGeoLoading=null;
-const V_PROFS=[["🎯 ইভেন্ট পরিচালক","🎯 Event Manager","পরিচালক পরিচা manager director event manager event director"],["🚗 গাড়ি","🚗 Car"],["👨‍🍳 বাবুর্চি","👨‍🍳 Cook"],["🎪 ডেকোরেশন","🎪 Decoration"],["📷 ফটোগ্রাফার","📷 Photographer"],["🎥 ভিডিওগ্রাফার","🎥 Videographer"],["💄 মেকআপ","💄 Makeup"],["🌿 মেহেদি","🌿 Mehndi"],["🔊 সাউন্ড-লাইট","🔊 Sound-Light"],["🌸 ফুল","🌸 Flowers"],["🏛️ ভেন্যু","🏛️ Venue"],["🎂 কেক","🎂 Cake"],["💌 কার্ড","💌 Cards"],["🕌 কাজী","🕌 Kazi"],["✨ অন্যান্য","✨ Other"]];
+const V_PROFS=[["🎯 ইভেন্ট পরিচালক","🎯 Event Manager","পরিচালক পরিচা manager director event manager event director"],["🚗 গাড়ি","🚗 Car"],["👨‍🍳 বাবুর্চি","👨‍🍳 Chef / Cook"],["🎪 ডেকোরেশন","🎪 Decoration"],["📷 ফটোগ্রাফার","📷 Photographer"],["🎥 ভিডিওগ্রাফার","🎥 Videographer"],["💄 মেকআপ","💄 Makeup"],["🌿 মেহেদি","🌿 Mehndi"],["🔊 সাউন্ড-লাইট","🔊 Sound-Light"],["🌸 ফুল","🌸 Flowers"],["🏛️ ভেন্যু","🏛️ Venue"],["🎂 কেক","🎂 Cake"],["💌 কার্ড","💌 Invitation Cards"],["🕌 কাজী","🕌 Marriage Registrar (Kazi)"],["✨ অন্যান্য","✨ Other"]];
 const V_SUPPORTS=[["বিয়ে","Wedding"],["গায়ে হলুদ","Gaye Holud"],["রিসেপশন","Reception"],["জন্মদিন","Birthday"],["নিজ জেলার বাইরেও যাবো","Can travel outside my district"],["জরুরি ডাকে আসতে পারবো","Available for urgent calls"],["টিমসহ কাজ করি","Work with a team"]];
 const V_EQUIPS=[["নিজের সরঞ্জাম আছে","Own equipment"],["নিজের টিম আছে","Own team"],["গাড়ি আছে","Own car"],["কিছুই নেই, শুধু আমি","Just myself"]];
 const V_EXP=[["১ বছরের কম","Less than 1 year"],["১–৩ বছর","1–3 years"],["৩–৫ বছর","3–5 years"],["৫–১০ বছর","5–10 years"],["১০ বছরের বেশি","More than 10 years"]];
@@ -1192,7 +1244,7 @@ function vManagerNote(){
  box.style.display=isMgr?'block':'none';
  box.textContent=LANG==='en'?'Please write your experience below.':'অনুগ্রহ করে নিচে আপনার অভিজ্ঞতা লিখুন।';
 }
-function vendorLangHook(){
+function vendorLangHook(){if(infoKey)openInfo(infoKey);
  document.querySelectorAll('[data-v-bn]').forEach(e=>{e.textContent=LANG==='en'?e.dataset.vEn:e.dataset.vBn;});
  document.querySelectorAll('[data-v-bn-ph]').forEach(e=>{e.placeholder=LANG==='en'?e.dataset.vEnPh:e.dataset.vBnPh;});
  vRenderChoices();vManagerNote();if(vendorGeo)vendorGeo.refreshLang();
@@ -1215,16 +1267,35 @@ function loadVendorGeo(){
  return vendorGeoLoading;
 }
 function openVendor(){
- document.getElementById('dots-menu').classList.remove('open');
+ document.getElementById('dots-menu').classList.remove('open');document.getElementById('dots-btn').setAttribute('aria-expanded','false');
  document.getElementById('vendor-modal').classList.add('open');
  document.body.style.overflow='hidden';
  loadVendorGeo().catch(function(){});
 }
 function closeVendor(){document.getElementById('vendor-modal').classList.remove('open');document.body.style.overflow='';}
-document.getElementById('dots-btn').addEventListener('click',function(e){e.stopPropagation();document.getElementById('dots-menu').classList.toggle('open');loadVendorGeo().catch(function(){});});
-document.addEventListener('click',function(e){if(!e.target.closest('.dots'))document.getElementById('dots-menu').classList.remove('open');});
+const dotsMenu=document.getElementById('dots-menu'),dotsBtn=document.getElementById('dots-btn');
+function closeMenu(){dotsMenu.classList.remove('open');dotsBtn.setAttribute('aria-expanded','false');}
+dotsBtn.addEventListener('click',function(e){e.stopPropagation();const open=dotsMenu.classList.toggle('open');dotsBtn.setAttribute('aria-expanded',open);loadVendorGeo().catch(function(){});});
+document.addEventListener('click',function(e){if(!e.target.closest('.dots'))closeMenu();});
 document.getElementById('menu-vendor').addEventListener('click',openVendor);
-document.querySelectorAll('#dots-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('dots-menu').classList.remove('open')));
+document.querySelectorAll('#dots-menu a').forEach(a=>a.addEventListener('click',closeMenu));
+document.getElementById('menu-lang-bn').addEventListener('click',()=>{document.getElementById('lang-bn').click();closeMenu();});
+document.getElementById('menu-lang-en').addEventListener('click',()=>{document.getElementById('lang-en').click();closeMenu();});
+const INFO={
+ about:{bn:['আমাদের সম্পর্কে','<p>উৎসব বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিনসহ সব অনুষ্ঠানের সম্পূর্ণ আয়োজন করে সারা বাংলাদেশে।</p><p>ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড — সব এক জায়গায়, এক দায়িত্বে। আপনি থাকুন অতিথিদের পাশে, আয়োজনের দায়িত্ব আমাদের।</p><p>যোগাযোগ: <a href="https://wa.me/393445113676" target="_blank" rel="noopener">WhatsApp +39 344 511 3676</a> · <a href="mailto:support@utsab.online">support@utsab.online</a></p>'],
+ en:['About us','<p>Utsab arranges weddings, gaye holud, receptions, birthdays and every celebration, all over Bangladesh.</p><p>Decoration, food, photo-video, makeup, venue, light and sound — all in one place, under one responsibility. You stay with your guests; the arrangements are ours.</p><p>Contact: <a href="https://wa.me/393445113676" target="_blank" rel="noopener">WhatsApp +39 344 511 3676</a> · <a href="mailto:support@utsab.online">support@utsab.online</a></p>']},
+ terms:{bn:['শর্তাবলী','<ul><li>ওয়েবসাইটে অনুরোধ পাঠালে আমরা আপনার চাহিদা ও বাজেট অনুযায়ী পরিকল্পনা ও দাম জানাবো।</li><li>তারিখ ও সেবা নিশ্চিত হবে আলোচনার পর দুই পক্ষের সম্মতিতে।</li><li>ছবি ও ভিডিও স্টাইল বোঝানোর নমুনা; আপনার অনুষ্ঠান পছন্দ অনুযায়ী সাজানো হবে।</li><li>পরিবর্তন বা বাতিলের প্রয়োজন হলে যত দ্রুত সম্ভব আমাদের জানাবেন, আমরা আলোচনা করে সমাধান করবো।</li></ul>'],
+ en:['Terms','<ul><li>When you send a request, we reply with a plan and price based on your needs and budget.</li><li>Your date and services are confirmed after discussion and agreement by both sides.</li><li>Photos and videos are style samples; your event will be arranged to your taste.</li><li>If you need a change or cancellation, please tell us as early as possible and we will discuss a solution.</li></ul>']},
+ privacy:{bn:['গোপনীয়তা নীতি','<ul><li>আপনার নাম, মোবাইল, ইমেইল ও অনুষ্ঠানের তথ্য শুধু আপনার অনুরোধের উত্তর ও আয়োজনের কাজে ব্যবহার করা হয়।</li><li>আমাদের সাথে কাজ করতে পাঠানো তথ্য শুধু উৎসব টিম দেখে।</li><li>আপনার তথ্য বিক্রি করা হয় না।</li><li>তথ্য সংশোধন বা মুছে ফেলতে চাইলে <a href="mailto:support@utsab.online">support@utsab.online</a> ঠিকানায় লিখুন।</li></ul>'],
+ en:['Privacy Policy','<ul><li>Your name, mobile, email and event details are used only to reply to your request and arrange your event.</li><li>Details sent to work with us are seen only by the Utsab team.</li><li>Your details are not sold.</li><li>To correct or delete your details, write to <a href="mailto:support@utsab.online">support@utsab.online</a>.</li></ul>']}
+};
+let infoKey=null;
+function openInfo(key){infoKey=key;const d=INFO[key][LANG==='en'?'en':'bn'];document.getElementById('info-title').textContent=d[0];document.getElementById('info-body').innerHTML=d[1];closeMenu();document.getElementById('info-modal').classList.add('open');document.body.style.overflow='hidden';}
+function closeInfo(){document.getElementById('info-modal').classList.remove('open');document.body.style.overflow='';infoKey=null;}
+document.querySelectorAll('[data-info]').forEach(b=>b.addEventListener('click',()=>openInfo(b.dataset.info)));
+document.getElementById('info-close').addEventListener('click',closeInfo);
+document.getElementById('info-modal').addEventListener('click',function(e){if(e.target.id==='info-modal')closeInfo();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeInfo();closeVendor();}});
 document.getElementById('v-close').addEventListener('click',closeVendor);
 document.getElementById('vendor-modal').addEventListener('click',function(e){if(e.target.id==='vendor-modal')closeVendor();});
 document.getElementById('v-waSame').addEventListener('change',function(e){document.getElementById('v-waWrap').style.display=e.target.checked?'none':'block';});
@@ -1232,7 +1303,7 @@ document.getElementById('v-profText').addEventListener('input',function(){
  const inp=this,sug=document.getElementById('v-profSug'),q=inp.value.trim().toLowerCase();vManagerNote();
  if(!q){sug.style.display='none';return;}
  const hits=V_PROFS.map(p=>[p[0].replace(/^\S+\s/,''),p[1].replace(/^\S+\s/,''),p[2]||'']).filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q)||d[2].toLowerCase().includes(q)).slice(0,8);
- sug.innerHTML=hits.length?hits.map(d=>'<div data-v="'+(LANG==='en'?d[1]:d[0])+'">'+(LANG==='en'?d[1]:d[0])+' <b>/ '+(LANG==='en'?d[0]:d[1])+'</b></div>').join(''):'<div>'+(LANG==='en'?'No match found':'কিছু পাওয়া যায়নি')+'</div>';
+ sug.innerHTML=hits.length?hits.map(d=>'<div data-v="'+(LANG==='en'?d[1]:d[0])+'">'+(LANG==='en'?d[1]:d[0])+'</div>').join(''):'<div>'+(LANG==='en'?'No match found':'কিছু পাওয়া যায়নি')+'</div>';
  sug.style.display='block';
  [...sug.children].forEach(c=>{if(c.dataset.v)c.onmousedown=function(e){e.preventDefault();inp.value=c.dataset.v;sug.style.display='none';vManagerNote();};});
 });
