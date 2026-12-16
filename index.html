@@ -9,10 +9,10 @@
 <meta property="og:title" content="উৎসব — বিয়ে ও সব অনুষ্ঠানের সম্পূর্ণ আয়োজন">
 <meta property="og:description" content="বিয়ে, গায়ে হলুদ, জন্মদিনসহ সব অনুষ্ঠানের প্রিমিয়াম আয়োজন সারা বাংলাদেশে। নিজের মতো প্যাকেজ সাজান, WhatsApp-এ পাঠান।">
 <meta property="og:url" content="https://utsab.online/">
-<meta property="og:image" content="https://utsab.online/images/bride-groom.webp">
+<meta property="og:image" content="https://utsab.online/images/wedding-01.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://utsab.online/">
-<link rel="preload" as="image" href="images/bride-groom.webp">
+<link rel="preload" as="image" href="images/wedding-01.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%237a1f3d'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23f5c86b' font-family='serif'%3E%E0%A6%89%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,6 +171,18 @@ footer a{color:var(--maroon);font-weight:600}
 .chat-links{display:flex;gap:8px;padding:0 14px 14px;background:#fff}
 .chat-links a{flex:1;text-align:center;padding:10px;border-radius:12px;font-weight:700;font-size:14.5px}
 .chat-links .wa{background:var(--green);color:#fff}.chat-links .mail{background:var(--cream);color:var(--maroon);border:1.5px solid var(--line)}
+
+.g-item{position:relative;cursor:pointer;text-align:left;border:3px solid transparent;transition:border-color .25s,transform .25s}
+.g-item video{width:100%;height:210px;object-fit:cover;display:block}
+.g-item .code{position:absolute;top:10px;left:10px;background:rgba(90,16,40,.88);color:#ffe9c9;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;z-index:2}
+.g-item .pick{position:absolute;top:10px;right:10px;background:#fff;color:var(--maroon);border:1.5px solid var(--gold);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;z-index:2}
+.g-item.selected{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 16px 36px rgba(122,31,61,.25)}
+.g-item.selected .pick{background:var(--green);color:#fff;border-color:var(--green)}
+.sel-bar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center;margin:0 0 24px;background:#fff;border:1.5px dashed var(--gold);border-radius:16px;padding:14px 18px}
+.sel-bar b{color:var(--maroon)}
+.sel-clear{border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:700;color:var(--maroon);cursor:pointer}
+.credits{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.9}
+.credits a{font-weight:500}
 </style>
 </head>
 <body>
@@ -199,12 +211,10 @@ footer a{color:var(--maroon);font-weight:600}
     <h1>আপনার অনুষ্ঠান,<br><span class="gold">আমাদের দায়িত্বে</span></h1>
     <p class="lead">বিয়ে, গায়ে হলুদ, জন্মদিনসহ সব অনুষ্ঠানের সম্পূর্ণ আয়োজন — ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড, সব এক জায়গায়, এক দায়িত্বে। সারা বাংলাদেশে।</p>
 
-    <div class="slideshow" aria-label="উৎসবের আয়োজনের ছবি">
-      <img src="images/bride-groom.webp" alt="প্রিমিয়াম বিয়েতে বর-কনে" fetchpriority="high">
-      <img src="images/gaye-holud.webp" alt="গায়ে হলুদের রঙিন আয়োজন" loading="lazy">
-      <img src="images/stage-decor.webp" alt="বিয়ের প্রিমিয়াম স্টেজ ডেকোরেশন" loading="lazy">
-      <img src="images/reception-catering.webp" alt="রিসেপশন ও ক্যাটারিং আয়োজন" loading="lazy">
+    <div class="slideshow" aria-label="উৎসবের প্রিমিয়াম ওয়েডিং ভিডিও">
+      <video autoplay muted loop playsinline preload="metadata" poster="images/wedding-video-01-poster.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><source src="videos/wedding-video-01.mp4" type="video/mp4"></video>
       <div class="slide-cap">✦ Premium celebrations, beautifully arranged ✦</div>
+    </div>
     </div>
 
     <div class="divider">✦</div>
@@ -243,26 +253,38 @@ footer a{color:var(--maroon);font-weight:600}
     <div class="sec-head reveal">
       <div class="kicker">Our catalogue</div>
       <h2>প্রিমিয়াম ক্যাটালগ</h2>
-      <p>পছন্দের স্টাইলটা বেছে নিন — ছবিতে চাপ দিলে বড় করে দেখা যাবে। নিজের অনুষ্ঠানে এমন সাজ চাইলে প্যাকেজ সাজিয়ে WhatsApp-এ পাঠিয়ে দিন।</p>
+      <p>প্রোগ্রাম অনুযায়ী ডিজাইন সাজানো — বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিন। পছন্দের ডিজাইনে চাপ দিলেই বেছে নেওয়া হবে, তারপর প্যাকেজ সাজিয়ে WhatsApp-এ পাঠিয়ে দিন।</p>
     </div>
     <div class="filters reveal" role="tablist">
-      <button class="filter active" data-f="all">সব</button>
+      <button class="filter active" data-f="all">সব প্রোগ্রাম</button>
       <button class="filter" data-f="wedding">বিয়ে</button>
       <button class="filter" data-f="holud">গায়ে হলুদ</button>
-      <button class="filter" data-f="decor">ডেকোরেশন</button>
-      <button class="filter" data-f="food">খাবার ও রিসেপশন</button>
+      <button class="filter" data-f="reception">রিসেপশন</button>
+      <button class="filter" data-f="birthday">জন্মদিন</button>
     </div>
+    <div class="sel-bar reveal"><span id="sel-text"><b>পছন্দের ডিজাইন:</b> এখনো বেছে নেননি — ছবি/ভিডিওতে চাপ দিন</span><button class="sel-clear" id="sel-clear" type="button">সব মুছুন</button><a href="#builder" style="font-weight:700">প্যাকেজে যান ↓</a></div>
     <div class="gallery">
-      <figure class="g-item reveal" data-cat="wedding"><img src="images/bride-groom.webp" alt="বর-কনে প্রিমিয়াম বিয়ে" loading="lazy"><figcaption><b>রাজকীয় বিয়ে</b><span>মেরুন-সোনালি থিম, ফুল আর আলোর সাজ</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="holud"><img src="images/gaye-holud.webp" alt="গায়ে হলুদ আয়োজন" loading="lazy"><figcaption><b>রঙিন গায়ে হলুদ</b><span>গাঁদা ফুল, হলুদ-কমলা রঙের উৎসব</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="decor"><img src="images/stage-decor.webp" alt="বিয়ের স্টেজ ডেকোরেশন" loading="lazy"><figcaption><b>প্রিমিয়াম স্টেজ</b><span>ফুলের আর্চ, ঝাড়বাতি, সোনালি ছোঁয়া</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="food"><img src="images/reception-catering.webp" alt="রিসেপশন ক্যাটারিং" loading="lazy"><figcaption><b>রিসেপশন ও খাবার</b><span>অতিথি আপ্যায়নের রাজকীয় টেবিল</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="wedding"><img src="images/bride-portrait.webp" alt="কনের সাজ" loading="lazy"><figcaption><b>কনের সাজ</b><span>মেকআপ ও পোশাকের যত্নে সাজানো রূপ</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="holud"><img src="images/holud-detail.webp" alt="হলুদের ফুলের সাজ" loading="lazy"><figcaption><b>হলুদের ফুলসাজ</b><span>ফুলের গয়না আর রঙের মেলা</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="decor"><img src="images/stage-close.webp" alt="স্টেজের ফুলের কাজ" loading="lazy"><figcaption><b>ফুলের কারুকাজ</b><span>প্রতিটি কোণে যত্নের ছোঁয়া</span></figcaption></figure>
-      <figure class="g-item reveal" data-cat="food"><img src="images/catering-detail.webp" alt="ক্যাটারিং পরিবেশন" loading="lazy"><figcaption><b>যত্নে পরিবেশন</b><span>স্বাদ আর সাজ — দুটোতেই প্রিমিয়াম</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০১" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০১</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-01.webp" alt="বাংলা ঐতিহ্যের বর-কনে" loading="lazy"><figcaption><b>বাংলা ঐতিহ্যের বর-কনে</b><span>বিয়ে ডিজাইন ০১ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০২" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০২</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-02.webp" alt="রঙিন ঐতিহ্যবাহী বিয়ে" loading="lazy"><figcaption><b>রঙিন ঐতিহ্যবাহী বিয়ে</b><span>বিয়ে ডিজাইন ০২ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৩" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৩</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-03.webp" alt="ফুলে সাজানো রাজকীয় বিয়ে" loading="lazy"><figcaption><b>ফুলে সাজানো রাজকীয় বিয়ে</b><span>বিয়ে ডিজাইন ০৩ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৪" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৪</span><span class="pick">✓ বেছে নিন</span><img src="images/wedding-04.webp" alt="মেহেদি ও গয়নার কারুকাজ" loading="lazy"><figcaption><b>মেহেদি ও গয়নার কারুকাজ</b><span>বিয়ে ডিজাইন ০৪ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="holud" data-design="গায়ে হলুদ ডিজাইন ০১" tabindex="0" role="button" aria-pressed="false"><span class="code">গায়ে হলুদ ডিজাইন ০১</span><span class="pick">✓ বেছে নিন</span><img src="images/holud-01.webp" alt="হলুদের আনন্দ-উৎসব" loading="lazy"><figcaption><b>হলুদের আনন্দ-উৎসব</b><span>গায়ে হলুদ ডিজাইন ০১ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="holud" data-design="গায়ে হলুদ ডিজাইন ০২" tabindex="0" role="button" aria-pressed="false"><span class="code">গায়ে হলুদ ডিজাইন ০২</span><span class="pick">✓ বেছে নিন</span><img src="images/holud-02.webp" alt="হলুদ সাজে কনে" loading="lazy"><figcaption><b>হলুদ সাজে কনে</b><span>গায়ে হলুদ ডিজাইন ০২ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="holud" data-design="গায়ে হলুদ ডিজাইন ০৩" tabindex="0" role="button" aria-pressed="false"><span class="code">গায়ে হলুদ ডিজাইন ০৩</span><span class="pick">✓ বেছে নিন</span><img src="images/holud-03.webp" alt="হলুদের রঙিন মুহূর্ত" loading="lazy"><figcaption><b>হলুদের রঙিন মুহূর্ত</b><span>গায়ে হলুদ ডিজাইন ০৩ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="holud" data-design="গায়ে হলুদ ডিজাইন ০৪" tabindex="0" role="button" aria-pressed="false"><span class="code">গায়ে হলুদ ডিজাইন ০৪</span><span class="pick">✓ বেছে নিন</span><img src="images/holud-04.webp" alt="ঐতিহ্যবাহী হলুদ সাজ" loading="lazy"><figcaption><b>ঐতিহ্যবাহী হলুদ সাজ</b><span>গায়ে হলুদ ডিজাইন ০৪ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="reception" data-design="রিসেপশন ডিজাইন ০১" tabindex="0" role="button" aria-pressed="false"><span class="code">রিসেপশন ডিজাইন ০১</span><span class="pick">✓ বেছে নিন</span><img src="images/reception-01.webp" alt="সাদা ফুলের এলিগ্যান্ট টেবিল" loading="lazy"><figcaption><b>সাদা ফুলের এলিগ্যান্ট টেবিল</b><span>রিসেপশন ডিজাইন ০১ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="reception" data-design="রিসেপশন ডিজাইন ০২" tabindex="0" role="button" aria-pressed="false"><span class="code">রিসেপশন ডিজাইন ০২</span><span class="pick">✓ বেছে নিন</span><img src="images/reception-02.webp" alt="লাল গোলাপের রিসেপশন" loading="lazy"><figcaption><b>লাল গোলাপের রিসেপশন</b><span>রিসেপশন ডিজাইন ০২ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="reception" data-design="রিসেপশন ডিজাইন ০৩" tabindex="0" role="button" aria-pressed="false"><span class="code">রিসেপশন ডিজাইন ০৩</span><span class="pick">✓ বেছে নিন</span><img src="images/reception-03.webp" alt="ঝাড়বাতির ব্যাংকুয়েট হল" loading="lazy"><figcaption><b>ঝাড়বাতির ব্যাংকুয়েট হল</b><span>রিসেপশন ডিজাইন ০৩ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="reception" data-design="রিসেপশন ডিজাইন ০৪" tabindex="0" role="button" aria-pressed="false"><span class="code">রিসেপশন ডিজাইন ০৪</span><span class="pick">✓ বেছে নিন</span><img src="images/reception-04.webp" alt="ফুলে সাজানো অতিথি টেবিল" loading="lazy"><figcaption><b>ফুলে সাজানো অতিথি টেবিল</b><span>রিসেপশন ডিজাইন ০৪ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="birthday" data-design="জন্মদিন ডিজাইন ০১" tabindex="0" role="button" aria-pressed="false"><span class="code">জন্মদিন ডিজাইন ০১</span><span class="pick">✓ বেছে নিন</span><img src="images/birthday-01.webp" alt="থিম জন্মদিনের সাজ" loading="lazy"><figcaption><b>থিম জন্মদিনের সাজ</b><span>জন্মদিন ডিজাইন ০১ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="birthday" data-design="জন্মদিন ডিজাইন ০২" tabindex="0" role="button" aria-pressed="false"><span class="code">জন্মদিন ডিজাইন ০২</span><span class="pick">✓ বেছে নিন</span><img src="images/birthday-02.webp" alt="বেলুন-কেকের পার্টি টেবিল" loading="lazy"><figcaption><b>বেলুন-কেকের পার্টি টেবিল</b><span>জন্মদিন ডিজাইন ০২ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="birthday" data-design="জন্মদিন ডিজাইন ০৩" tabindex="0" role="button" aria-pressed="false"><span class="code">জন্মদিন ডিজাইন ০৩</span><span class="pick">✓ বেছে নিন</span><img src="images/birthday-03.webp" alt="রঙিন জন্মদিন কেক" loading="lazy"><figcaption><b>রঙিন জন্মদিন কেক</b><span>জন্মদিন ডিজাইন ০৩ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="birthday" data-design="জন্মদিন ডিজাইন ০৪" tabindex="0" role="button" aria-pressed="false"><span class="code">জন্মদিন ডিজাইন ০৪</span><span class="pick">✓ বেছে নিন</span><img src="images/birthday-04.webp" alt="বাচ্চাদের জন্মদিন উৎসব" loading="lazy"><figcaption><b>বাচ্চাদের জন্মদিন উৎসব</b><span>জন্মদিন ডিজাইন ০৪ — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৫ (ভিডিও)" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৫ (ভিডিও)</span><span class="pick">✓ বেছে নিন</span><video muted loop playsinline controls preload="none" poster="images/wedding-video-01-poster.webp"><source src="videos/wedding-video-01.mp4" type="video/mp4"></video><figcaption><b>বর-কনের রোমান্টিক মুহূর্ত</b><span>বিয়ে ডিজাইন ০৫ (ভিডিও) — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="holud" data-design="গায়ে হলুদ ডিজাইন ০৫ (ভিডিও)" tabindex="0" role="button" aria-pressed="false"><span class="code">গায়ে হলুদ ডিজাইন ০৫ (ভিডিও)</span><span class="pick">✓ বেছে নিন</span><video muted loop playsinline controls preload="none" poster="images/holud-video-01-poster.webp"><source src="videos/holud-video-01.mp4" type="video/mp4"></video><figcaption><b>হলুদের রঙিন আনন্দ</b><span>গায়ে হলুদ ডিজাইন ০৫ (ভিডিও) — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
+      <figure class="g-item reveal" data-cat="wedding" data-design="বিয়ে ডিজাইন ০৬ (ভিডিও)" tabindex="0" role="button" aria-pressed="false"><span class="code">বিয়ে ডিজাইন ০৬ (ভিডিও)</span><span class="pick">✓ বেছে নিন</span><video muted loop playsinline controls preload="none" poster="images/wedding-video-02-poster.webp"><source src="videos/wedding-video-02.mp4" type="video/mp4"></video><figcaption><b>ঐতিহ্যবাহী বিয়ের আচার</b><span>বিয়ে ডিজাইন ০৬ (ভিডিও) — পছন্দ হলে চাপ দিয়ে বেছে নিন</span></figcaption></figure>
     </div>
-    <p class="note reveal">ছবিগুলো আমাদের স্টাইল বোঝানোর জন্য সাজানো নমুনা — আপনার অনুষ্ঠান আপনার পছন্দমতোই কাস্টমাইজ করা হবে।</p>
+    <p class="note reveal">প্রতিটি ডিজাইনের কোড আছে (যেমন: বিয়ে ডিজাইন ০১)। এক প্রোগ্রামের জন্য একটা বা একাধিক ডিজাইন বেছে নিতে পারবেন — বেছে নেওয়া ডিজাইন প্যাকেজের সারাংশে নিজে নিজেই যোগ হয়ে যাবে। ছবি-ভিডিও স্টাইল বোঝানোর নমুনা, আপনার অনুষ্ঠান পছন্দমতো কাস্টমাইজ করা হবে।</p>
   </div>
 </section>
 
@@ -381,6 +403,7 @@ footer a{color:var(--maroon);font-weight:600}
     <div class="logo-name">উৎসব</div>
     <p>বিয়ে ও সব অনুষ্ঠানের সম্পূর্ণ আয়োজন — সারা বাংলাদেশে</p>
     <p style="margin-top:8px"><a href="https://wa.me/393445113676" target="_blank" rel="noopener">WhatsApp: +39 344 511 3676</a> · <a href="mailto:support@utsab.online">support@utsab.online</a> · <a href="https://www.facebook.com/profile.php?id=61597821291842" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="credits">ছবি ও ভিডিও: <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a> অনুযায়ী ফ্রি ব্যবহার — Fliqa India, Sabir Khan Shourov, Amodita's Frame, Arif Rifat, Kewal Nagda, Arto Suraj, Amar Preciado, Masood Aslami, Agung Pandit Wiguna, Karina Benfica, PNW Production, Thirdman, Gustavo Fring, Aksh Shaurya, Aman Ragde, ALTECH Studio's প্রমুখের কাজ (<a href="https://www.pexels.com" target="_blank" rel="noopener">pexels.com</a>)।</p>
     <p style="margin-top:14px;font-size:13.5px">© <span id="yr"></span> উৎসব · utsab.online</p>
   </div>
 </footer>
@@ -413,11 +436,25 @@ document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.g-item').forEach(i=>i.classList.toggle('hide',b.dataset.f!=='all'&&i.dataset.cat!==b.dataset.f));
 });
 const lb=document.getElementById('lightbox');
-document.querySelectorAll('.g-item').forEach(i=>i.onclick=()=>{
-  document.getElementById('lb-img').src=i.querySelector('img').src;
-  document.getElementById('lb-cap').textContent=i.querySelector('figcaption').innerText.replace(/\n/g,' — ');
-  lb.classList.add('open');
+const selected=new Set();
+function selText(){const el=document.getElementById('sel-text');
+  el.innerHTML='<b>পছন্দের ডিজাইন:</b> '+(selected.size?[...selected].join(', '):'এখনো বেছে নেননি — ছবি/ভিডিওতে চাপ দিন');}
+document.querySelectorAll('.g-item').forEach(i=>{
+  const toggle=e=>{if(e.target.closest('video')&&e.type==='click'&&e.target.tagName==='VIDEO')return;
+    const d=i.dataset.design;
+    if(selected.has(d)){selected.delete(d);i.classList.remove('selected');i.setAttribute('aria-pressed','false');i.querySelector('.pick').textContent='✓ বেছে নিন';}
+    else{selected.add(d);i.classList.add('selected');i.setAttribute('aria-pressed','true');i.querySelector('.pick').textContent='✓ বেছে নেওয়া হয়েছে';}
+    selText();refresh();};
+  i.addEventListener('click',toggle);
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(e);}});
+  i.addEventListener('dblclick',()=>{const img=i.querySelector('img');if(!img)return;
+    document.getElementById('lb-img').src=img.src;
+    document.getElementById('lb-cap').textContent=i.dataset.design;
+    lb.classList.add('open');});
 });
+document.getElementById('sel-clear').onclick=()=>{selected.clear();
+  document.querySelectorAll('.g-item.selected').forEach(i=>{i.classList.remove('selected');i.setAttribute('aria-pressed','false');i.querySelector('.pick').textContent='✓ বেছে নিন';});
+  selText();refresh();};
 lb.onclick=()=>lb.classList.remove('open');
 // package builder
 const $=id=>document.getElementById(id);
@@ -425,6 +462,7 @@ function summary(){
   const svc=[...document.querySelectorAll('#b-services input:checked')].map(x=>x.value);
   const lines=['আসসালামু আলাইকুম, উৎসব! আমার অনুষ্ঠানের প্যাকেজ সাজিয়েছি:','',
     'অনুষ্ঠান: '+$('b-type').value,'থিম: '+$('b-theme').value,
+    'পছন্দের ডিজাইন: '+(selected.size?[...selected].join(', '):'ক্যাটালগ থেকে পরে বেছে জানাবো'),
     'সেবা: '+(svc.join(', ')||'—'),'অতিথি: '+($('b-guests').value||'—')+' জন',
     'তারিখ: '+($('b-date').value||'পরে জানাবো'),'জেলা/শহর: '+($('b-district').value||'—')];
   if($('b-name').value)lines.push('নাম: '+$('b-name').value);
