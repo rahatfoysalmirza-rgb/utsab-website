@@ -135,6 +135,30 @@ footer a{color:var(--maroon);font-weight:600}
 @keyframes pulse{0%{box-shadow:0 14px 30px rgba(31,170,85,.45),0 0 0 0 rgba(31,170,85,.4)}70%{box-shadow:0 14px 30px rgba(31,170,85,.45),0 0 0 16px rgba(31,170,85,0)}100%{box-shadow:0 14px 30px rgba(31,170,85,.45),0 0 0 0 rgba(31,170,85,0)}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
+
+/* vendor 3-dot menu + form */
+.dots{position:relative;flex:none}.dots>button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(201,162,75,.55);background:transparent;color:var(--gold-soft);font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
+.dots-menu{display:none;position:absolute;right:0;top:calc(100% + 10px);min-width:240px;background:#221014;border:1px solid rgba(201,162,75,.55);border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:80}
+.dots-menu.open{display:block}.dots-menu button,.dots-menu a{display:block;width:100%;text-align:left;background:none;border:0;color:#f5ead2;text-decoration:none;padding:13px 14px;border-radius:10px;font-size:16px;font-family:inherit;cursor:pointer}
+.dots-menu button:hover,.dots-menu a:hover{background:rgba(201,162,75,.16);color:var(--gold-soft)}
+.v-modal{position:fixed;inset:0;z-index:130;background:rgba(10,3,6,.8);backdrop-filter:blur(6px);display:none;overflow-y:auto;padding:18px 12px}
+.v-modal.open{display:block}.v-card{position:relative;max-width:680px;margin:0 auto;background:#170a10;color:#f5ead6;border:1px solid rgba(201,162,75,.5);border-radius:24px;padding:26px 24px 30px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.v-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,162,75,.6);background:rgba(19,7,9,.85);color:#fff;font-size:24px;cursor:pointer}
+.v-card h3{font-size:clamp(24px,4vw,32px);color:var(--gold-soft);margin:0 48px 6px 0}.v-sub{color:#e8dcc3;margin-bottom:8px}
+.v-card label{display:block;font-weight:600;margin:20px 0 8px;font-size:16.5px;color:#f5ead6}
+.v-card input,.v-card select,.v-card textarea{width:100%;padding:14px;font-size:16.5px;border-radius:12px;border:1px solid rgba(201,162,75,.45);background:#221014;color:#fff;font-family:inherit}
+.v-card input:focus,.v-card select:focus,.v-card textarea:focus{outline:2px solid var(--gold)}
+.v-ac{position:relative}.v-sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#2b1418;border:1px solid var(--gold);border-radius:12px;overflow-y:auto;display:none;z-index:6;max-height:280px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.v-sug div{padding:13px 15px;font-size:16.5px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08);color:#f5ead6}.v-sug div:hover{background:var(--gold);color:#130709}.v-sug b{color:var(--gold-soft)}.v-sug div:hover b{color:#130709}
+.v-chips{display:flex;flex-wrap:wrap;gap:9px}.v-chip{padding:11px 16px;border:1px solid rgba(201,162,75,.6);border-radius:30px;font-size:15.5px;cursor:pointer;background:#221014;color:#f5ead6;user-select:none;font-family:inherit}
+.v-chip.on{background:var(--gold);color:#130709;font-weight:700}.v-chip.featured{padding:14px 20px;border:2px solid var(--gold);font-size:17px;font-weight:700;color:var(--gold-soft);background:linear-gradient(135deg,#3a1a10,#221014)}
+.v-chip.featured.on{background:linear-gradient(135deg,#e6c878,#c9a24b);color:#130709}
+.v-check{display:flex!important;gap:10px;align-items:center;margin-top:12px!important;font-weight:400!important}.v-check input{width:22px;height:22px;accent-color:var(--gold);flex:none}
+.v-submit{width:100%;margin-top:28px;padding:16px;font-size:18px;font-weight:700;background:linear-gradient(135deg,#e6c878,#c9a24b);color:#130709;border:0;border-radius:14px;cursor:pointer;font-family:inherit}
+.v-submit:disabled{opacity:.65}.v-note{margin-top:14px;font-size:14px;color:#cbbfa5;text-align:center}
+.v-status{display:none;padding:15px;border-radius:12px;margin-top:18px;line-height:1.65}.v-status.ok{display:block;background:#1d3320;border:1px solid #7bc47f;color:#d8f3da}.v-status.err{display:block;background:#3a1a1a;border:1px solid #e08a8a;color:#f6d8d8}.v-status.info{display:block;background:#221014;border:1px solid var(--gold);color:#f5ead2}
+.v-manager{display:none;margin-top:10px;background:#1d3320;border:1px solid #7bc47f;color:#d8f3da;border-radius:12px;padding:12px 14px}
+@media(max-width:480px){.dots>button{width:34px;height:34px}.v-card{padding:22px 16px 26px}.logo-sub{display:none}}
 </style>
 
 <style>
@@ -285,6 +309,7 @@ footer a{color:var(--maroon);font-weight:600}
     <span class="header-actions">
       <span class="lang-toggle" role="group" aria-label="Language"><button type="button" id="lang-bn" class="active">বাংলা</button><button type="button" id="lang-en">EN</button></span>
       <a class="header-wa" href="https://wa.me/393445113676?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%85%E0%A6%A8%E0%A7%81%E0%A6%B7%E0%A7%8D%E0%A6%A0%E0%A6%BE%E0%A6%A8%E0%A7%87%E0%A6%B0%20%E0%A6%AC%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%B0%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.65-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87m8.42-18.3A11.8 11.8 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41"/></svg></a>
+      <span class="dots"><button type="button" id="dots-btn" aria-label="Menu" aria-haspopup="true">⋮</button><span class="dots-menu" id="dots-menu"><button type="button" id="menu-vendor" data-v-bn="🤝 আমাদের সাথে কাজ করুন" data-v-en="🤝 Work with us">🤝 আমাদের সাথে কাজ করুন</button><a href="#contact" data-v-bn="📞 যোগাযোগ" data-v-en="📞 Contact">📞 যোগাযোগ</a></span></span>
     </span>
   </div>
 </header>
@@ -545,6 +570,44 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   <div class="q-body" id="q-body"></div>
  </div>
 </div>
+
+<div class="v-modal" id="vendor-modal" role="dialog" aria-modal="true" aria-labelledby="v-title">
+ <div class="v-card">
+  <button class="v-close" id="v-close" type="button" aria-label="Close">×</button>
+  <h3 id="v-title" data-v-bn="আমাদের সাথে কাজ করুন" data-v-en="Work with us">আমাদের সাথে কাজ করুন</h3>
+  <p class="v-sub" data-v-bn="সারা বাংলাদেশের অভিজ্ঞ ইভেন্ট পরিচালক ও সার্ভিস প্রদানকারীদের স্বাগতম। আপনার তথ্য পাঠান, আমাদের টিম যোগাযোগ করবে।" data-v-en="Welcome to experienced event managers and service providers from across Bangladesh. Send your details and our team will contact you.">সারা বাংলাদেশের অভিজ্ঞ ইভেন্ট পরিচালক ও সার্ভিস প্রদানকারীদের স্বাগতম। আপনার তথ্য পাঠান, আমাদের টিম যোগাযোগ করবে।</p>
+  <form id="vendor-form" novalidate>
+   <label for="v-name" data-v-bn="আপনার নাম *" data-v-en="Your name *">আপনার নাম *</label>
+   <input id="v-name" autocomplete="name" placeholder="আপনার নাম লিখুন" data-v-bn-ph="আপনার নাম লিখুন" data-v-en-ph="Write your name">
+   <label data-v-bn="আপনার পেশা / সার্ভিস *" data-v-en="Your profession / service *">আপনার পেশা / সার্ভিস *</label>
+   <div class="v-chips" id="v-prof"></div>
+   <div class="v-manager" id="v-manager"></div>
+   <div class="v-ac" style="margin-top:10px"><input id="v-profText" placeholder="পেশা লিখুন" data-v-bn-ph="পেশা লিখুন" data-v-en-ph="Write your profession" autocomplete="off"><div class="v-sug" id="v-profSug"></div></div>
+   <label for="v-district" data-v-bn="জেলা *" data-v-en="District *">জেলা *</label>
+   <div class="v-ac"><input id="v-district" placeholder="জেলার নাম লিখুন" data-v-bn-ph="জেলার নাম লিখুন" data-v-en-ph="Write district name"><div class="v-sug" id="v-distSug"></div></div>
+   <label for="v-upazila" data-v-bn="উপজেলা / থানা *" data-v-en="Upazila / Thana *">উপজেলা / থানা *</label>
+   <div class="v-ac"><input id="v-upazila" placeholder="উপজেলা / থানার নাম লিখুন" data-v-bn-ph="উপজেলা / থানার নাম লিখুন" data-v-en-ph="Write upazila / thana name"><div class="v-sug" id="v-upaSug"></div></div>
+   <label for="v-union" data-v-bn="ইউনিয়ন *" data-v-en="Union *">ইউনিয়ন *</label>
+   <div class="v-ac"><input id="v-union" placeholder="ইউনিয়নের নাম লিখুন" data-v-bn-ph="ইউনিয়নের নাম লিখুন" data-v-en-ph="Write union name"><div class="v-sug" id="v-unionSug"></div></div>
+   <label for="v-area" data-v-bn="এলাকা / গ্রাম" data-v-en="Area / village">এলাকা / গ্রাম</label>
+   <input id="v-area" placeholder="এলাকা / গ্রামের নাম লিখুন" data-v-bn-ph="এলাকা / গ্রামের নাম লিখুন" data-v-en-ph="Write area / village name">
+   <label for="v-mobile" data-v-bn="মোবাইল নম্বর *" data-v-en="Mobile number *">মোবাইল নম্বর *</label>
+   <input id="v-mobile" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+   <label class="v-check"><input type="checkbox" id="v-waSame" checked><span data-v-bn="এই নম্বরেই WhatsApp আছে" data-v-en="WhatsApp on this number">এই নম্বরেই WhatsApp আছে</span></label>
+   <div id="v-waWrap" style="display:none"><label for="v-wa">WhatsApp</label><input id="v-wa" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+   <label for="v-exp" data-v-bn="অভিজ্ঞতা" data-v-en="Experience">অভিজ্ঞতা</label>
+   <select id="v-exp"></select>
+   <label data-v-bn="কী কী সাপোর্ট দিতে পারবেন?" data-v-en="What support can you give?">কী কী সাপোর্ট দিতে পারবেন?</label>
+   <div class="v-chips" id="v-support"></div>
+   <textarea id="v-note" rows="3" style="margin-top:10px" placeholder="আরো কিছু লিখতে চাইলে এখানে…" data-v-bn-ph="আরো কিছু লিখতে চাইলে এখানে…" data-v-en-ph="Anything else you would like to write…"></textarea>
+   <label data-v-bn="নিজের সরঞ্জাম / টিম আছে?" data-v-en="Own equipment / team?">নিজের সরঞ্জাম / টিম আছে?</label>
+   <div class="v-chips" id="v-equip"></div>
+   <button class="v-submit" id="v-submit" type="submit" data-v-bn="তথ্য পাঠান" data-v-en="Send details">তথ্য পাঠান</button>
+   <div class="v-status" id="v-status" role="status"></div>
+   <p class="v-note" data-v-bn="আপনার তথ্য শুধু উৎসব টিম দেখবে।" data-v-en="Your details will be seen only by the Utsab team.">আপনার তথ্য শুধু উৎসব টিম দেখবে।</p>
+  </form>
+ </div>
+</div>
 <div class="lightbox" id="lightbox"><button class="lb-close" aria-label="বন্ধ করুন">×</button><figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure></div>
 <button class="chat-btn" id="chat-btn">💬 চ্যাট করুন</button>
 <div class="chat-box" id="chat-box" role="dialog" aria-label="উৎসব চ্যাট">
@@ -641,7 +704,7 @@ function applyLang(){
   const chosen=el.closest('.g-item').classList.contains('selected');
   el.textContent=chosen?t('✓ বেছে নেওয়া হয়েছে'):t('✓ বেছে নিন');
  });
- selText();renderGallery();refresh();renderQuick();if(typeof qLangHook==='function')qLangHook();
+ selText();renderGallery();refresh();renderQuick();if(typeof qLangHook==='function')qLangHook();if(typeof vendorLangHook==='function')vendorLangHook();
 }
 document.getElementById('lang-bn').onclick=()=>{LANG='bn';localStorage.setItem('utsab-lang','bn');applyLang();};
 document.getElementById('lang-en').onclick=()=>{LANG='en';localStorage.setItem('utsab-lang','en');applyLang();};
@@ -1092,6 +1155,127 @@ function dlHandle(){
  // plain section hashes (#services,#catalog,#gallery,#builder,#contact) use native anchor scroll
 }
 window.addEventListener('hashchange',dlHandle);
+
+
+// ---- vendor form (3-dot menu) ----
+const SHEET_ENDPOINT='https://script.google.com/macros/s/AKfycbyb-uLk7yqY13ZIbC0KvVslF7RoDU9DCf2dd9VpwWSQ0Vml_fQsHcqPvluPwz5q8qDr4A/exec';
+let vendorGeo=null,vendorGeoLoading=null;
+const V_PROFS=[["🎯 ইভেন্ট পরিচালক","🎯 Event Manager","পরিচালক পরিচা manager director event manager event director"],["🚗 গাড়ি","🚗 Car"],["👨‍🍳 বাবুর্চি","👨‍🍳 Cook"],["🎪 ডেকোরেশন","🎪 Decoration"],["📷 ফটোগ্রাফার","📷 Photographer"],["🎥 ভিডিওগ্রাফার","🎥 Videographer"],["💄 মেকআপ","💄 Makeup"],["🌿 মেহেদি","🌿 Mehndi"],["🔊 সাউন্ড-লাইট","🔊 Sound-Light"],["🌸 ফুল","🌸 Flowers"],["🏛️ ভেন্যু","🏛️ Venue"],["🎂 কেক","🎂 Cake"],["💌 কার্ড","💌 Cards"],["🕌 কাজী","🕌 Kazi"],["✨ অন্যান্য","✨ Other"]];
+const V_SUPPORTS=[["বিয়ে","Wedding"],["গায়ে হলুদ","Gaye Holud"],["রিসেপশন","Reception"],["জন্মদিন","Birthday"],["নিজ জেলার বাইরেও যাবো","Can travel outside my district"],["জরুরি ডাকে আসতে পারবো","Available for urgent calls"],["টিমসহ কাজ করি","Work with a team"]];
+const V_EQUIPS=[["নিজের সরঞ্জাম আছে","Own equipment"],["নিজের টিম আছে","Own team"],["গাড়ি আছে","Own car"],["কিছুই নেই, শুধু আমি","Just myself"]];
+const V_EXP=[["১ বছরের কম","Less than 1 year"],["১–৩ বছর","1–3 years"],["৩–৫ বছর","3–5 years"],["৫–১০ বছর","5–10 years"],["১০ বছরের বেশি","More than 10 years"]];
+function vChips(id,items,multi){
+ const el=document.getElementById(id);el.innerHTML='';
+ items.forEach(function(pair,idx){
+  const c=document.createElement('button');c.type='button';c.className='v-chip'+(id==='v-prof'&&idx===0?' featured':'');
+  c.dataset.bn=pair[0];c.dataset.en=pair[1];c.textContent=LANG==='en'?pair[1]:pair[0];
+  c.onclick=function(){
+   if(!multi)[...el.children].forEach(x=>x.classList.remove('on'));
+   c.classList.toggle('on');
+   if(id==='v-prof'){document.getElementById('v-profText').value=c.classList.contains('on')?c.textContent.replace(/^\S+\s/,''):'';vManagerNote();}
+  };
+  el.appendChild(c);
+ });
+}
+function vRenderChoices(){
+ const keep={};
+ ['v-prof','v-support','v-equip'].forEach(id=>{keep[id]=[...document.querySelectorAll('#'+id+' .v-chip')].map(c=>c.classList.contains('on'));});
+ vChips('v-prof',V_PROFS,false);vChips('v-support',V_SUPPORTS,true);vChips('v-equip',V_EQUIPS,true);
+ ['v-prof','v-support','v-equip'].forEach(id=>{[...document.querySelectorAll('#'+id+' .v-chip')].forEach((c,i)=>{if(keep[id][i])c.classList.add('on');});});
+ const exp=document.getElementById('v-exp'),cur=exp.selectedIndex<0?2:exp.selectedIndex;
+ exp.innerHTML=V_EXP.map(p=>'<option value="'+p[0]+'">'+(LANG==='en'?p[1]:p[0])+'</option>').join('');exp.selectedIndex=cur;
+}
+function vManagerNote(){
+ const p=document.getElementById('v-profText').value.trim().toLowerCase();
+ const isMgr=p.includes('পরিচালক')||p.includes('manager')||p.includes('director');
+ const box=document.getElementById('v-manager');
+ box.style.display=isMgr?'block':'none';
+ box.textContent=LANG==='en'?'Please write your experience below.':'অনুগ্রহ করে নিচে আপনার অভিজ্ঞতা লিখুন।';
+}
+function vendorLangHook(){
+ document.querySelectorAll('[data-v-bn]').forEach(e=>{e.textContent=LANG==='en'?e.dataset.vEn:e.dataset.vBn;});
+ document.querySelectorAll('[data-v-bn-ph]').forEach(e=>{e.placeholder=LANG==='en'?e.dataset.vEnPh:e.dataset.vBnPh;});
+ vRenderChoices();vManagerNote();if(vendorGeo)vendorGeo.refreshLang();
+}
+function loadVendorGeo(){
+ if(vendorGeo)return Promise.resolve(vendorGeo);
+ if(vendorGeoLoading)return vendorGeoLoading;
+ vendorGeoLoading=new Promise(function(resolve,reject){
+  const done=function(){
+   vendorGeo=window.UtsabGeoAutocomplete({
+    district:document.getElementById('v-district'),upazila:document.getElementById('v-upazila'),union:document.getElementById('v-union'),
+    districtSug:document.getElementById('v-distSug'),upazilaSug:document.getElementById('v-upaSug'),unionSug:document.getElementById('v-unionSug'),
+    lang:function(){return LANG;}
+   });
+   resolve(vendorGeo);
+  };
+  if(window.UtsabGeoAutocomplete){done();return;}
+  const sc=document.createElement('script');sc.src='bd-geo.js';sc.onload=done;sc.onerror=reject;document.head.appendChild(sc);
+ });
+ return vendorGeoLoading;
+}
+function openVendor(){
+ document.getElementById('dots-menu').classList.remove('open');
+ document.getElementById('vendor-modal').classList.add('open');
+ document.body.style.overflow='hidden';
+ loadVendorGeo().catch(function(){});
+}
+function closeVendor(){document.getElementById('vendor-modal').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('dots-btn').addEventListener('click',function(e){e.stopPropagation();document.getElementById('dots-menu').classList.toggle('open');loadVendorGeo().catch(function(){});});
+document.addEventListener('click',function(e){if(!e.target.closest('.dots'))document.getElementById('dots-menu').classList.remove('open');});
+document.getElementById('menu-vendor').addEventListener('click',openVendor);
+document.querySelectorAll('#dots-menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('dots-menu').classList.remove('open')));
+document.getElementById('v-close').addEventListener('click',closeVendor);
+document.getElementById('vendor-modal').addEventListener('click',function(e){if(e.target.id==='vendor-modal')closeVendor();});
+document.getElementById('v-waSame').addEventListener('change',function(e){document.getElementById('v-waWrap').style.display=e.target.checked?'none':'block';});
+document.getElementById('v-profText').addEventListener('input',function(){
+ const inp=this,sug=document.getElementById('v-profSug'),q=inp.value.trim().toLowerCase();vManagerNote();
+ if(!q){sug.style.display='none';return;}
+ const hits=V_PROFS.map(p=>[p[0].replace(/^\S+\s/,''),p[1].replace(/^\S+\s/,''),p[2]||'']).filter(d=>d[0].toLowerCase().includes(q)||d[1].toLowerCase().includes(q)||d[2].toLowerCase().includes(q)).slice(0,8);
+ sug.innerHTML=hits.length?hits.map(d=>'<div data-v="'+(LANG==='en'?d[1]:d[0])+'">'+(LANG==='en'?d[1]:d[0])+' <b>/ '+(LANG==='en'?d[0]:d[1])+'</b></div>').join(''):'<div>'+(LANG==='en'?'No match found':'কিছু পাওয়া যায়নি')+'</div>';
+ sug.style.display='block';
+ [...sug.children].forEach(c=>{if(c.dataset.v)c.onmousedown=function(e){e.preventDefault();inp.value=c.dataset.v;sug.style.display='none';vManagerNote();};});
+});
+document.getElementById('v-profText').addEventListener('blur',function(){setTimeout(()=>{document.getElementById('v-profSug').style.display='none';},180);});
+document.getElementById('vendor-form').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const st=document.getElementById('v-status'),btn=document.getElementById('v-submit');
+ let gv={valid:{},district:{bn:'',en:''},upazila:{bn:'',en:''},union:{bn:'',en:''}};
+ try{gv=(await loadVendorGeo()).getValues();}catch(err){}
+ const req=[
+  ['v-name','আপনার নাম','Your name',document.getElementById('v-name').value.trim()],
+  ['v-profText','আপনার পেশা / সার্ভিস','Your profession / service',document.getElementById('v-profText').value.trim()],
+  ['v-district','জেলা','District',gv.valid.district],
+  ['v-upazila','উপজেলা / থানা','Upazila / Thana',gv.valid.upazila],
+  ['v-union','ইউনিয়ন','Union',gv.valid.union],
+  ['v-mobile','মোবাইল নম্বর','Mobile number',document.getElementById('v-mobile').value.trim()]
+ ];
+ const missing=req.filter(r=>!r[3]);
+ if(missing.length){
+  st.className='v-status err';
+  st.textContent=(LANG==='en'?'Please fill in the required details: ':'অনুগ্রহ করে বাধ্যতামূলক তথ্যগুলো পূরণ করুন: ')+missing.map(r=>LANG==='en'?r[2]:r[1]).join(', ');
+  document.getElementById(missing[0][0]).focus();return;
+ }
+ const chipsBn=id=>[...document.querySelectorAll('#'+id+' .v-chip.on')].map(c=>c.dataset.bn.replace(/^\S+\s/,'')).join(', ');
+ const mobile=document.getElementById('v-mobile').value.trim();
+ const payload={type:'vendor',time:new Date().toISOString(),name:document.getElementById('v-name').value.trim(),profession:document.getElementById('v-profText').value.trim(),district:gv.district.bn,district_en:gv.district.en,upazila:gv.upazila.bn,upazila_en:gv.upazila.en,union:gv.union.bn,union_en:gv.union.en,area:document.getElementById('v-area').value.trim(),mobile:mobile,whatsapp:document.getElementById('v-waSame').checked?mobile:document.getElementById('v-wa').value.trim(),experience:document.getElementById('v-exp').value,support:chipsBn('v-support'),equipment:chipsBn('v-equip'),note:document.getElementById('v-note').value.trim()};
+ btn.disabled=true;st.className='v-status info';st.textContent=LANG==='en'?'Sending…':'পাঠানো হচ্ছে…';
+ const jobs=[];
+ if(SHEET_ENDPOINT)jobs.push(fetch(SHEET_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}));
+ jobs.push(postToUtsab({_subject:'উৎসব — নতুন vendor তথ্য','নাম':payload.name,'পেশা':payload.profession,'জেলা':payload.district+' / '+payload.district_en,'উপজেলা / থানা':payload.upazila+' / '+payload.upazila_en,'ইউনিয়ন':payload.union+' / '+payload.union_en,'এলাকা / গ্রাম':payload.area,'মোবাইল':payload.mobile,'WhatsApp':payload.whatsapp,'অভিজ্ঞতা':payload.experience,'সাপোর্ট':payload.support,'সরঞ্জাম / টিম':payload.equipment,'নোট':payload.note}));
+ const results=await Promise.allSettled(jobs);
+ btn.disabled=false;
+ if(results.some(r=>r.status==='fulfilled')){
+  st.className='v-status ok';
+  st.textContent=LANG==='en'?'Thank you. Your details have been received. Our team will contact you.':'ধন্যবাদ। আপনার তথ্য পাওয়া গেছে। আমাদের টিম যোগাযোগ করবে।';
+ }else{
+  st.className='v-status err';
+  st.textContent=LANG==='en'?'Sending failed. Please try again.':'পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
+ }
+});
+vendorLangHook();
+if(location.hash==='#vendor'||location.hash==='#work-with-us')openVendor();
+window.addEventListener('hashchange',function(){if(location.hash==='#vendor'||location.hash==='#work-with-us')openVendor();});
 
 renderGallery();applyLang();dlHandle();
 })();
