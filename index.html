@@ -82,6 +82,10 @@ img,svg{display:block;max-width:100%}
 .hero-cta{animation:heroFadeUp 1s cubic-bezier(.22,1,.36,1) 1s both}
 .hero-note{animation:heroFadeUp 1s cubic-bezier(.22,1,.36,1) 1.15s both}
 @media(prefers-reduced-motion:reduce){.hero .kicker,.hero h1 .reveal-line,.hero p.lead,.hero .slideshow,.hero-cta,.hero-note{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
+/* entry animation fallback: once done (or timed out) nothing may stay hidden/blurred over the hero */
+.hero-anim-done .hero .kicker,.hero-anim-done .hero h1 .reveal-line,.hero-anim-done .hero p.lead,.hero-anim-done .hero .slideshow,.hero-anim-done .hero-cta,.hero-anim-done .hero-note{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+.hero-anim-done .slideshow .hero-video.is-active{opacity:1!important;z-index:1}
+.slide-cap{pointer-events:none}
 .motif{width:min(430px,86vw);margin:34px auto 0;filter:drop-shadow(0 16px 30px rgba(122,31,61,.16))}
 .divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px auto 0;max-width:420px;color:var(--gold)}
 .divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -426,7 +430,7 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
       <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-11.mp4" type="video/mp4"></video>
       <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-12.mp4" type="video/mp4"></video>
       <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-13.mp4" type="video/mp4"></video>
-      <div class="slide-cap"><span data-v-bn="✦ সুন্দর আয়োজনে প্রিমিয়াম উৎসব ✦" data-v-en="✦ Premium Utsab, beautifully arranged ✦">✦ সুন্দর আয়োজনে প্রিমিয়াম উৎসব ✦</span></div>
+      <div class="slide-cap"><span data-v-bn="✦ সুন্দর আয়োজনে প্রিমিয়াম উৎসব ✦" data-v-en="✦ Premium Utsab, beautifully arranged ✦">✦ Premium Utsab, beautifully arranged ✦</span></div>
     </div>
 
     <div class="divider">✦</div>
@@ -440,6 +444,21 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
     <p class="hero-note">আপনার তারিখটা জানান — পুরো আয়োজনের পরিকল্পনা আমরা সাজিয়ে দিচ্ছি।</p>
   </div>
 </div>
+<script>
+/* Hero entry-animation safety net: runs immediately after the hero, independent
+   of the main script. If CSS animations are paused/stuck (background tab, iOS
+   throttling), force the hero fully visible and the first video playing. */
+(function(){
+  function done(){
+    document.documentElement.classList.add('hero-anim-done');
+    var v=document.querySelector('.slideshow .hero-video.is-active')||document.querySelector('.slideshow .hero-video');
+    if(v){v.classList.add('is-active');v.muted=true;var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});}
+  }
+  var last=document.querySelector('.hero-note');
+  if(last)last.addEventListener('animationend',done,{once:true});
+  window.setTimeout(done,2400);
+})();
+</script>
 
 
 <div class="wrap" style="padding-top:26px"><div class="band reveal" style="padding:30px 26px">
