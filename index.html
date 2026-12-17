@@ -1777,7 +1777,7 @@ function loadVendorGeo(){
    resolve(vendorGeo);
   };
   if(window.UtsabGeoAutocomplete){done();return;}
-  const sc=document.createElement('script');sc.src='bd-geo.js';sc.onload=done;sc.onerror=reject;document.head.appendChild(sc);
+  const sc=document.createElement('script');sc.src='bd-geo.js?v=2';sc.onload=done;sc.onerror=reject;document.head.appendChild(sc);
  });
  return vendorGeoLoading;
 }
