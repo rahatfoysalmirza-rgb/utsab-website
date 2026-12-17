@@ -300,15 +300,13 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
 .sel-clear{border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:700;color:var(--maroon);cursor:pointer}
 .credits{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.9}
 .credits a{font-weight:500}
-.lang-toggle{display:inline-flex;border:1px solid rgba(201,162,75,.55);border-radius:999px;overflow:hidden;flex:none}
-.lang-toggle button{border:0;background:transparent;padding:5px 10px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;color:#e8dcc3;line-height:1.5}
-.lang-toggle button.active{background:var(--gold);color:var(--obsidian)}
+.lang-toggle{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(201,162,75,.65);border-radius:999px;flex:none;background:var(--gold);color:var(--obsidian);padding:2px 9px;min-height:26px;font-family:inherit;font-size:12px;font-weight:700;line-height:1.45;cursor:pointer}
 @media(max-width:480px){
  .wrap{padding:0 16px}
  .topbar .wrap{gap:8px;padding-top:8px;padding-bottom:8px}
  .logo{gap:8px}.logo-mark{width:34px;height:34px;border-radius:9px}
  .logo-text{gap:6px}.logo-name{font-size:18px}.logo-sub{font-size:8.5px;letter-spacing:1.6px}.logo-sep{display:none}
- .header-actions{gap:8px}.lang-toggle button{padding:4px 8px;font-size:12.5px}
+ .header-actions{gap:8px}.lang-toggle{padding:1px 8px;min-height:24px;font-size:11.5px}
   .hero{padding:42px 0 44px}.hero .kicker{letter-spacing:3px;font-size:11px}
  .hero-cta{flex-direction:column;align-items:stretch;max-width:340px;margin-left:auto;margin-right:auto}
  .hero-cta .btn{justify-content:center;padding:12px 20px}
@@ -378,7 +376,7 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
       <a href="#contact">যোগাযোগ</a>
     </nav>
     <span class="header-actions">
-      <span class="lang-toggle" role="group" aria-label="Language"><button type="button" id="lang-bn" class="active">বাংলা</button><button type="button" id="lang-en">EN</button></span>
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-label="বাংলায় দেখুন">বাংলা</button>
       <span class="dots"><button type="button" id="dots-btn" aria-label="Menu" aria-haspopup="true" aria-expanded="false">⋮</button><span class="dots-menu" id="dots-menu" role="menu">
 <button type="button" data-info="about"><span class="mi">✦</span><span data-v-bn="আমাদের সম্পর্কে" data-v-en="About us">আমাদের সম্পর্কে</span></button>
 <a href="#services"><span class="mi">✿</span><span data-v-bn="সেবাসমূহ" data-v-en="Services">সেবাসমূহ</span></a>
@@ -403,7 +401,7 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
 <button type="button" data-info="terms"><span class="mi">§</span><span data-v-bn="শর্তাবলী" data-v-en="Terms">শর্তাবলী</span></button>
 <button type="button" data-info="privacy"><span class="mi">⚿</span><span data-v-bn="গোপনীয়তা নীতি" data-v-en="Privacy Policy">গোপনীয়তা নীতি</span></button>
 <span class="dots-sep"></span>
-<span class="dots-lang"><span class="mi">◎</span><span data-v-bn="ভাষা" data-v-en="Language">ভাষা</span><span class="sp"></span><button type="button" id="menu-lang-bn">বাংলা</button><button type="button" id="menu-lang-en">EN</button></span>
+<span class="dots-lang"><span class="mi">◎</span><span data-v-bn="ভাষা" data-v-en="Language">ভাষা</span><span class="sp"></span><button type="button" id="menu-lang-toggle" aria-label="বাংলায় দেখুন">বাংলা</button></span>
 </span></span>
     </span>
   </div>
@@ -1177,14 +1175,11 @@ function applyLang(){
  document.getElementById('dots-btn').setAttribute('aria-label',enA?'Menu':'মেনু');
  document.querySelectorAll('.q-close,.v-close,.lb-close,#chat-close').forEach(b=>b.setAttribute('aria-label',enA?'Close':'বন্ধ করুন'));
  document.getElementById('chat-box').setAttribute('aria-label',enA?'Utsab chat':'উৎসব চ্যাট');
- const mlb=document.getElementById('menu-lang-bn'),mle=document.getElementById('menu-lang-en');
- if(mlb)mlb.classList.toggle('active',!enA);if(mle)mle.classList.toggle('active',enA);
- document.getElementById('lang-bn').classList.toggle('active',LANG==='bn');
- document.getElementById('lang-en').classList.toggle('active',LANG==='en');
+ document.querySelectorAll('#lang-toggle,#menu-lang-toggle').forEach(b=>{b.textContent=enA?'বাংলা':'EN';b.setAttribute('aria-label',enA?'বাংলায় দেখুন':'View in English');});
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
  nodes.forEach(n=>{
-  if(n.parentElement.closest('script,style,#b-out,#sel-text,#gal-grid,#chat-body,#chat-quick'))return;
+  if(n.parentElement.closest('script,style,#b-out,#sel-text,#gal-grid,#chat-body,#chat-quick,#lang-toggle,#menu-lang-toggle'))return;
   if(!origText.has(n))origText.set(n,n.nodeValue);
   const orig=origText.get(n),key=orig.trim();
   if(I18N[key])n.nodeValue=LANG==='en'?orig.replace(key,I18N[key]):orig;
@@ -1206,8 +1201,8 @@ function applyLang(){
  const ss=document.querySelector('.slideshow');if(ss)ss.setAttribute('aria-label',LANG==='en'?'Utsab premium wedding video':'উৎসবের প্রিমিয়াম ওয়েডিং ভিডিও');
  selText();renderGallery();refresh();renderQuick();if(typeof qLangHook==='function')qLangHook();if(typeof vendorLangHook==='function')vendorLangHook();
 }
-document.getElementById('lang-bn').onclick=()=>{LANG='bn';localStorage.setItem('utsab-lang','bn');applyLang();};
-document.getElementById('lang-en').onclick=()=>{LANG='en';localStorage.setItem('utsab-lang','en');applyLang();};
+function toggleLang(){LANG=LANG==='en'?'bn':'en';localStorage.setItem('utsab-lang',LANG);applyLang();}
+document.getElementById('lang-toggle').onclick=toggleLang;
 
 // gallery filter + lightbox
 document.querySelectorAll('#catalog .filter').forEach(b=>b.onclick=()=>{
@@ -1737,8 +1732,7 @@ dotsBtn.addEventListener('click',function(e){e.stopPropagation();const open=dots
 document.addEventListener('click',function(e){if(!e.target.closest('.dots'))closeMenu();});
 document.getElementById('menu-vendor').addEventListener('click',openVendor);
 document.querySelectorAll('#dots-menu a').forEach(a=>a.addEventListener('click',closeMenu));
-document.getElementById('menu-lang-bn').addEventListener('click',()=>{document.getElementById('lang-bn').click();closeMenu();});
-document.getElementById('menu-lang-en').addEventListener('click',()=>{document.getElementById('lang-en').click();closeMenu();});
+document.getElementById('menu-lang-toggle').addEventListener('click',()=>{toggleLang();closeMenu();});
 const INFO={
  about:{bn:['আমাদের সম্পর্কে','<p>উৎসব বিয়ে, গায়ে হলুদ, রিসেপশন, জন্মদিনসহ সব অনুষ্ঠানের সম্পূর্ণ আয়োজন করে সারা বাংলাদেশে।</p><p>ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড — সব এক জায়গায়, এক দায়িত্বে। আপনি থাকুন অতিথিদের পাশে, আয়োজনের দায়িত্ব আমাদের।</p><p>যোগাযোগ: <a href="https://wa.me/393445113676" target="_blank" rel="noopener">WhatsApp +39 344 511 3676</a> · <a href="mailto:support@utsab.online">support@utsab.online</a></p>'],
  en:['About us','<p>Utsab arranges weddings, gaye holud, receptions, birthdays and every celebration, all over Bangladesh.</p><p>Decoration, food, photo-video, makeup, venue, light and sound — all in one place, under one responsibility. You stay with your guests; the arrangements are ours.</p><p>Contact: <a href="https://wa.me/393445113676" target="_blank" rel="noopener">WhatsApp +39 344 511 3676</a> · <a href="mailto:support@utsab.online">support@utsab.online</a></p>']},
