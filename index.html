@@ -72,6 +72,18 @@ img,svg{display:block;max-width:100%}
 .hero p.lead{max-width:640px;margin:16px auto 0;font-size:clamp(16px,2.2vw,18.5px);color:var(--muted);line-height:1.85}
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .hero-note{margin-top:16px;font-size:14.5px;color:var(--muted)}
+/* hero entry text reveal */
+@keyframes heroKickerIn{from{opacity:0;letter-spacing:12px;filter:blur(6px)}to{opacity:1;letter-spacing:4px;filter:blur(0)}}
+@keyframes heroLineIn{from{opacity:0;transform:translateY(34px);filter:blur(10px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.hero .kicker{animation:heroKickerIn 1.1s cubic-bezier(.22,1,.36,1) both}
+.hero h1 .reveal-line{display:block;animation:heroLineIn 1.15s cubic-bezier(.22,1,.36,1) both}
+.hero h1 .reveal-line:nth-child(2){animation-delay:.28s}
+.hero p.lead{animation:heroFadeUp 1s cubic-bezier(.22,1,.36,1) .62s both}
+.hero .slideshow{animation:heroFadeUp 1.1s cubic-bezier(.22,1,.36,1) .82s both}
+.hero-cta{animation:heroFadeUp 1s cubic-bezier(.22,1,.36,1) 1s both}
+.hero-note{animation:heroFadeUp 1s cubic-bezier(.22,1,.36,1) 1.15s both}
+@media(prefers-reduced-motion:reduce){.hero .kicker,.hero h1 .reveal-line,.hero p.lead,.hero .slideshow,.hero-cta,.hero-note{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 .motif{width:min(430px,86vw);margin:34px auto 0;filter:drop-shadow(0 16px 30px rgba(122,31,61,.16))}
 .divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:26px auto 0;max-width:420px;color:var(--gold)}
 .divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -400,7 +412,7 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
 <div class="hero">
   <div class="wrap">
     <div class="kicker">প্রিমিয়াম উদ্‌যাপন</div>
-    <h1>আপনার অনুষ্ঠান,<br><span class="gold">আমাদের দায়িত্বে</span></h1>
+    <h1><span class="reveal-line">আপনার অনুষ্ঠান,</span><span class="reveal-line gold">আমাদের দায়িত্বে</span></h1>
     <p class="lead">বিয়ে, গায়ে হলুদ, জন্মদিনসহ সব অনুষ্ঠানের সম্পূর্ণ আয়োজন — ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড, সব এক জায়গায়, এক দায়িত্বে। সারা বাংলাদেশে।</p>
 
     <div class="slideshow" aria-label="উৎসবের প্রিমিয়াম ওয়েডিং ভিডিও">
