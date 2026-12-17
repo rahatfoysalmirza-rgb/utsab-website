@@ -64,9 +64,9 @@ img,svg{display:block;max-width:100%}
   radial-gradient(700px 340px at 15% -5%,rgba(245,200,107,.35),transparent 60%),
   radial-gradient(700px 360px at 85% -5%,rgba(154,44,80,.16),transparent 60%),
   linear-gradient(180deg,#fff6ea,var(--cream))}
-.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:700;line-height:1.4}
+.hero .kicker{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#8a6414;font-weight:700;line-height:1.4}
 .hero h1{font-size:clamp(36px,6vw,58px);font-weight:700;color:var(--maroon-deep);margin:14px 0 8px;letter-spacing:.2px}
-.hero h1 .gold{color:var(--gold)}
+.hero h1 .gold{color:#966f18;text-shadow:0 1px 0 rgba(255,255,255,.65)}
 .hero p.lead{max-width:640px;margin:16px auto 0;font-size:clamp(16px,2.2vw,18.5px);color:var(--muted);line-height:1.85}
 .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .hero-note{margin-top:16px;font-size:14.5px;color:var(--muted)}
@@ -217,10 +217,10 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
 .more-toggle{background:none;border:1px dashed rgba(201,162,75,.7);color:#8a6420;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;margin:8px 0}</style>
 
 <style>
-.slideshow{position:relative;max-width:840px;margin:36px auto 6px;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(60,25,35,.16);border:1px solid rgba(201,162,75,.35);aspect-ratio:16/9;background:#f7e8dc}
+.slideshow{position:relative;max-width:840px;margin:36px auto 6px;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(60,25,35,.16);border:1px solid rgba(201,162,75,.35);aspect-ratio:16/9;background:#130709 url("images/hero-stage-1-poster.webp") center/cover no-repeat}
 .slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slide 20s infinite}
-.slideshow .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease;pointer-events:none}
-.slideshow .hero-video.is-active{opacity:1;z-index:1}
+.slideshow .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s;pointer-events:none;background:transparent}
+.slideshow .hero-video.is-active{opacity:1;visibility:visible;z-index:1;transition:opacity .8s ease}
 .slideshow img:nth-child(2){animation-delay:5s}.slideshow img:nth-child(3){animation-delay:10s}.slideshow img:nth-child(4){animation-delay:15s}
 @keyframes slide{0%{opacity:0;transform:scale(1.06)}4%{opacity:1}24%{opacity:1}29%{opacity:0;transform:scale(1)}100%{opacity:0}}
 .slide-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 14px;color:#fff;font-family:'Great Vibes',cursive;font-size:clamp(20px,4vw,30px);text-align:center;background:linear-gradient(transparent,rgba(60,10,30,.55));z-index:2}
@@ -342,6 +342,26 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
 .adm-save{background:#c9a24b;color:#130709}.adm-wa{background:#1faa55;color:#fff}.adm-del{background:transparent;color:#ffb4a2;border:1px solid #ffb4a2!important}
 @media(max-width:640px){.q-svc,.q-grid{grid-template-columns:1fr}.q-body{padding:18px}.q-media img,.q-media video{max-height:38vh}}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"LocalBusiness","@id":"https://utsab.online/#business","name":"উৎসব · Utsab Events","url":"https://utsab.online/","email":"support@utsab.online","telephone":"+39 344 511 3676","image":"https://utsab.online/images/wedding-01.webp","areaServed":{"@type":"Country","name":"Bangladesh"},"description":"Wedding, gaye holud, reception, birthday and event arrangements across Bangladesh."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How early should I book?","acceptedAnswer":{"@type":"Answer","text":"Earlier is better for popular dates, but you can also ask for near dates. Send your date first and we will check availability."}},
+{"@type":"Question","name":"Do you work all over Bangladesh?","acceptedAnswer":{"@type":"Answer","text":"Yes, Utsab arranges events across Bangladesh. Share your district and venue details in your request."}},
+{"@type":"Question","name":"Can I customise a design?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a design from the catalogue or gallery and tell us the colours, flowers and details you want changed."}},
+{"@type":"Question","name":"Can family abroad book from outside Bangladesh?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can plan by video call from abroad and we coordinate the event in Bangladesh."}}
+]}]}
+</script>
+<style>
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq-list details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:0 6px 20px rgba(60,25,35,.05)}
+.faq-list summary{cursor:pointer;font-weight:700;color:var(--maroon);font-size:17px}
+.faq-list p{color:var(--muted);margin-top:10px}
+.premium-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.back-top{position:fixed;left:16px;bottom:86px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,162,75,.6);background:rgba(19,7,9,.92);color:var(--gold-soft);font-size:20px;cursor:pointer;display:none}
+.back-top.show{display:block}
+@media(max-width:760px){.back-top{bottom:150px}}
+</style>
 </head>
 <body>
 
@@ -374,6 +394,9 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
 <a href="#celebrity"><span class="mi">★</span><span data-v-bn="সেলিব্রিটি আমন্ত্রণ" data-v-en="Celebrity Invitation">সেলিব্রিটি আমন্ত্রণ</span></a>
 <a href="#more-services"><span class="mi">✿</span><span data-v-bn="আরও সেবা" data-v-en="More services">আরও সেবা</span></a>
 <a href="#photobooth"><span class="mi">📸</span><span data-v-bn="ফটোবুথ" data-v-en="Photobooth">ফটোবুথ</span></a>
+<a href="#consultation"><span class="mi">☎</span><span data-v-bn="ফ্রি পরামর্শ" data-v-en="Free Consultation">ফ্রি পরামর্শ</span></a>
+<a href="#style-quiz"><span class="mi">✿</span><span data-v-bn="স্টাইল কুইজ" data-v-en="Style Quiz">স্টাইল কুইজ</span></a>
+<a href="#faq"><span class="mi">?</span><span data-v-bn="সাধারণ জিজ্ঞাসা" data-v-en="FAQ">সাধারণ জিজ্ঞাসা</span></a>
 <a href="#reviews"><span class="mi">★</span><span data-v-bn="রিভিউ" data-v-en="Reviews">রিভিউ</span></a>
 <a href="#gallery"><span class="mi">▦</span><span data-v-bn="গ্যালারি" data-v-en="Gallery">গ্যালারি</span></a>
 <button type="button" id="menu-vendor"><span class="mi">🤝</span><span data-v-bn="আমাদের সাথে কাজ করুন" data-v-en="Work with us">আমাদের সাথে কাজ করুন</span></button>
@@ -400,20 +423,20 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
     <p class="lead">বিয়ে, গায়ে হলুদ, জন্মদিনসহ সব অনুষ্ঠানের সম্পূর্ণ আয়োজন — ডেকোরেশন, খাবার, ছবি-ভিডিও, মেকআপ, ভেন্যু, আলো-সাউন্ড, সব এক জায়গায়, এক দায়িত্বে। সারা বাংলাদেশে।</p>
 
     <div class="slideshow" aria-label="উৎসবের প্রিমিয়াম ওয়েডিং ভিডিও">
-      <video class="hero-video is-active" autoplay muted playsinline preload="auto" aria-hidden="true"><source src="videos/hero-stage-1.mp4" type="video/mp4"></video>
+      <video class="hero-video is-active" autoplay muted loop playsinline preload="auto" poster="images/hero-stage-1-poster.webp" aria-hidden="true"><source src="videos/hero-stage-1.mp4" type="video/mp4"></video>
       <video class="hero-video" muted playsinline preload="metadata" poster="images/wedding-video-01-poster.webp" aria-hidden="true"><source src="videos/wedding-video-01.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-2.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-3.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-4.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-5.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-6.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-7.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-8.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-9.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-10.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-11.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-12.mp4" type="video/mp4"></video>
-      <video class="hero-video" muted playsinline preload="none" aria-hidden="true"><source src="videos/hero-stage-13.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-2-poster.webp" aria-hidden="true"><source src="videos/hero-stage-2.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-3-poster.webp" aria-hidden="true"><source src="videos/hero-stage-3.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-4-poster.webp" aria-hidden="true"><source src="videos/hero-stage-4.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-5-poster.webp" aria-hidden="true"><source src="videos/hero-stage-5.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-6-poster.webp" aria-hidden="true"><source src="videos/hero-stage-6.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-7-poster.webp" aria-hidden="true"><source src="videos/hero-stage-7.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-8-poster.webp" aria-hidden="true"><source src="videos/hero-stage-8.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-9-poster.webp" aria-hidden="true"><source src="videos/hero-stage-9.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-10-poster.webp" aria-hidden="true"><source src="videos/hero-stage-10.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-11-poster.webp" aria-hidden="true"><source src="videos/hero-stage-11.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-12-poster.webp" aria-hidden="true"><source src="videos/hero-stage-12.mp4" type="video/mp4"></video>
+      <video class="hero-video" muted playsinline preload="none" poster="images/hero-stage-13-poster.webp" aria-hidden="true"><source src="videos/hero-stage-13.mp4" type="video/mp4"></video>
       <div class="slide-cap"><span data-v-bn="✦ সুন্দর আয়োজনে প্রিমিয়াম উৎসব ✦" data-v-en="✦ Premium Utsab, beautifully arranged ✦">✦ Premium Utsab, beautifully arranged ✦</span></div>
     </div>
 
@@ -946,6 +969,76 @@ details.more-fields{margin:10px 0}details.more-fields summary{cursor:pointer;fon
     </div>
   </div>
 </section>
+
+
+<section id="consultation" style="padding-top:0"><div class="wrap">
+ <div class="sec-head reveal"><div class="kicker">Consultation</div>
+ <h2><span data-v-bn="ফ্রি পরামর্শের সময় নিন" data-v-en="Book a Free Consultation">ফ্রি পরামর্শের সময় নিন</span></h2>
+ <p><span data-v-bn="বড় আয়োজনের আগে ১৫ মিনিট কথা বলুন — তারিখ, জেলা আর আপনার পছন্দ জানালেই আমরা পরিকল্পনা সাজিয়ে দেব।" data-v-en="Talk for 15 minutes before your big day — share your date, district and preferences and we will shape the plan.">বড় আয়োজনের আগে ১৫ মিনিট কথা বলুন — তারিখ, জেলা আর আপনার পছন্দ জানালেই আমরা পরিকল্পনা সাজিয়ে দেব।</span></p></div>
+ <div class="premium-grid">
+  <form class="plan-card reveal" id="consult-form">
+   <div class="icon">☎</div>
+   <h3><span data-v-bn="কল / ভিডিও কলের অনুরোধ" data-v-en="Request a Call / Video Call">কল / ভিডিও কলের অনুরোধ</span></h3>
+   <label><span data-v-bn="আপনার নাম" data-v-en="Your name">আপনার নাম</span> *<input id="cs-name" required autocomplete="name"></label>
+   <label><span data-v-bn="মোবাইল / WhatsApp" data-v-en="Mobile / WhatsApp">মোবাইল / WhatsApp</span> *<input id="cs-phone" type="tel" required autocomplete="tel"></label>
+   <div class="plan-row">
+    <label><span data-v-bn="পছন্দের তারিখ" data-v-en="Preferred date">পছন্দের তারিখ</span><input id="cs-date" type="date"></label>
+    <label><span data-v-bn="সময়" data-v-en="Time">সময়</span><select id="cs-time">
+      <option value="সকাল" data-v-bn="সকাল" data-v-en="Morning">সকাল</option>
+      <option value="দুপুর" data-v-bn="দুপুর" data-v-en="Midday">দুপুর</option>
+      <option value="বিকেল" data-v-bn="বিকেল" data-v-en="Afternoon">বিকেল</option>
+      <option value="রাত" data-v-bn="রাত" data-v-en="Evening">রাত</option></select></label>
+   </div>
+   <label><span data-v-bn="অনুষ্ঠান ও জেলা" data-v-en="Event & district">অনুষ্ঠান ও জেলা</span><input id="cs-event" data-v-bn-ph="যেমন: বিয়ে, সিলেট" data-v-en-ph="e.g. Wedding, Sylhet" placeholder="যেমন: বিয়ে, সিলেট"></label>
+   <button type="submit" class="btn btn-primary"><span data-v-bn="অনুরোধ পাঠান" data-v-en="Send request">অনুরোধ পাঠান</span></button>
+   <div class="b-status" id="cs-status" role="status"></div>
+  </form>
+  <div class="plan-card reveal" id="countdown-card">
+   <div class="icon">📅</div>
+   <h3><span data-v-bn="অনুষ্ঠানের কাউন্টডাউন" data-v-en="Event Countdown">অনুষ্ঠানের কাউন্টডাউন</span></h3>
+   <p><span data-v-bn="তারিখ বসান, কত দিন বাকি দেখুন, আর ক্যালেন্ডারে সেভ করে রাখুন।" data-v-en="Pick your date, see how many days remain, and save it to your calendar.">তারিখ বসান, কত দিন বাকি দেখুন, আর ক্যালেন্ডারে সেভ করে রাখুন।</span></p>
+   <label><span data-v-bn="অনুষ্ঠানের তারিখ" data-v-en="Event date">অনুষ্ঠানের তারিখ</span><input id="cd-date" type="date"></label>
+   <div class="plan-out" id="cd-out"></div>
+   <button type="button" class="btn btn-call" id="cd-ics"><span data-v-bn="ক্যালেন্ডারে যোগ করুন" data-v-en="Add to Calendar">ক্যালেন্ডারে যোগ করুন</span></button>
+  </div>
+ </div>
+</div></section>
+
+<section id="style-quiz" style="padding-top:0"><div class="wrap">
+ <div class="sec-head reveal"><div class="kicker">Style Quiz</div>
+ <h2><span data-v-bn="আপনার স্টাইল খুঁজুন" data-v-en="Find Your Style">আপনার স্টাইল খুঁজুন</span></h2>
+ <p><span data-v-bn="তিনটি পছন্দ বেছে নিন — আপনার অনুষ্ঠানের জন্য মানানসই রঙ ও সাজের ধারণা পাবেন।" data-v-en="Choose three preferences — get a colour and styling direction that fits your celebration.">তিনটি পছন্দ বেছে নিন — আপনার অনুষ্ঠানের জন্য মানানসই রঙ ও সাজের ধারণা পাবেন।</span></p></div>
+ <div class="plan-card reveal" style="max-width:820px;margin:0 auto">
+  <div class="plan-row">
+   <label><span data-v-bn="কেমন পরিবেশ চান?" data-v-en="What mood do you want?">কেমন পরিবেশ চান?</span>
+    <select id="sq-mood"><option value="royal" data-v-bn="রাজকীয় ও জমকালো" data-v-en="Royal & grand">রাজকীয় ও জমকালো</option><option value="soft" data-v-bn="নরম ও রোমান্টিক" data-v-en="Soft & romantic">নরম ও রোমান্টিক</option><option value="fresh" data-v-bn="সতেজ ও রঙিন" data-v-en="Fresh & colourful">সতেজ ও রঙিন</option><option value="minimal" data-v-bn="সাধারণ ও মার্জিত" data-v-en="Simple & elegant">সাধারণ ও মার্জিত</option></select></label>
+   <label><span data-v-bn="পছন্দের রঙ" data-v-en="Favourite colour">পছন্দের রঙ</span>
+    <select id="sq-color"><option value="gold" data-v-bn="সোনালি" data-v-en="Gold">সোনালি</option><option value="maroon" data-v-bn="মেরুন / লাল" data-v-en="Maroon / red">মেরুন / লাল</option><option value="pastel" data-v-bn="হালকা প্যাস্টেল" data-v-en="Soft pastel">হালকা প্যাস্টেল</option><option value="green" data-v-bn="সবুজ" data-v-en="Green">সবুজ</option><option value="white" data-v-bn="সাদা" data-v-en="White">সাদা</option></select></label>
+  </div>
+  <label><span data-v-bn="অনুষ্ঠান কোনটি?" data-v-en="Which event?">অনুষ্ঠান কোনটি?</span>
+   <select id="sq-event"><option value="wedding" data-v-bn="বিয়ে" data-v-en="Wedding">বিয়ে</option><option value="holud" data-v-bn="গায়ে হলুদ" data-v-en="Gaye Holud">গায়ে হলুদ</option><option value="reception" data-v-bn="রিসেপশন" data-v-en="Reception">রিসেপশন</option><option value="birthday" data-v-bn="জন্মদিন" data-v-en="Birthday">জন্মদিন</option></select></label>
+  <button type="button" class="btn btn-primary" id="sq-go"><span data-v-bn="আমার স্টাইল দেখুন" data-v-en="Show My Style">আমার স্টাইল দেখুন</span></button>
+  <div class="plan-out" id="sq-out"></div>
+  <a class="btn btn-wa" id="sq-wa" href="https://wa.me/393445113676" target="_blank" rel="noopener" style="display:none"><span data-v-bn="এই স্টাইলে অনুরোধ পাঠান" data-v-en="Request This Style">এই স্টাইলে অনুরোধ পাঠান</span></a>
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+ <div class="sec-head reveal"><div class="kicker">FAQ</div>
+ <h2><span data-v-bn="সাধারণ জিজ্ঞাসা" data-v-en="Frequently Asked Questions">সাধারণ জিজ্ঞাসা</span></h2></div>
+ <div class="faq-list">
+  <details><summary><span data-v-bn="কত আগে বুক করা ভালো?" data-v-en="How early should I book?">কত আগে বুক করা ভালো?</span></summary>
+   <p><span data-v-bn="জনপ্রিয় তারিখের জন্য যত আগে সম্ভব ভালো, তবে কাছের তারিখের জন্যও জিজ্ঞাসা করুন। আগে তারিখ পাঠান, আমরা পাওয়া যাবে কিনা যাচাই করে জানাব।" data-v-en="Earlier is better for popular dates, but you can also ask for near dates. Send your date first and we will check availability.">জনপ্রিয় তারিখের জন্য যত আগে সম্ভব ভালো, তবে কাছের তারিখের জন্যও জিজ্ঞাসা করুন। আগে তারিখ পাঠান, আমরা পাওয়া যাবে কিনা যাচাই করে জানাব।</span></p></details>
+  <details><summary><span data-v-bn="সারা বাংলাদেশে সেবা দেন?" data-v-en="Do you work all over Bangladesh?">সারা বাংলাদেশে সেবা দেন?</span></summary>
+   <p><span data-v-bn="হ্যাঁ, সারা বাংলাদেশে আয়োজন করা হয়। অনুরোধে আপনার জেলা ও ভেন্যুর তথ্য জানান।" data-v-en="Yes, we arrange events across Bangladesh. Share your district and venue details in your request.">হ্যাঁ, সারা বাংলাদেশে আয়োজন করা হয়। অনুরোধে আপনার জেলা ও ভেন্যুর তথ্য জানান।</span></p></details>
+  <details><summary><span data-v-bn="ডিজাইন নিজের মতো বদলানো যাবে?" data-v-en="Can I customise a design?">ডিজাইন নিজের মতো বদলানো যাবে?</span></summary>
+   <p><span data-v-bn="অবশ্যই। ক্যাটালগ বা গ্যালারি থেকে ডিজাইন বেছে রঙ, ফুল আর বিস্তারিত যা বদলাতে চান জানান।" data-v-en="Of course. Choose a design from the catalogue or gallery and tell us the colours, flowers and details you want changed.">অবশ্যই। ক্যাটালগ বা গ্যালারি থেকে ডিজাইন বেছে রঙ, ফুল আর বিস্তারিত যা বদলাতে চান জানান।</span></p></details>
+  <details><summary><span data-v-bn="বিদেশ থেকে পরিবারের অনুষ্ঠান বুক করা যাবে?" data-v-en="Can family abroad book from outside Bangladesh?">বিদেশ থেকে পরিবারের অনুষ্ঠান বুক করা যাবে?</span></summary>
+   <p><span data-v-bn="যাবে। বিদেশ থেকে ভিডিও কলে পরিকল্পনা করুন, বাংলাদেশে আয়োজনের দায়িত্ব আমাদের।" data-v-en="Yes. Plan by video call from abroad and we coordinate the event in Bangladesh.">যাবে। বিদেশ থেকে ভিডিও কলে পরিকল্পনা করুন, বাংলাদেশে আয়োজনের দায়িত্ব আমাদের।</span></p></details>
+  <details><summary><span data-v-bn="খরচ কীভাবে জানব?" data-v-en="How will I know the cost?">খরচ কীভাবে জানব?</span></summary>
+   <p><span data-v-bn="তারিখ, অতিথি সংখ্যা, জেলা আর পছন্দের সেবা জানালে আপনার প্রয়োজন অনুযায়ী হিসাব সাজিয়ে জানানো হবে।" data-v-en="Share your date, guest count, district and chosen services and we will prepare an estimate around your needs.">তারিখ, অতিথি সংখ্যা, জেলা আর পছন্দের সেবা জানালে আপনার প্রয়োজন অনুযায়ী হিসাব সাজিয়ে জানানো হবে।</span></p></details>
+ </div>
+</div></section>
 
 <section id="contact" style="padding-top:0">
   <div class="wrap">
@@ -1940,8 +2033,11 @@ document.getElementById('review-form').addEventListener('submit',async function(
  if(reduceMotion){
   videos.forEach(function(video){video.removeAttribute('autoplay');video.pause();});
  }else{
+  videos.forEach(function(video,index){video.classList.toggle('is-active',index===0);});
   preloadNext();
   play(videos[0]);
+  videos[0].addEventListener('canplay',function(){if(current===0)play(videos[0]);},{once:true});
+  window.setTimeout(function(){if(current===0&&videos[0].paused)play(videos[0]);},1200);
  }
 })();
 
@@ -1962,5 +2058,58 @@ document.querySelectorAll('form.plan-card').forEach(f=>{
 </script>
 <a class="date-check-btn" href="#planner"><span data-v-bn="📅 তারিখ যাচাই করুন" data-v-en="📅 Check your date">📅 Check your date</span></a>
 <div class="mobile-bar"><a class="mb-wa" href="https://wa.me/393445113676" target="_blank" rel="noopener">WhatsApp</a><a class="mb-call" href="tel:+393445113676"><span data-v-bn="কল করুন" data-v-en="Call">Call</span></a></div>
+
+<button type="button" class="back-top" id="back-top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+ const en=()=>document.documentElement.lang==='en';
+ const $=id=>document.getElementById(id);
+ const bt=$('back-top');
+ window.addEventListener('scroll',()=>{bt.classList.toggle('show',window.scrollY>700);},{passive:true});
+ bt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+ // consultation
+ $('consult-form').addEventListener('submit',async function(e){
+  e.preventDefault();const btn=this.querySelector('button'),st=$('cs-status');
+  btn.disabled=true;st.className='b-status';st.textContent=en()?'Sending…':'পাঠানো হচ্ছে…';
+  try{
+   const res=await fetch('https://formsubmit.co/ajax/support@utsab.online',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({_subject:'উৎসব — ফ্রি পরামর্শের অনুরোধ',_template:'table',_captcha:'false',name:$('cs-name').value,phone:$('cs-phone').value,preferred_date:$('cs-date').value,preferred_time:$('cs-time').value,event_district:$('cs-event').value})});
+   if(!res.ok)throw new Error('send failed');
+   st.className='b-status ok';st.textContent=en()?'Request received. We will contact you at your preferred time.':'অনুরোধ পৌঁছেছে। আপনার পছন্দের সময়ে যোগাযোগ করব।';this.reset();
+  }catch(err){st.className='b-status err';st.textContent=en()?'Could not send. Please message us on WhatsApp instead.':'পাঠানো যায়নি। অনুগ্রহ করে WhatsApp-এ মেসেজ করুন।';}
+  btn.disabled=false;
+ });
+ // countdown + ics
+ function cdUpdate(){
+  const v=$('cd-date').value,out=$('cd-out');if(!v){out.textContent='';return;}
+  const today=new Date();today.setHours(0,0,0,0);
+  const target=new Date(v+'T00:00:00');const days=Math.round((target-today)/86400000);
+  out.textContent=days>0?(en()?days+' days to go. Start with the date check and checklist.':days+' দিন বাকি। তারিখ যাচাই আর চেকলিস্ট দিয়ে শুরু করুন।')
+   :days===0?(en()?'Today is the day. Congratulations!':'আজই সেই দিন। অভিনন্দন!')
+   :(en()?'That date has passed — pick a future date.':'ওই তারিখ পার হয়ে গেছে — সামনের তারিখ বেছে নিন।');
+ }
+ $('cd-date').addEventListener('change',cdUpdate);
+ $('cd-ics').onclick=function(){
+  const v=$('cd-date').value;if(!v){$('cd-out').textContent=en()?'Pick a date first.':'আগে তারিখ বেছে নিন।';return;}
+  const d=v.replace(/-/g,'');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Utsab Events//EN','BEGIN:VEVENT','UID:'+d+'@utsab.online','DTSTAMP:'+d+'T000000Z','DTSTART;VALUE=DATE:'+d,'SUMMARY:Utsab Event','DESCRIPTION:Your celebration with Utsab Events — utsab.online','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='utsab-event.ics';a.click();URL.revokeObjectURL(a.href);
+ };
+ // style quiz
+ const REC={
+  royal:{bn:'রাজকীয় ধাঁচ: গভীর রঙ, সোনালি আলো, বড় ফুলের স্টেজ আর মার্জিত প্রবেশপথ।',en:'Royal direction: deep colours, golden light, a grand floral stage and an elegant entrance.'},
+  soft:{bn:'নরম রোমান্টিক ধাঁচ: হালকা ফুল, মোমবাতির আলো আর পর্দার নরম ভাঁজ।',en:'Soft romantic direction: delicate flowers, candlelight and gentle drapes.'},
+  fresh:{bn:'সতেজ ধাঁচ: রঙিন ফুল, সবুজ পাতা আর খোলা, প্রাণবন্ত সাজ।',en:'Fresh direction: colourful flowers, green foliage and an open, lively setup.'},
+  minimal:{bn:'মার্জিত ধাঁচ: পরিষ্কার লাইন, কম কিন্তু নিখুঁত সাজ, সাদা-সোনালি ছোঁয়া।',en:'Elegant direction: clean lines, fewer but finer details, white and gold touches.'}};
+ $('sq-go').onclick=function(){
+  const mood=$('sq-mood').value,color=$('sq-color').selectedOptions[0],ev=$('sq-event').selectedOptions[0];
+  const c=en()?color.dataset.vEn:color.dataset.vBn, e=en()?ev.dataset.vEn:ev.dataset.vBn;
+  const txt=(en()?'For your ':'আপনার ')+e+(en()?' — ':'-এর জন্য — ')+REC[mood][en()?'en':'bn']+(en()?' Accent colour: ':' প্রধান রঙ: ')+c+'.';
+  $('sq-out').textContent=txt;
+  const wa=$('sq-wa');wa.style.display='inline-flex';
+  wa.href='https://wa.me/393445113676?text='+encodeURIComponent((en()?'Assalamu alaikum, Utsab! My style: ':'আসসালামু আলাইকুম, উৎসব! আমার স্টাইল: ')+txt);
+ };
+})();
+</script>
 </body>
 </html>
